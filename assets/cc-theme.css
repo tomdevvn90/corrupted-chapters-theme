@@ -11,29 +11,31 @@
   --cc-ivory: #e3e3e4;
   --cc-light-stone: #cccccc;
   --cc-paper: #c9bfbc;
-  --cc-font: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  /* Headings: Cinzel 400 uppercase. Body, nav, buttons, italics: EB Garamond. */
+  --cc-font-heading: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --cc-font: 'EB Garamond', Georgia, 'Times New Roman', serif;
   --cc-track: 0.06em;
   --cc-track-wide: 0.12em;
 
   /* Dawn typography hooks */
   --font-body-family: var(--cc-font);
-  --font-heading-family: var(--cc-font);
-  --font-body-weight: 500;
-  --font-heading-weight: 500;
+  --font-heading-family: var(--cc-font-heading);
+  --font-body-weight: 400;
+  --font-heading-weight: 400;
 }
 
 body {
   font-family: var(--cc-font);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.01em;
   background: var(--cc-black);
 }
 
 h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
-  font-family: var(--cc-font);
+  font-family: var(--cc-font-heading);
   text-transform: uppercase;
   letter-spacing: var(--cc-track);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Dawn buttons → engraved plaque look */
@@ -43,17 +45,17 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   font-family: var(--cc-font);
   text-transform: uppercase;
   letter-spacing: var(--cc-track-wide);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- Shared utilities ---------- */
 .cc-section { position: relative; }
 
 .cc-title {
-  font-family: var(--cc-font);
+  font-family: var(--cc-font-heading);
   text-transform: uppercase;
   letter-spacing: var(--cc-track);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.05;
   margin: 0;
   /* Dawn forces the scheme foreground colour on h1–h5; follow the section's colour instead
@@ -64,7 +66,8 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   overflow-wrap: normal;
 }
 
-.cc-italic { font-style: italic; }
+/* Taglines and genre descriptions: EB Garamond Regular Italic */
+.cc-italic { font-family: var(--cc-font); font-style: italic; font-weight: 400; }
 
 .cc-dark {
   position: relative;
@@ -164,7 +167,7 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   padding: 0.8rem 2.8rem;
   font-family: var(--cc-font);
   font-size: 1.45rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--cc-track-wide);
   text-transform: uppercase;
   text-decoration: none;
@@ -602,8 +605,9 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   justify-content: space-between;
   align-items: center;
   padding: 1.4rem 0;
+  font-family: var(--cc-font);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--cc-track-wide);
   list-style: none;
   cursor: pointer;
