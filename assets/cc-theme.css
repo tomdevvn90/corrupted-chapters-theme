@@ -56,6 +56,12 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   font-weight: 500;
   line-height: 1.05;
   margin: 0;
+  /* Dawn forces the scheme foreground colour on h1–h5; follow the section's colour instead
+     (needed on the light mobile "Upcoming releases" panel). */
+  color: inherit;
+  /* Dawn uses word-break: break-word on headings, which split "CORRUPTIO / N" on mobile. */
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .cc-italic { font-style: italic; }
@@ -107,7 +113,7 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 
 .cc-flourish {
   flex: 0 0 auto;
-  width: 70px;
+  width: 44px; /* narrow on mobile so one-word lines like "CORRUPTION" fit beside the flourishes */
   height: 12px;
   color: currentColor;
 }
@@ -124,10 +130,9 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   gap: 1.2rem;
   font-size: clamp(2.8rem, 6vw, 3.8rem);
 }
-.cc-section-title span { max-width: 14ch; }
+.cc-section-title span { min-width: 0; }
 @media screen and (min-width: 750px) {
   .cc-section-title { gap: 2rem; }
-  .cc-section-title span { max-width: none; }
 }
 
 .cc-section-sub {
@@ -449,7 +454,8 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 
 /* ---------- Collective ---------- */
 .cc-collective { padding: 5.6rem 0; }
-.cc-collective__heading { font-size: clamp(3rem, 5.5vw, 3.6rem); max-width: 16ch; margin: 0 auto; }
+/* Mockup wraps as "Welcome to the / Corrupted / Collective"; a ch-based max-width forced 4 lines. */
+.cc-collective__heading { font-size: clamp(3rem, 5.5vw, 3.6rem); max-width: 32rem; margin: 0 auto; }
 @media screen and (min-width: 750px) {
   .cc-collective { padding: 3.6rem 0 4rem; }
   .cc-collective__heading { max-width: none; }
@@ -569,7 +575,7 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 }
 .cc-instagram__handle-name { display: block; }
 @media screen and (max-width: 749px) {
-  .cc-instagram__handle { display: inline-grid; grid-template-columns: auto 1fr; column-gap: 1.4rem; }
+  .cc-instagram__handle { display: inline-grid; grid-template-columns: auto 1fr; column-gap: 1.4rem; row-gap: 0.2rem; line-height: 1.3; }
   .cc-instagram__handle svg { grid-row: span 2; width: 28px; height: 28px; }
 }
 @media screen and (min-width: 750px) {
