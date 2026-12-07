@@ -32,7 +32,7 @@
         <a class="cc-btn cc-btn--solid" href="{{ section.settings.button_link_1 | default: '#' }}">{{ section.settings.button_label_1 | escape }}</a>
       {%- endif -%}
       {%- if section.settings.button_label_2 != blank -%}
-        <a class="cc-btn cc-btn--outline" href="{{ section.settings.button_link_2 | default: '#' }}">{{ section.settings.button_label_2 | escape }}</a>
+        <a class="cc-btn cc-btn--outline" href="{{ section.settings.button_link_2 | default: '#join' }}">{{ section.settings.button_label_2 | escape }}</a>
       {%- endif -%}
     </div>
   </div>
@@ -55,7 +55,7 @@
     { "type": "text", "id": "button_label_1", "label": "Button 1 label", "default": "Explore pre-orders" },
     { "type": "url", "id": "button_link_1", "label": "Button 1 link" },
     { "type": "text", "id": "button_label_2", "label": "Button 2 label", "default": "Join the waitlist" },
-    { "type": "url", "id": "button_link_2", "label": "Button 2 link" }
+    { "type": "url", "id": "button_link_2", "label": "Button 2 link", "info": "Leave empty to scroll to the Collective sign-up." }
   ],
   "presets": [{ "name": "CC – Hero" }]
 }
