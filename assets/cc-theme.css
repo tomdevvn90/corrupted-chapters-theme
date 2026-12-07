@@ -14,6 +14,22 @@
   /* Headings: Cinzel 400 uppercase. Body, nav, buttons, italics: EB Garamond. */
   --cc-font-heading: 'Cinzel', Georgia, 'Times New Roman', serif;
   --cc-font: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  /* Type scale — one source of truth for the homepage sections and Dawn's own pages.
+     Values are taken from the Concept 2 mockups (mobile → desktop). */
+  --cc-fs-display: clamp(4rem, 9vw, 6.8rem);   /* hero headline only */
+  --cc-fs-h1: clamp(3.4rem, 6.5vw, 5rem);       /* page titles (h1, Dawn .h0) */
+  --cc-fs-h2: clamp(2.8rem, 6vw, 3.8rem);       /* section titles */
+  --cc-fs-h3: clamp(2.4rem, 4.5vw, 3rem);
+  --cc-fs-h4: clamp(2rem, 3vw, 2.4rem);
+  --cc-fs-h5: 1.8rem;
+  --cc-fs-h6: 1.6rem;
+  --cc-fs-lead: clamp(1.8rem, 2vw, 2rem);       /* intro / tagline paragraphs */
+  --cc-fs-body: 1.7rem;                         /* 1.8rem from 750px; EB Garamond reads small */
+  --cc-fs-body-sm: 1.5rem;                      /* footer links, secondary text */
+  --cc-fs-small: 1.3rem;                        /* labels, captions, copyright */
+  --cc-fs-button: 1.45rem;
+  --cc-lh-heading: 1.1;
+  --cc-lh-body: 1.5;
   --cc-track: 0.06em;
   --cc-track-wide: 0.12em;
 
@@ -27,9 +43,32 @@
 body {
   font-family: var(--cc-font);
   font-weight: 400;
+  font-size: var(--cc-fs-body);
+  line-height: var(--cc-lh-body);
   letter-spacing: 0.01em;
   background: var(--cc-black);
 }
+@media screen and (min-width: 750px) {
+  :root { --cc-fs-body: 1.8rem; --cc-fs-body-sm: 1.6rem; --cc-fs-small: 1.4rem; }
+}
+
+/* Base heading sizes (Dawn's defaults were tuned for its sans-serif) */
+h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5 { line-height: var(--cc-lh-heading); }
+/* Dawn tags page titles with .h0 → treat as h1; the hero uses --cc-fs-display directly */
+h1, .h0, .h1 { font-size: var(--cc-fs-h1); }
+h2, .h2 { font-size: var(--cc-fs-h2); }
+h3, .h3 { font-size: var(--cc-fs-h3); }
+h4, .h4 { font-size: var(--cc-fs-h4); }
+h5, .h5 { font-size: var(--cc-fs-h5); }
+h6 {
+  font-family: var(--cc-font-heading);
+  font-size: var(--cc-fs-h6);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--cc-track);
+}
+p, li, .rte { font-size: inherit; }
+small, .caption { font-size: var(--cc-fs-small); }
 
 h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   font-family: var(--cc-font-heading);
@@ -167,7 +206,7 @@ summary,
   align-items: center;
   justify-content: center;
   gap: 1.2rem;
-  font-size: clamp(2.8rem, 6vw, 3.8rem);
+  font-size: var(--cc-fs-h2);
 }
 .cc-section-title span { min-width: 0; }
 @media screen and (min-width: 750px) {
@@ -177,7 +216,7 @@ summary,
 .cc-section-sub {
   margin: 0.8rem auto 0;
   max-width: 62rem;
-  font-size: 1.8rem;
+  font-size: var(--cc-fs-body);
   line-height: 1.35;
 }
 .cc-section-sub p { margin: 0; }
@@ -202,7 +241,7 @@ summary,
   min-height: 4.4rem;
   padding: 0.8rem 2.8rem;
   font-family: var(--cc-font);
-  font-size: 1.45rem;
+  font-size: var(--cc-fs-button);
   font-weight: 600;
   letter-spacing: var(--cc-track-wide);
   text-transform: uppercase;
@@ -292,7 +331,7 @@ summary,
 }
 /* Desktop nav per mockup: EB Garamond semibold, full ivory, slightly larger, tight tracking */
 .header__menu-item {
-  font-size: 1.6rem;
+  font-size: var(--cc-fs-body-sm);
   letter-spacing: 0.02em;
   color: var(--cc-ivory);
 }
@@ -384,14 +423,14 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-hero__kicker { max-width: none; }
 }
 .cc-hero__heading {
-  font-size: clamp(4rem, 9vw, 6.8rem);
+  font-size: var(--cc-fs-display);
   line-height: 1;
   margin-top: 0.2rem;
 }
 .cc-hero__text {
   max-width: 44rem;
   margin: 0 auto;
-  font-size: 1.9rem;
+  font-size: var(--cc-fs-lead);
   line-height: 1.4;
 }
 .cc-hero__text p { margin: 0; }
@@ -462,12 +501,12 @@ details[open] > .header__menu-item { text-decoration: none; }
 }
 .cc-book__title {
   margin-top: 1.4rem;
-  font-size: 1.8rem;
+  font-size: var(--cc-fs-h5);
   line-height: 1.1;
 }
 .cc-book__label {
   margin: 0.4rem 0 0;
-  font-size: 1.35rem;
+  font-size: var(--cc-fs-small);
   font-weight: 600;
   letter-spacing: var(--cc-track-wide);
   text-transform: uppercase;
@@ -505,11 +544,11 @@ details[open] > .header__menu-item { text-decoration: none; }
   background: radial-gradient(ellipse 70% 60% at 50% 35%, rgba(184, 184, 184, 0.08), transparent 70%), rgba(8, 8, 8, 0.6);
   box-shadow: inset 0 0 0 10px rgba(8, 8, 8, 0.6), inset 0 0 0 11px rgba(184, 184, 184, 0.25);
 }
-.cc-arch__title { font-size: clamp(3rem, 6vw, 3.8rem); }
+.cc-arch__title { font-size: var(--cc-fs-h2); }
 .cc-arch .cc-divider { margin: 1rem auto 1.2rem; width: 140px; }
 .cc-arch__text {
   max-width: 32rem;
-  font-size: 1.8rem;
+  font-size: var(--cc-fs-body);
   line-height: 1.35;
 }
 .cc-arch__text p { margin: 0; }
@@ -523,8 +562,8 @@ details[open] > .header__menu-item { text-decoration: none; }
 }
 .cc-feature__inner { width: 100%; padding-top: 5.6rem; padding-bottom: 5.6rem; }
 .cc-feature__content { max-width: 50rem; margin: 0 auto; }
-.cc-feature__heading { font-size: clamp(3rem, 6vw, 3.6rem); line-height: 1.08; }
-.cc-feature__text { font-size: 1.8rem; line-height: 1.4; }
+.cc-feature__heading { font-size: var(--cc-fs-h2); line-height: 1.08; }
+.cc-feature__text { font-size: var(--cc-fs-body); line-height: 1.4; }
 .cc-feature__text p { margin: 0 0 1rem; }
 @media screen and (min-width: 750px) {
   .cc-feature { min-height: var(--cc-min-h, 320px); }
@@ -551,13 +590,13 @@ details[open] > .header__menu-item { text-decoration: none; }
 /* ---------- Collective ---------- */
 .cc-collective { padding: 5.6rem 0; }
 /* Mockup wraps as "Welcome to the / Corrupted / Collective"; a ch-based max-width forced 4 lines. */
-.cc-collective__heading { font-size: clamp(3rem, 5.5vw, 3.6rem); max-width: 32rem; margin: 0 auto; }
+.cc-collective__heading { font-size: var(--cc-fs-h2); max-width: 32rem; margin: 0 auto; }
 @media screen and (min-width: 750px) {
   .cc-collective { padding: 3.6rem 0 4rem; }
   .cc-collective__heading { max-width: none; }
   .cc-collective .cc-divider { margin: 0.8rem auto 1rem; }
 }
-.cc-collective__text { max-width: 60rem; margin: 0 auto; font-size: 1.8rem; line-height: 1.4; }
+.cc-collective__text { max-width: 60rem; margin: 0 auto; font-size: var(--cc-fs-body); line-height: 1.4; }
 .cc-collective__text p { margin: 0; }
 .cc-collective__form { max-width: 60rem; margin: 2.4rem auto 0; }
 .cc-collective__row {
@@ -574,7 +613,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   background: transparent;
   color: var(--cc-ivory);
   font-family: var(--cc-font);
-  font-size: 1.7rem;
+  font-size: var(--cc-fs-body);
 }
 .cc-input::placeholder { color: var(--cc-ivory); opacity: 0.85; }
 .cc-input:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: -2px; }
@@ -609,7 +648,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   margin: 1.6rem 0 0;
   padding: 0;
   border: 0;
-  font-size: 1.7rem;
+  font-size: var(--cc-fs-body);
 }
 .cc-collective__interests legend { width: 100%; margin-bottom: 0.6rem; }
 @media screen and (min-width: 750px) {
@@ -628,7 +667,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   box-shadow: inset 0 0 0 3px var(--cc-black);
 }
 .cc-check input:focus-visible + .cc-check__box { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
-.cc-form-message { margin: 1.2rem 0 0; font-style: italic; font-size: 1.8rem; }
+.cc-form-message { margin: 1.2rem 0 0; font-style: italic; font-size: var(--cc-fs-body); }
 .cc-form-message--error { color: #e8a0a0; }
 
 /* ---------- Instagram ---------- */
@@ -639,7 +678,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   background: var(--cc-black);
   border-top: 1px solid rgba(184, 184, 184, 0.15);
 }
-.cc-instagram .cc-section-title { font-size: clamp(2.6rem, 5vw, 3.2rem); margin-bottom: 2.4rem; }
+.cc-instagram .cc-section-title { font-size: var(--cc-fs-h3); margin-bottom: 2.4rem; }
 .cc-instagram__grid {
   list-style: none;
   margin: 0 auto;
@@ -666,7 +705,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   text-transform: uppercase;
   letter-spacing: var(--cc-track-wide);
   font-weight: 600;
-  font-size: 1.3rem;
+  font-size: var(--cc-fs-small);
   text-align: left;
 }
 .cc-instagram__handle-name { display: block; }
@@ -680,7 +719,7 @@ details[open] > .header__menu-item { text-decoration: none; }
     color: var(--cc-black);
     background: radial-gradient(ellipse 80% 90% at 50% 40%, #e3e3e3, var(--cc-light-stone) 70%);
   }
-  .cc-instagram__handle { font-size: 1.6rem; }
+  .cc-instagram__handle { font-size: var(--cc-fs-body-sm); }
   /* candlelight is too faint on the light stone band; use stone for contrast */
   .cc-instagram--light .cc-instagram__handle:hover { color: var(--cc-stone); }
   .cc-instagram__handle span:first-of-type { display: none; }
@@ -711,7 +750,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 .cc-footer__col-title::-webkit-details-marker { display: none; }
 .cc-footer__chevron { transition: transform var(--cc-hover); }
 .cc-footer__col[open] .cc-footer__chevron { transform: rotate(180deg); }
-.cc-footer__col-body { padding: 0 0 1.6rem; font-size: 1.6rem; line-height: 1.5; }
+.cc-footer__col-body { padding: 0 0 1.6rem; font-size: var(--cc-fs-body-sm); line-height: 1.5; }
 .cc-footer__col-body ul { list-style: none; margin: 0; padding: 0; }
 .cc-footer__col-body p { margin: 0; }
 .cc-footer a { color: inherit; text-decoration: none; }
@@ -744,7 +783,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 .cc-footer__copyright {
   margin: 0;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: var(--cc-fs-body-sm);
 }
 @media screen and (min-width: 750px) {
   .cc-footer { padding: 3.2rem 0; }
@@ -760,9 +799,9 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-footer__col { border: 0; border-left: 1px solid rgba(184, 184, 184, 0.3); padding-left: 3.2rem; }
   .cc-footer__col-title { padding: 0 0 0.6rem; pointer-events: none; }
   .cc-footer__chevron { display: none; }
-  .cc-footer__col-body { padding: 0; font-size: 1.5rem; line-height: 1.4; }
+  .cc-footer__col-body { padding: 0; font-size: var(--cc-fs-body-sm); line-height: 1.4; }
   .cc-footer__bottom { flex-direction: row; justify-content: space-between; margin-top: 3.2rem; padding-top: 1.6rem; }
   .cc-footer__bottom::before { display: block; left: 5rem; right: 5rem; }
   .cc-footer__bottom .cc-footer__social { order: 0; }
-  .cc-footer__copyright { text-align: left; font-size: 1.3rem; }
+  .cc-footer__copyright { text-align: left; font-size: var(--cc-fs-small); }
 }
