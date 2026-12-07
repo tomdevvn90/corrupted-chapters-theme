@@ -23,6 +23,7 @@
           "type": "column",
           "settings": {
             "title": "About the store",
+            "show_email": true,
             "text": "<p><a href=\"/pages/about\" title=\"About Us\">About Us</a></p>"
           }
         }

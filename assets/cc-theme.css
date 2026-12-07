@@ -718,14 +718,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 .cc-footer__col-body a:hover,
 .cc-footer__email:hover,
 .cc-footer__social a:hover { color: var(--cc-candle); }
-.cc-footer__contact {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.6rem;
-  margin-top: 2.4rem;
-}
-.cc-footer__email { display: inline-flex; align-items: center; gap: 1rem; font-size: 1.6rem; }
+.cc-footer__email-line { margin: 0; }
 .cc-footer__social { list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; }
 /* Socket (bottom bar): stacked + centred on mobile, copyright left / social right from 750px */
 .cc-footer__bottom {
@@ -745,6 +738,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   left: 1.5rem;
   right: 1.5rem;
   border-top: 1px solid rgba(184, 184, 184, 0.3);
+  display: none; /* mobile: the last accordion row's border already separates the socket */
 }
 .cc-footer__bottom .cc-footer__social { order: -1; }
 .cc-footer__copyright {
@@ -757,7 +751,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-footer__inner {
     display: grid;
     grid-template-columns: 220px 1fr;
-    grid-template-areas: 'logo cols' 'logo contact';
+    grid-template-areas: 'logo cols';
     column-gap: 4rem;
     align-items: start;
   }
@@ -767,9 +761,8 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-footer__col-title { padding: 0 0 0.6rem; pointer-events: none; }
   .cc-footer__chevron { display: none; }
   .cc-footer__col-body { padding: 0; font-size: 1.5rem; line-height: 1.4; }
-  .cc-footer__contact { grid-area: contact; flex-direction: row; justify-content: flex-end; margin-top: 1.2rem; }
   .cc-footer__bottom { flex-direction: row; justify-content: space-between; margin-top: 3.2rem; padding-top: 1.6rem; }
-  .cc-footer__bottom::before { left: 5rem; right: 5rem; }
+  .cc-footer__bottom::before { display: block; left: 5rem; right: 5rem; }
   .cc-footer__bottom .cc-footer__social { order: 0; }
   .cc-footer__copyright { text-align: left; font-size: 1.3rem; }
 }

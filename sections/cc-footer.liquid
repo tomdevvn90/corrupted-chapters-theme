@@ -23,18 +23,12 @@
             {%- if block.settings.text != blank -%}
               <div class="cc-footer__text">{{ block.settings.text }}</div>
             {%- endif -%}
+            {%- if block.settings.show_email and section.settings.email != blank -%}
+              <p class="cc-footer__email-line"><a class="cc-footer__email" href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a></p>
+            {%- endif -%}
           </div>
         </details>
       {%- endfor -%}
-    </div>
-
-    <div class="cc-footer__contact">
-      {%- if section.settings.email != blank -%}
-        <a class="cc-footer__email" href="mailto:{{ section.settings.email }}">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><rect x="2.5" y="5" width="19" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-          <span>{{ section.settings.email | escape }}</span>
-        </a>
-      {%- endif -%}
     </div>
   </div>
 
@@ -82,7 +76,8 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Help" },
         { "type": "link_list", "id": "menu", "label": "Menu" },
-        { "type": "richtext", "id": "text", "label": "Text (shown under the menu)" }
+        { "type": "richtext", "id": "text", "label": "Text (shown under the menu)" },
+        { "type": "checkbox", "id": "show_email", "label": "Show contact email", "default": false }
       ]
     }
   ],
@@ -93,7 +88,7 @@
       "blocks": [
         { "type": "column", "settings": { "title": "Help" } },
         { "type": "column", "settings": { "title": "Legal" } },
-        { "type": "column", "settings": { "title": "About the store" } }
+        { "type": "column", "settings": { "title": "About the store", "show_email": true } }
       ]
     }
   ]
