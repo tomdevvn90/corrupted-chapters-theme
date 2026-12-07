@@ -551,6 +551,21 @@ details[open] > .header__menu-item { text-decoration: none; }
   background: radial-gradient(ellipse 70% 60% at 50% 35%, rgba(184, 184, 184, 0.08), transparent 70%), rgba(8, 8, 8, 0.6);
   box-shadow: inset 0 0 0 10px rgba(8, 8, 8, 0.6), inset 0 0 0 11px rgba(184, 184, 184, 0.25);
 }
+/* The bundled artwork already contains the two arches: drop the drawn frame on desktop.
+   Mobile stacks the arches, so the drawn frames stay there. */
+@media screen and (min-width: 750px) {
+  .cc-genres--image-arches .cc-arch__frame { border: 0; background: none; box-shadow: none; }
+  /* darker band behind the section title, which sits over the tracery */
+  .cc-genres--image-arches .cc-overlay {
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.8) 0, rgba(8, 8, 8, var(--cc-overlay, 0.45)) 22%);
+  }
+}
+/* Mobile: the tall crop would land on the busy centre column; show the left arch instead */
+@media screen and (max-width: 749px) {
+  .cc-genres .cc-media-cover img { object-position: 15% 50%; }
+  /* nudge the Beautifully Bound crop off the book stack so the copy stays legible */
+  .cc-feature .cc-media-cover img { object-position: 62% 50%; }
+}
 .cc-arch__title { font-size: var(--cc-fs-h2); }
 .cc-arch .cc-divider { margin: 1rem auto 1.2rem; width: 140px; }
 .cc-arch__text {
@@ -586,6 +601,10 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-feature--light .cc-btn--outline { --cc-btn-frame: var(--cc-frame-ink); color: var(--cc-black); }
   .cc-feature--light .cc-btn--outline:hover { --cc-btn-frame: var(--cc-frame-ink-hover); color: var(--cc-stone); }
   .cc-feature--light.cc-placeholder-bg--stone { background-color: var(--cc-light-stone); }
+}
+/* keep right-aligned copy clear of the candelabra at the artwork's right edge */
+@media screen and (min-width: 990px) {
+  .cc-feature--right .cc-feature__content { margin-right: 12rem; }
 }
 @media screen and (max-width: 749px) {
   .cc-placeholder-bg--stone {

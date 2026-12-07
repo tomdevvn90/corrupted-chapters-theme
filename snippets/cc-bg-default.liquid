@@ -1,0 +1,39 @@
+{%- comment -%}
+  Renders a bundled background image (assets/cc-bg-<name>.webp plus a 1200px copy).
+  Sections use it when the merchant hasn't picked an image, so the homepage ships with the
+  approved artwork while the image pickers can still override it.
+
+  Accepts:
+  - name {String}: hero | releases | genres | craft | collective | story
+  - loading {String}: 'eager' for above-the-fold, defaults to 'lazy'
+  - class {String}: optional class on the <img>
+
+  Usage:
+  {% render 'cc-bg-default', name: 'hero', loading: 'eager' %}
+{%- endcomment -%}
+{%- liquid
+  case name
+    when 'hero', 'releases'
+      assign w = 2007
+      assign h = 783
+    when 'genres'
+      assign w = 2117
+      assign h = 743
+    else
+      assign w = 2172
+      assign h = 724
+  endcase
+  assign full = 'cc-bg-' | append: name | append: '.webp' | asset_url
+  assign small = 'cc-bg-' | append: name | append: '-1200.webp' | asset_url
+-%}
+<img
+  src="{{ full }}"
+  srcset="{{ small }} 1200w, {{ full }} {{ w }}w"
+  sizes="100vw"
+  width="{{ w }}"
+  height="{{ h }}"
+  alt=""
+  loading="{{ loading | default: 'lazy' }}"
+  {% if loading == 'eager' %}fetchpriority="high"{% endif %}
+  {% if class %}class="{{ class }}"{% endif %}
+>

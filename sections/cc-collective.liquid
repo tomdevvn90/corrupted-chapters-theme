@@ -12,6 +12,8 @@
     <div class="cc-media-cover">
       {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
     </div>
+  {%- else -%}
+    <div class="cc-media-cover">{% render 'cc-bg-default', name: 'collective' %}</div>
   {%- endif -%}
   <div class="cc-overlay"></div>
 

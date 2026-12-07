@@ -13,6 +13,20 @@
         {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
       {%- endif -%}
     </div>
+  {%- else -%}
+    {%- liquid
+      # bundled artwork per placeholder: books = Beautifully Bound, stone = The Story Behind
+      case section.settings.placeholder
+        when 'books'
+          assign default_bg = 'craft'
+        when 'stone'
+          assign default_bg = 'story'
+      endcase
+    -%}
+    {%- if default_bg -%}
+      {%- comment -%} The light stone artwork is desktop-only; mobile keeps the dark mockup look {%- endcomment -%}
+      <div class="cc-media-cover{% if default_bg == 'story' %} cc-only-desktop{% endif %}">{% render 'cc-bg-default', name: default_bg %}</div>
+    {%- endif -%}
   {%- endif -%}
   <div class="cc-overlay"></div>
 

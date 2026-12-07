@@ -13,6 +13,8 @@
         {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: section.settings.image.alt | escape }}
       {%- endif -%}
     </div>
+  {%- else -%}
+    <div class="cc-hero__media cc-media-cover">{% render 'cc-bg-default', name: 'hero', loading: 'eager' %}</div>
   {%- endif -%}
   <div class="cc-overlay"></div>
 
