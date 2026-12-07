@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  /* logo flourish from the mobile mockup: tapered rule, double scroll, bead (points right; mirror for the right side) */
+  --cc-logo-flourish-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 16'%3E%3Cpath d='M0 8L29 7.1V8.9Z'/%3E%3Cpath d='M29 8C31 2.6 37.5 2.4 37.6 5.9 37.7 7.6 35.4 7.9 35 6.5M29 8C31 13.4 37.5 13.6 37.6 10.1 37.7 8.4 35.4 8.1 35 9.5' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3Ccircle cx='41' cy='8' r='1.7'/%3E%3Cpath d='M43.5 8H48' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E");
   --cc-flourish-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6h78' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M84 6c3-4 7-4 10 0-3 4-7 4-10 0z' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M104 0l2 6-2 6-2-6z'/%3E%3Cpath d='M110 6h10' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
   --cc-black: #080808;
   --cc-stone: #555555;
@@ -906,13 +908,34 @@ details[open] > .header__menu-item { text-decoration: none; }
     content: '';
     position: absolute;
     top: 50%;
-    width: 4.4rem;
-    height: 1.2rem;
-    margin-top: -0.6rem;
+    width: 4.8rem;
+    height: 1.6rem;
+    margin-top: -0.8rem;
     background: currentColor;
-    -webkit-mask: var(--cc-flourish-mask) center / contain no-repeat;
-            mask: var(--cc-flourish-mask) center / contain no-repeat;
+    -webkit-mask: var(--cc-logo-flourish-mask) center / contain no-repeat;
+            mask: var(--cc-logo-flourish-mask) center / contain no-repeat;
   }
-  .cc-footer__logo::before { right: calc(100% + 1rem); }
-  .cc-footer__logo::after { left: calc(100% + 1rem); transform: scaleX(-1); }
+  .cc-footer__logo::before { right: calc(100% + 0.4rem); }
+  .cc-footer__logo::after { left: calc(100% + 0.4rem); transform: scaleX(-1); }
+}
+
+/* Mobile header: smaller logo flanked by the logo flourishes, as in the mobile mockup.
+   !important: the logo width comes from an inline style (theme setting) on .cc-header-logo.
+   The flourishes are absolutely positioned so the header grid keeps the logo centred. */
+@media screen and (max-width: 989px) {
+  .cc-header-logo { position: relative; width: 10.4rem !important; }
+  .cc-header-logo::before,
+  .cc-header-logo::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 2.2rem;
+    height: 0.74rem;
+    margin-top: -0.37rem;
+    background: currentColor;
+    -webkit-mask: var(--cc-logo-flourish-mask) center / contain no-repeat;
+            mask: var(--cc-logo-flourish-mask) center / contain no-repeat;
+  }
+  .cc-header-logo::before { right: calc(100% + 0.2rem); }
+  .cc-header-logo::after { left: calc(100% + 0.2rem); transform: scaleX(-1); }
 }
