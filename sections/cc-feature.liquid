@@ -1,11 +1,18 @@
 {%- comment -%} Corrupted Chapters – Feature banner (used for Craftsmanship and Brand story) {%- endcomment -%}
+{%- liquid
+  # Desktop-only image: mobile keeps the placeholder background instead (light artwork under ivory mobile copy is unreadable)
+  assign desktop_only = false
+  if section.settings.image_desktop_only and section.settings.image_mobile == blank
+    assign desktop_only = true
+  endif
+-%}
 <section
   id="cc-feature-{{ section.id }}"
-  class="cc-feature cc-feature--{{ section.settings.position }} cc-feature--{{ section.settings.tone }} cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--{{ section.settings.placeholder }}{% endif %}"
+  class="cc-feature cc-feature--{{ section.settings.position }} cc-feature--{{ section.settings.tone }} cc-dark{% if section.settings.image == blank or desktop_only %} cc-placeholder-bg cc-placeholder-bg--{{ section.settings.placeholder }}{% endif %}"
   style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --cc-min-h: {{ section.settings.height }}px;"
 >
   {%- if section.settings.image != blank -%}
-    <div class="cc-media-cover">
+    <div class="cc-media-cover{% if desktop_only %} cc-only-desktop{% endif %}">
       {%- if section.settings.image_mobile != blank -%}
         {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: class: 'cc-only-mobile', loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
         {{ section.settings.image | image_url: width: 3000 | image_tag: class: 'cc-only-desktop', loading: 'lazy', sizes: '100vw', widths: '1100, 1500, 2000, 3000', alt: '' }}
@@ -56,6 +63,7 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Background image (desktop)" },
     { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)" },
+    { "type": "checkbox", "id": "image_desktop_only", "label": "Show desktop image on desktop only", "default": false, "info": "When no mobile image is set, mobile keeps the plain dark background." },
     {
       "type": "select", "id": "placeholder", "label": "Placeholder (when no image)", "default": "books",
       "options": [
