@@ -1,0 +1,62 @@
+{%- comment -%} Corrupted Chapters – Hero (Concept 2) {%- endcomment -%}
+<section
+  id="cc-hero-{{ section.id }}"
+  class="cc-hero cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--cathedral{% endif %}"
+  style="--cc-min-h: {{ section.settings.height_desktop }}px; --cc-min-h-mobile: {{ section.settings.height_mobile }}px; --cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="cc-hero__media cc-media-cover">
+      {%- if section.settings.image_mobile != blank -%}
+        {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: class: 'cc-only-mobile', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '600, 900, 1200', alt: section.settings.image_mobile.alt | escape }}
+        {{ section.settings.image | image_url: width: 3000 | image_tag: class: 'cc-only-desktop', loading: 'eager', sizes: '100vw', widths: '1100, 1500, 2000, 3000', alt: section.settings.image.alt | escape }}
+      {%- else -%}
+        {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: section.settings.image.alt | escape }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="cc-overlay"></div>
+
+  <div class="cc-hero__content page-width">
+    {%- if section.settings.kicker != blank -%}
+      <p class="cc-hero__kicker cc-title">{{ section.settings.kicker | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1 class="cc-hero__heading cc-title">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    {%- render 'cc-ornament', style: 'divider' -%}
+    {%- if section.settings.text != blank -%}
+      <div class="cc-hero__text cc-italic">{{ section.settings.text }}</div>
+    {%- endif -%}
+    <div class="cc-buttons">
+      {%- if section.settings.button_label_1 != blank -%}
+        <a class="cc-btn cc-btn--solid" href="{{ section.settings.button_link_1 | default: '#' }}">{{ section.settings.button_label_1 | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.button_label_2 != blank -%}
+        <a class="cc-btn cc-btn--outline" href="{{ section.settings.button_link_2 | default: '#' }}">{{ section.settings.button_label_2 | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Hero",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Portrait crop for mobile." },
+    { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 35 },
+    { "type": "range", "id": "height_desktop", "label": "Min height (desktop)", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 560 },
+    { "type": "range", "id": "height_mobile", "label": "Min height (mobile)", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 620 },
+    { "type": "text", "id": "kicker", "label": "Small heading", "default": "Welcome to your" },
+    { "type": "text", "id": "heading", "label": "Large heading", "default": "Corruption" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Exclusive special editions for readers who embrace the darker side of literature.</p>" },
+    { "type": "text", "id": "button_label_1", "label": "Button 1 label", "default": "Explore pre-orders" },
+    { "type": "url", "id": "button_link_1", "label": "Button 1 link" },
+    { "type": "text", "id": "button_label_2", "label": "Button 2 label", "default": "Join the waitlist" },
+    { "type": "url", "id": "button_link_2", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "CC – Hero" }]
+}
+{% endschema %}

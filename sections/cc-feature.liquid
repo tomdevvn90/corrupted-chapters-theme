@@ -1,0 +1,79 @@
+{%- comment -%} Corrupted Chapters – Feature banner (used for Craftsmanship and Brand story) {%- endcomment -%}
+<section
+  id="cc-feature-{{ section.id }}"
+  class="cc-feature cc-feature--{{ section.settings.position }} cc-feature--{{ section.settings.tone }} cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--{{ section.settings.placeholder }}{% endif %}"
+  style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --cc-min-h: {{ section.settings.height }}px;"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="cc-media-cover">
+      {%- if section.settings.image_mobile != blank -%}
+        {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: class: 'cc-only-mobile', loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+        {{ section.settings.image | image_url: width: 3000 | image_tag: class: 'cc-only-desktop', loading: 'lazy', sizes: '100vw', widths: '1100, 1500, 2000, 3000', alt: '' }}
+      {%- else -%}
+        {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="cc-overlay"></div>
+
+  <div class="cc-feature__inner page-width">
+    <div class="cc-feature__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cc-feature__heading cc-title">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- render 'cc-ornament', style: 'divider' -%}
+      {%- if section.settings.text != blank -%}
+        <div class="cc-feature__text{% if section.settings.italic %} cc-italic{% endif %}">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div class="cc-buttons">
+          <a class="cc-btn cc-btn--outline" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Feature banner",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)" },
+    {
+      "type": "select", "id": "placeholder", "label": "Placeholder (when no image)", "default": "books",
+      "options": [
+        { "value": "books", "label": "Books / candlelight" },
+        { "value": "library", "label": "Gothic library" },
+        { "value": "stone", "label": "Light stone" }
+      ]
+    },
+    { "type": "range", "id": "overlay", "label": "Overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 35 },
+    { "type": "range", "id": "height", "label": "Min height (desktop)", "min": 240, "max": 800, "step": 20, "unit": "px", "default": 320 },
+    {
+      "type": "select", "id": "position", "label": "Text position (desktop)", "default": "right",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select", "id": "tone", "label": "Desktop tone", "default": "dark",
+      "options": [
+        { "value": "dark", "label": "Dark (light text)" },
+        { "value": "light", "label": "Light stone (dark text)" }
+      ],
+      "info": "Mobile always uses the dark tone, as in the mockup."
+    },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Beautifully bound.\nDeliciously corrupted." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>From richly sprayed edges and intricate foil detailing to exclusive artwork and collectible editions, every release is crafted for readers who crave something more than ordinary.</p>" },
+    { "type": "checkbox", "id": "italic", "label": "Italic text", "default": false },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "CC – Feature banner" }]
+}
+{% endschema %}

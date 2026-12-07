@@ -1,75 +1,206 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "cc-hero",
+      "settings": {
+        "overlay": 30,
+        "height_desktop": 560,
+        "height_mobile": 620,
+        "kicker": "Welcome to your",
+        "heading": "Corruption",
+        "text": "<p>Exclusive special editions for readers who embrace the darker side of literature.</p>",
+        "button_label_1": "Explore pre-orders",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Join the waitlist",
+        "button_link_2": "#collective"
+      }
+    },
+    "releases": {
+      "type": "cc-releases",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "b1": {
+          "type": "book",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "title": "The Silent Covenant"
           }
         },
-        "button": {
-          "type": "buttons",
+        "b2": {
+          "type": "book",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "A House of Shadows"
+          }
+        },
+        "b3": {
+          "type": "book",
+          "settings": {
+            "title": "The Beautiful Ruin"
+          }
+        },
+        "b4": {
+          "type": "book",
+          "settings": {
+            "title": "Sins of Velmere"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "heading": "Upcoming releases",
+        "text": "<p>Exclusive special editions, stunning designs, and highly anticipated titles coming soon.</p>",
+        "limit": 4,
+        "label": "Coming soon",
+        "overlay": 30,
+        "light_mobile": true
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "genres": {
+      "type": "cc-genres",
+      "blocks": {
+        "horror": {
+          "type": "genre",
+          "settings": {
+            "title": "Horror",
+            "text": "<p>Haunting stories, atmospheric terrors, and beautifully sinister editions.</p>",
+            "button_label": "Explore horror",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "romance": {
+          "type": "genre",
+          "settings": {
+            "title": "Dark Romance",
+            "text": "<p>Intense love, dangerous obsession, and morally complex stories.</p>",
+            "button_label": "Explore dark romance",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "horror",
+        "romance"
+      ],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "heading": "Choose your corruption",
+        "overlay": 45
+      }
+    },
+    "craft": {
+      "type": "cc-feature",
+      "settings": {
+        "placeholder": "books",
+        "overlay": 20,
+        "height": 320,
+        "position": "right",
+        "tone": "dark",
+        "heading": "Beautifully bound.\nDeliciously corrupted.",
+        "text": "<p>From richly sprayed edges and intricate foil detailing to exclusive artwork and collectible editions, every release is crafted for readers who crave something more than ordinary.</p>",
+        "italic": false,
+        "button_label": "Browse the shop",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "collective": {
+      "type": "cc-collective",
+      "blocks": {
+        "i1": {
+          "type": "interest",
+          "settings": {
+            "label": "Horror"
+          }
+        },
+        "i2": {
+          "type": "interest",
+          "settings": {
+            "label": "Dark Romance"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2"
+      ],
+      "settings": {
+        "overlay": 55,
+        "heading": "Welcome to the Corrupted Collective",
+        "text": "<p>Be the first to know about new releases, pre-orders, exclusive editions, and behind-the-scenes updates.</p>",
+        "placeholder": "Enter your email address",
+        "button_label": "Join the waitlist",
+        "interests_label": "I'm most interested in:",
+        "success": "Welcome to the Collective. Watch your inbox."
+      }
+    },
+    "story": {
+      "type": "cc-feature",
+      "settings": {
+        "placeholder": "stone",
+        "overlay": 10,
+        "height": 340,
+        "position": "center",
+        "tone": "light",
+        "heading": "The story behind\nCorrupted Chapters",
+        "text": "<p>A home for dark romance, horror, and beautifully crafted special edition books—for readers who are drawn to the intense, the twisted, and the extraordinary.</p>",
+        "italic": true,
+        "button_label": "About us",
+        "button_link": "/pages/about"
+      }
+    },
+    "instagram": {
+      "type": "cc-instagram",
+      "blocks": {
+        "p1": {
+          "type": "post",
+          "settings": {}
+        },
+        "p2": {
+          "type": "post",
+          "settings": {}
+        },
+        "p3": {
+          "type": "post",
+          "settings": {}
+        },
+        "p4": {
+          "type": "post",
+          "settings": {}
+        },
+        "p5": {
+          "type": "post",
+          "settings": {}
+        },
+        "p6": {
+          "type": "post",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "settings": {
+        "heading": "Follow the corruption",
+        "cta": "Follow us on Instagram",
+        "handle": "@corruptedchapters",
+        "profile_url": "https://www.instagram.com/corruptedchapters",
+        "tone": "light"
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "releases",
+    "genres",
+    "craft",
+    "collective",
+    "story",
+    "instagram"
   ]
 }

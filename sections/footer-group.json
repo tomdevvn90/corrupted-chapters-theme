@@ -2,27 +2,43 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
-    "footer": {
-      "type": "footer",
-      "blocks": {},
-      "block_order": [],
+    "cc_footer": {
+      "type": "cc-footer",
+      "blocks": {
+        "help": {
+          "type": "column",
+          "settings": {
+            "title": "Help",
+            "text": "<p><a href=\"/pages/faqs\" title=\"FAQs\">FAQs</a></p><p><a href=\"/pages/contact\" title=\"Contact Us\">Contact Us</a></p><p><a href=\"/pages/shipping-updates\" title=\"Shipping Updates\">Shipping Updates</a></p><p><a href=\"/policies/shipping-policy\" title=\"Policies\">Policies</a></p>"
+          }
+        },
+        "legal": {
+          "type": "column",
+          "settings": {
+            "title": "Legal",
+            "text": "<p><a href=\"/policies/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a></p><p><a href=\"/policies/terms-of-service\" title=\"Terms &amp; Agreements\">Terms &amp; Agreements</a></p><p><a href=\"/pages/legal-information\" title=\"Legal Information\">Legal Information</a></p>"
+          }
+        },
+        "about": {
+          "type": "column",
+          "settings": {
+            "title": "About the store",
+            "text": "<p><a href=\"/pages/about\" title=\"About Us\">About Us</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "help",
+        "legal",
+        "about"
+      ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "email": "corruptedchapters@gmail.com",
+        "copyright": "All Rights Reserved."
       }
     }
   },
   "order": [
-    "footer"
+    "cc_footer"
   ]
 }

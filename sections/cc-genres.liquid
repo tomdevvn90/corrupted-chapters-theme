@@ -1,0 +1,75 @@
+{%- comment -%} Corrupted Chapters – Choose your corruption (text-only arches, per client feedback) {%- endcomment -%}
+<section
+  id="cc-genres-{{ section.id }}"
+  class="cc-genres cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--cloister{% endif %}"
+  style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="cc-media-cover">
+      {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
+    </div>
+  {%- endif -%}
+  <div class="cc-overlay"></div>
+
+  <div class="cc-genres__inner page-width">
+    <div class="cc-section-head">
+      <h2 class="cc-section-title cc-title">
+        {%- render 'cc-ornament', style: 'flourish-left' -%}
+        <span>{{ section.settings.heading | escape }}</span>
+        {%- render 'cc-ornament', style: 'flourish-right' -%}
+      </h2>
+    </div>
+
+    <div class="cc-arches">
+      {%- for block in section.blocks -%}
+        <div class="cc-arch" {{ block.shopify_attributes }}>
+          <div class="cc-arch__frame">
+            <h3 class="cc-arch__title cc-title">{{ block.settings.title | escape }}</h3>
+            {%- render 'cc-ornament', style: 'divider' -%}
+            {%- if block.settings.text != blank -%}
+              <div class="cc-arch__text cc-italic">{{ block.settings.text }}</div>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <a class="cc-btn cc-btn--solid" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Choose your corruption",
+  "tag": "div",
+  "class": "cc-section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your corruption" },
+    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Architecture only. Client asked for no imagery inside the arches." },
+    { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 }
+  ],
+  "blocks": [
+    {
+      "type": "genre",
+      "name": "Genre",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Horror" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CC – Choose your corruption",
+      "blocks": [
+        { "type": "genre", "settings": { "title": "Horror", "text": "<p>Haunting stories, atmospheric terrors, and beautifully sinister editions.</p>", "button_label": "Explore horror" } },
+        { "type": "genre", "settings": { "title": "Dark Romance", "text": "<p>Intense love, dangerous obsession, and morally complex stories.</p>", "button_label": "Explore dark romance" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

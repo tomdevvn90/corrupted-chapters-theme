@@ -1,0 +1,12 @@
+{%- comment -%}
+  Corrupted Chapters ornaments.
+  style: 'divider' (line + star, under headings) | 'flourish-left' | 'flourish-right' (beside section titles)
+{%- endcomment -%}
+{%- case style -%}
+  {%- when 'flourish-left' -%}
+    <svg class="cc-flourish cc-flourish--left" viewBox="0 0 120 12" aria-hidden="true" focusable="false"><path d="M0 6h78" stroke="currentColor" stroke-width="1"/><path d="M84 6c3-4 7-4 10 0-3 4-7 4-10 0z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M104 0l2 6-2 6-2-6z" fill="currentColor"/><path d="M110 6h10" stroke="currentColor" stroke-width="1"/></svg>
+  {%- when 'flourish-right' -%}
+    <svg class="cc-flourish cc-flourish--right" viewBox="0 0 120 12" aria-hidden="true" focusable="false"><path d="M0 6h10" stroke="currentColor" stroke-width="1"/><path d="M16 0l2 6-2 6-2-6z" fill="currentColor"/><path d="M26 6c3-4 7-4 10 0-3 4-7 4-10 0z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M42 6h78" stroke="currentColor" stroke-width="1"/></svg>
+  {%- else -%}
+    <svg class="cc-divider" viewBox="0 0 220 20" aria-hidden="true" focusable="false"><path d="M0 10h96M124 10h96" stroke="currentColor" stroke-width="1"/><path d="M110 0l2.6 7.4L120 10l-7.4 2.6L110 20l-2.6-7.4L100 10l7.4-2.6z" fill="currentColor"/></svg>
+{%- endcase -%}
