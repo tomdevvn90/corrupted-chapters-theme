@@ -33,7 +33,7 @@
   <div class="cc-feature__inner page-width">
     <div class="cc-feature__content">
       {%- if section.settings.heading != blank -%}
-        <h2 class="cc-feature__heading cc-title">{{ section.settings.heading | newline_to_br }}</h2>
+        <h2 class="cc-feature__heading cc-title">{%- if section.settings.heading_kicker != blank -%}<span class="cc-title__kicker">{{ section.settings.heading_kicker | escape }}</span> {% endif -%}{{ section.settings.heading | newline_to_br }}</h2>
       {%- endif -%}
       {%- render 'cc-ornament', style: 'divider' -%}
       {%- if section.settings.text != blank -%}
@@ -82,6 +82,7 @@
       ],
       "info": "Mobile always uses the dark tone, as in the mockup."
     },
+    { "type": "text", "id": "heading_kicker", "label": "Heading lead-in", "info": "Optional first line, e.g. \"The story behind\". Smaller on mobile." },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Beautifully bound.\nDeliciously corrupted." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>From richly sprayed edges and intricate foil detailing to exclusive artwork and collectible editions, every release is crafted for readers who crave something more than ordinary.</p>" },
     { "type": "checkbox", "id": "italic", "label": "Italic text", "default": false },

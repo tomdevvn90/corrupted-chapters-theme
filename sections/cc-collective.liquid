@@ -19,7 +19,7 @@
 
   <span id="join" class="cc-anchor" aria-hidden="true"></span>
   <div class="cc-collective__inner page-width">
-    <h2 class="cc-collective__heading cc-title">{{ section.settings.heading | escape }}</h2>
+    <h2 class="cc-collective__heading cc-title">{%- if section.settings.heading_kicker != blank -%}<span class="cc-title__kicker">{{ section.settings.heading_kicker | escape }}</span> {% endif -%}{{ section.settings.heading | escape }}</h2>
     {%- render 'cc-ornament', style: 'divider' -%}
     {%- if section.settings.text != blank -%}
       <div class="cc-collective__text">{{ section.settings.text }}</div>
@@ -92,7 +92,8 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Background image" },
     { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Welcome to the Corrupted Collective" },
+    { "type": "text", "id": "heading_kicker", "label": "Heading lead-in", "info": "Optional, e.g. \"Welcome to the\". Its own smaller line on mobile." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Corrupted Collective" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Be the first to know about new releases, pre-orders, exclusive editions, and behind-the-scenes updates.</p>" },
     { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email address" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the waitlist" },

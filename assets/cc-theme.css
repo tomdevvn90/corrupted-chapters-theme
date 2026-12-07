@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  --cc-flourish-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6h78' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M84 6c3-4 7-4 10 0-3 4-7 4-10 0z' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M104 0l2 6-2 6-2-6z'/%3E%3Cpath d='M110 6h10' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
   --cc-black: #080808;
   --cc-stone: #555555;
   --cc-silver: #b8b8b8;
@@ -425,7 +426,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 .cc-hero__kicker {
   font-size: clamp(2.6rem, 5vw, 4.2rem);
   line-height: 1.1;
-  max-width: 12ch;
+  max-width: 22rem; /* mobile mockup breaks "Welcome to / your": "Welcome to" is ~196px wide at 26px */
   margin: 0 auto;
 }
 @media screen and (min-width: 750px) {
@@ -853,4 +854,65 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-footer__bottom::before { display: block; left: 5rem; right: 5rem; }
   .cc-footer__bottom .cc-footer__social { order: 0; }
   .cc-footer__copyright { text-align: left; font-size: var(--cc-fs-small); }
+}
+
+/* ---------- Heading lead-in ("The story behind" / "Welcome to the") ---------- */
+.cc-title__kicker { display: block; }
+@media screen and (min-width: 750px) {
+  /* desktop mockup sets the Collective heading on one line, same size */
+  .cc-collective .cc-title__kicker { display: inline; }
+}
+
+/* ---------- Mobile mockup alignment ---------- */
+.cc-footer__email-row { display: none; }
+@media screen and (max-width: 749px) {
+  .cc-title__kicker { font-size: 0.72em; margin-bottom: 0.2em; }
+
+  /* Upcoming releases: upright intro and heavier titles on the light panel */
+  .cc-releases .cc-section-sub { font-style: normal; }
+  .cc-releases--light-mobile .cc-book__title { font-weight: 600; }
+
+  /* Choose your corruption: title on a light stone band above the arches */
+  .cc-genres { padding-top: 0; }
+  .cc-genres .cc-section-head {
+    margin: 0 -1.5rem 2.4rem;
+    padding: 2.4rem 1.5rem;
+    color: var(--cc-black);
+    background: radial-gradient(ellipse 80% 120% at 50% 0%, #ebe7e5, var(--cc-paper) 70%, #a9a19e);
+  }
+  .cc-genres .cc-section-title { font-weight: 600; }
+  /* slimmer flourishes so "Choose your" fits on the first line (mockup: two lines) */
+  .cc-genres .cc-flourish { width: 3rem; }
+
+  /* The story behind: upright body copy */
+  .cc-feature--light .cc-feature__text.cc-italic { font-style: normal; }
+
+  /* Footer: email row + social above the rule, copyright below it */
+  .cc-footer__email-line { display: none; }
+  .cc-footer__email-row { display: block; order: -2; margin: 0; font-size: var(--cc-fs-body-sm); }
+  .cc-footer__email-row a { display: inline-flex; align-items: center; gap: 1rem; }
+  .cc-footer__copyright {
+    align-self: stretch;
+    margin: 0;
+    padding-top: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(184, 184, 184, 0.3);
+  }
+
+  /* Footer logo flanked by flourishes, as in the mockup */
+  .cc-footer__logo { position: relative; }
+  .cc-footer__logo::before,
+  .cc-footer__logo::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 4.4rem;
+    height: 1.2rem;
+    margin-top: -0.6rem;
+    background: currentColor;
+    -webkit-mask: var(--cc-flourish-mask) center / contain no-repeat;
+            mask: var(--cc-flourish-mask) center / contain no-repeat;
+  }
+  .cc-footer__logo::before { right: calc(100% + 1rem); }
+  .cc-footer__logo::after { left: calc(100% + 1rem); transform: scaleX(-1); }
 }
