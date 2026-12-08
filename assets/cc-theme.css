@@ -1022,3 +1022,89 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-feature { padding-top: var(--cc-mobile-offset, 0px); }
   .cc-collective { padding-top: max(5.6rem, var(--cc-mobile-offset, 0px)); }
 }
+/* The story behind (desktop): the approved artwork is a wide strip (~6:1), so keep the band compact
+   to limit how much of the columns at its edges the cover crop removes */
+@media screen and (min-width: 750px) {
+  .cc-feature--light.cc-feature--center .cc-feature__inner { padding-top: 2.8rem; padding-bottom: 2.8rem; }
+}
+
+/* ---------- Responsive pass (in-between widths) ---------- */
+/* Small phones (<390px): keep the launch banner on one line */
+@media screen and (max-width: 389px) {
+  .utility-bar .announcement-bar__message { letter-spacing: 0.08em; font-size: 1.2rem; }
+  /* "Explore dark romance" on one line inside the narrow arch */
+  .cc-genres--mobile-image .cc-arch .cc-btn { font-size: 1.3rem; letter-spacing: 0.02em; }
+}
+@media screen and (max-width: 749px) {
+  /* Hero: keep the tagline in the dark centre, clear of the lit columns at the artwork's edges */
+  .cc-hero__text { max-width: 32rem; }
+  /* Releases: cap the 2-up grid so covers don't balloon on large phones */
+  .cc-books { max-width: 52rem; }
+  /* Choose your corruption (stacked-arches artwork): type scales with the artwork so the title
+     stays on its stone band and the copy inside each arch opening, down to 320px */
+  .cc-genres--mobile-image .cc-section-title { font-size: clamp(2.2rem, 7vw, 3.8rem); }
+  .cc-genres--mobile-image .cc-arch__title { font-size: clamp(2.4rem, 7.5vw, 3.8rem); }
+  .cc-genres--mobile-image .cc-arch .cc-btn { padding-left: 1.6rem; padding-right: 1.6rem; }
+  /* Footer links: taller tap targets */
+  .cc-footer__col-body a { display: inline-block; padding: 0.4rem 0; }
+}
+/* Tablet (750-989px) */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  /* Releases: one row of four on the shelf, as on desktop */
+  .cc-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem; }
+  .cc-books:has(.cc-book__cover--art) { column-gap: 4%; padding: 0 6%; }
+  /* Footer: logo above the three link columns so the columns have room */
+  .cc-footer__inner { grid-template-columns: 1fr; grid-template-areas: 'logo' 'cols'; row-gap: 2.8rem; }
+  .cc-footer__col:first-child { border-left: 0; padding-left: 0; }
+}
+/* Choose your corruption (two-arch artwork): use the desktop arch layout from 750px and scale the type
+   with the artwork so each genre stays inside its painted opening */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .cc-genres--image-arches { padding-bottom: 0; background-image: none; }
+  .cc-genres--image-arches .cc-media-cover,
+  .cc-genres--image-arches .cc-overlay { top: auto; aspect-ratio: 2117 / 743; }
+  .cc-genres--image-arches .cc-genres__inner { max-width: none; padding-left: 0; padding-right: 0; }
+  .cc-genres--image-arches .cc-section-head { margin-bottom: 0; padding: 0 5rem 2rem; }
+  .cc-genres--image-arches .cc-arches {
+    aspect-ratio: 2117 / 743;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5.6%;
+    padding: 0 10.5%;
+  }
+  .cc-genres--image-arches .cc-arch__frame {
+    height: 100%;
+    min-height: 0;
+    padding: 3.5vw 1.2rem 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .cc-genres--image-arches .cc-arch .cc-divider { margin: 0.6rem auto 0.8rem; }
+  .cc-genres--image-arches .cc-arch__text { font-size: 1.4rem; }
+  .cc-genres--image-arches .cc-arch .cc-btn { margin-top: 1.4rem; min-height: 4.2rem; padding: 0.6rem 1.6rem; }
+}
+@media screen and (min-width: 750px) and (max-width: 859px) {
+  .cc-genres--image-arches .cc-arch .cc-btn { font-size: 1.3rem; letter-spacing: 0.02em; padding: 0.6rem 1.2rem; }
+  .cc-genres--image-arches .cc-arch__frame { padding-left: 0.4rem; padding-right: 0.4rem; }
+}
+@media screen and (min-width: 750px) and (max-width: 1279px) {
+  .cc-genres--image-arches .cc-arch__title { font-size: clamp(2.4rem, 3vw, 3.8rem); }
+}
+/* Small desktop (990-1259px): fit the three nav links on one line beside the centred logo */
+@media screen and (min-width: 990px) and (max-width: 1259px) {
+  .header .cc-header-logo { width: 17rem !important; }
+  .header__inline-menu .header__menu-item { font-size: 1.4rem; letter-spacing: 0.01em; padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+@media screen and (min-width: 990px) and (max-width: 1099px) {
+  .header .cc-header-logo { width: 15rem !important; }
+  .header__inline-menu .header__menu-item { font-size: 1.3rem; padding-left: 0.4rem; padding-right: 0.4rem; }
+}
+/* Beautifully bound (copy right of the book stack): below 1200px the cover crop pushes the books
+   under the copy, so start the copy at the halfway line and drop the candelabra gutter */
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  .cc-feature--right .cc-feature__content { width: 46%; margin-right: 0; }
+}
+/* Collective: the one-line heading runs into the lit windows below 1400px; wrap it in two lines */
+@media screen and (min-width: 750px) and (max-width: 1399px) {
+  .cc-collective__heading { max-width: 64rem; }
+}
