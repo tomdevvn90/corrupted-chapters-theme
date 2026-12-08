@@ -176,11 +176,16 @@ summary,
   pointer-events: none;
 }
 
-.cc-only-mobile { display: block; }
-.cc-only-desktop { display: none; }
+/* the img selectors outrank `.cc-media-cover img { display: block }`, otherwise both artworks render */
+.cc-only-mobile,
+.cc-media-cover img.cc-only-mobile { display: block; }
+.cc-only-desktop,
+.cc-media-cover img.cc-only-desktop { display: none; }
 @media screen and (min-width: 750px) {
-  .cc-only-mobile { display: none; }
-  .cc-only-desktop { display: block; }
+  .cc-only-mobile,
+  .cc-media-cover img.cc-only-mobile { display: none; }
+  .cc-only-desktop,
+  .cc-media-cover img.cc-only-desktop { display: block; }
 }
 
 .cc-divider {
@@ -465,7 +470,7 @@ details[open] > .header__menu-item { text-decoration: none; }
       linear-gradient(180deg, #161616, #0a0a0a);
   }
   .cc-releases--light-mobile .cc-flourish { color: var(--cc-ivory); }
-  .cc-releases { padding: 3.6rem 0 4.8rem; }
+  .cc-releases { padding: 4rem 0 4.8rem; }
 }
 
 .cc-books {
@@ -538,7 +543,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 }
 @media screen and (min-width: 750px) {
   .cc-arches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
-  .cc-genres { padding: 3.6rem 0 4.8rem; }
+  .cc-genres { padding: 4rem 0 4.8rem; }
 }
 .cc-arch__frame {
   position: relative;
@@ -645,7 +650,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 /* Mockup wraps as "Welcome to the / Corrupted / Collective"; a ch-based max-width forced 4 lines. */
 .cc-collective__heading { font-size: var(--cc-fs-h2); max-width: 32rem; margin: 0 auto; }
 @media screen and (min-width: 750px) {
-  .cc-collective { padding: 3.6rem 0 4rem; }
+  .cc-collective { padding: 4rem 0 4.8rem; }
   .cc-collective__heading { max-width: none; }
   .cc-collective .cc-divider { margin: 0.8rem auto 1rem; }
 }
@@ -724,7 +729,7 @@ details[open] > .header__menu-item { text-decoration: none; }
 
 /* ---------- Instagram ---------- */
 .cc-instagram {
-  padding: 4rem 0 3.2rem;
+  padding: 4.8rem 0 5.6rem;
   text-align: center;
   color: var(--cc-ivory);
   background: var(--cc-black);
@@ -738,6 +743,10 @@ details[open] > .header__menu-item { text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+}
+@media screen and (min-width: 750px) {
+  /* shared section rhythm: 40px above the heading, 48px below the last row */
+  .cc-instagram { padding: 4rem 0 4.8rem; }
 }
 @media screen and (min-width: 990px) {
   .cc-instagram__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
