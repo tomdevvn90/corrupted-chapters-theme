@@ -165,7 +165,7 @@
         "italic": true,
         "button_label": "About us",
         "button_link": "/pages/about",
-        "image": "shopify://shop_images/cc-bg-story.webp",
+        "image": "shopify://shop_images/cc-bg-story-2.webp",
         "image_desktop_only": true,
         "image_mobile": "shopify://shop_images/cc-bg-story-mobile.webp"
       }
