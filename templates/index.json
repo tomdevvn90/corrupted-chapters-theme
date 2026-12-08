@@ -23,25 +23,29 @@
         "b1": {
           "type": "book",
           "settings": {
-            "title": "The Silent Covenant"
+            "title": "The Silent Covenant",
+            "image": "shopify://shop_images/cc-book-the-silent-covenant.webp"
           }
         },
         "b2": {
           "type": "book",
           "settings": {
-            "title": "A House of Shadows"
+            "title": "A House of Shadows",
+            "image": "shopify://shop_images/cc-book-a-house-of-shadows.webp"
           }
         },
         "b3": {
           "type": "book",
           "settings": {
-            "title": "The Beautiful Ruin"
+            "title": "The Beautiful Ruin",
+            "image": "shopify://shop_images/cc-book-the-beautiful-ruin.webp"
           }
         },
         "b4": {
           "type": "book",
           "settings": {
-            "title": "Sins of Velmere"
+            "title": "Sins of Velmere",
+            "image": "shopify://shop_images/cc-book-sins-of-velmere.webp"
           }
         }
       },
