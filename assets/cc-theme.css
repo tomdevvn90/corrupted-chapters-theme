@@ -483,6 +483,8 @@ details[open] > .header__menu-item { text-decoration: none; }
 }
 @media screen and (min-width: 990px) {
   .cc-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2rem; }
+  /* standing books: keep the row inside the arches so the candles at the edges stay visible (mockup) */
+  .cc-books:has(.cc-book__cover--art) { column-gap: 5%; padding: 0 9%; }
 }
 .cc-book__link { display: block; color: inherit; text-decoration: none; }
 .cc-book__cover {
@@ -495,6 +497,26 @@ details[open] > .header__menu-item { text-decoration: none; }
 .cc-book__link:hover .cc-book__cover {
   transform: translateY(-6px);
   box-shadow: 10px 16px 26px rgba(0, 0, 0, 0.6), 0 0 22px rgba(213, 177, 123, 0.25);
+}
+/* Cover art supplied as a standing 3D book on a transparent background:
+   no card frame; the shadow follows the book's outline and the books share a baseline. */
+.cc-book__cover--art {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-shadow: none;
+}
+.cc-book__cover--art img {
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(6px 10px 14px rgba(0, 0, 0, 0.55));
+  transition: filter var(--cc-hover);
+}
+.cc-book__link:hover .cc-book__cover--art { box-shadow: none; }
+.cc-book__link:hover .cc-book__cover--art img {
+  filter: drop-shadow(8px 14px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(213, 177, 123, 0.25));
 }
 .cc-book__placeholder {
   position: absolute;

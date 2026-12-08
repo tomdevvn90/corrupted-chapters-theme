@@ -37,7 +37,7 @@
         {%- for product in collection.products limit: section.settings.limit -%}
           <li class="cc-book">
             <a href="{{ product.url }}" class="cc-book__link">
-              <div class="cc-book__cover">
+              <div class="cc-book__cover{% if product.featured_image %} cc-book__cover--art{% endif %}">
                 {%- if product.featured_media -%}
                   {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 500, 800', alt: product.featured_media.alt | default: product.title | escape }}
                 {%- else -%}
@@ -55,7 +55,7 @@
         {%- for block in section.blocks -%}
           <li class="cc-book" {{ block.shopify_attributes }}>
             <a href="{{ block.settings.link | default: '#' }}" class="cc-book__link">
-              <div class="cc-book__cover">
+              <div class="cc-book__cover{% if block.settings.image != blank %} cc-book__cover--art{% endif %}">
                 {%- if block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 500, 800', alt: block.settings.title | escape }}
                 {%- else -%}
