@@ -1,5 +1,18 @@
-{%- comment -%} Corrupted Chapters – Follow the corruption (manual Instagram grid; can be swapped for a feed app later) {%- endcomment -%}
-{%- assign cc_profile = section.settings.profile_url | default: 'https://www.instagram.com/corruptedchapters' -%}
+{%- comment -%}
+  Corrupted Chapters – Follow the corruption.
+  Shows a live feed when an Instagram feed app block is added (e.g. Instafeed); otherwise the manual "Post" grid.
+  The heading and handle stay theme-styled either way.
+{%- endcomment -%}
+{%- liquid
+  assign cc_profile = section.settings.profile_url | default: 'https://www.instagram.com/corruptedchapters'
+  assign cc_has_app = false
+  for block in section.blocks
+    if block.type == '@app'
+      assign cc_has_app = true
+      break
+    endif
+  endfor
+-%}
 <section id="cc-instagram-{{ section.id }}" class="cc-instagram cc-instagram--{{ section.settings.tone }}">
   <div class="cc-instagram__inner page-width">
     <h2 class="cc-section-title cc-title">
@@ -8,6 +21,13 @@
       {%- render 'cc-ornament', style: 'flourish-right' -%}
     </h2>
 
+    {%- if cc_has_app -%}
+      <div class="cc-instagram__feed">
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
     <ul class="cc-instagram__grid" role="list">
       {%- for block in section.blocks -%}
         <li class="cc-instagram__item" {{ block.shopify_attributes }}>
@@ -21,6 +41,7 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- endif -%}
 
     <a class="cc-instagram__handle" href="{{ cc_profile }}" target="_blank" rel="noopener">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
@@ -51,6 +72,7 @@
     }
   ],
   "blocks": [
+    { "type": "@app" },
     {
       "type": "post",
       "name": "Post",
