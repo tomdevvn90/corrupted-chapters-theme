@@ -13,7 +13,8 @@
         "button_link_1": "shopify://collections/all",
         "button_label_2": "Join the waitlist",
         "button_link_2": "",
-        "image": "shopify://shop_images/cc-bg-hero.webp"
+        "image": "shopify://shop_images/cc-bg-hero.webp",
+        "image_mobile": "shopify://shop_images/cc-bg-hero-mobile.webp"
       }
     },
     "releases": {
@@ -57,7 +58,8 @@
         "label": "Coming soon",
         "overlay": 30,
         "light_mobile": true,
-        "image": "shopify://shop_images/cc-bg-releases.webp"
+        "image": "shopify://shop_images/cc-bg-releases.webp",
+        "image_mobile": "shopify://shop_images/cc-bg-releases-mobile.webp"
       }
     },
     "genres": {
@@ -89,7 +91,8 @@
       "settings": {
         "heading": "Choose your corruption",
         "overlay": 45,
-        "image": "shopify://shop_images/cc-bg-genres.webp"
+        "image": "shopify://shop_images/cc-bg-genres.webp",
+        "image_mobile": "shopify://shop_images/cc-bg-genres-mobile.webp"
       }
     },
     "craft": {
@@ -105,7 +108,9 @@
         "italic": false,
         "button_label": "Browse the shop",
         "button_link": "shopify://collections/all",
-        "image": "shopify://shop_images/cc-bg-craft.webp"
+        "image": "shopify://shop_images/cc-bg-craft.webp",
+        "image_mobile": "shopify://shop_images/cc-bg-craft-mobile.webp",
+        "mobile_offset": 220
       }
     },
     "collective": {
@@ -137,7 +142,9 @@
         "button_label": "Join the waitlist",
         "interests_label": "I'm most interested in:",
         "success": "Welcome to the Collective. Watch your inbox.",
-        "image": "shopify://shop_images/cc-bg-collective.webp"
+        "image": "shopify://shop_images/cc-bg-collective.webp",
+        "image_mobile": "shopify://shop_images/cc-bg-collective-mobile.webp",
+        "mobile_offset": 140
       }
     },
     "story": {
@@ -155,7 +162,8 @@
         "button_label": "About us",
         "button_link": "/pages/about",
         "image": "shopify://shop_images/cc-bg-story.webp",
-        "image_desktop_only": true
+        "image_desktop_only": true,
+        "image_mobile": "shopify://shop_images/cc-bg-story-mobile.webp"
       }
     },
     "instagram": {
