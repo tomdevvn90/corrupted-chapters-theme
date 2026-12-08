@@ -1,15 +1,21 @@
 {%- comment -%} Corrupted Chapters – Choose your corruption (text-only arches, per client feedback) {%- endcomment -%}
 <section
   id="cc-genres-{{ section.id }}"
-  class="cc-genres cc-dark{% if section.settings.arches_in_image %} cc-genres--image-arches{% endif %}{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--cloister{% endif %}"
+  class="cc-genres cc-dark{% if section.settings.arches_in_image %} cc-genres--image-arches{% endif %}{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--cloister{% endif %}{% if section.settings.image_mobile != blank %} cc-genres--mobile-image{% endif %}"
   style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
 >
   {%- if section.settings.image != blank -%}
-    <div class="cc-media-cover">
+    <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">
       {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
     </div>
   {%- else -%}
-    <div class="cc-media-cover">{% render 'cc-bg-default', name: 'genres' %}</div>
+    <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">{% render 'cc-bg-default', name: 'genres' %}</div>
+  {%- endif -%}
+  {%- comment -%} Portrait artwork for phones; the desktop image is hidden below 750px when this is set {%- endcomment -%}
+  {%- if section.settings.image_mobile != blank -%}
+    <div class="cc-media-cover cc-only-mobile">
+      {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+    </div>
   {%- endif -%}
   <div class="cc-overlay"></div>
 
@@ -50,6 +56,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your corruption" },
     { "type": "image_picker", "id": "image", "label": "Background image", "info": "Architecture only. Client asked for no imagery inside the arches." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Portrait artwork with the two arches stacked; the title sits on its top band and each genre inside an arch." },
     { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
     { "type": "checkbox", "id": "arches_in_image", "label": "Arches are part of the background image", "info": "Desktop only. Hides the drawn arch frames so they don't double up with the artwork.", "default": true }
   ],

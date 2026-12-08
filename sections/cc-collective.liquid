@@ -6,14 +6,20 @@
 <section
   id="cc-collective-{{ section.id }}"
   class="cc-collective cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--library{% endif %}"
-  style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
+  style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --cc-mobile-offset: {{ section.settings.mobile_offset | default: 0 }}px;"
 >
   {%- if section.settings.image != blank -%}
-    <div class="cc-media-cover">
+    <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">
       {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
     </div>
   {%- else -%}
-    <div class="cc-media-cover">{% render 'cc-bg-default', name: 'collective' %}</div>
+    <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">{% render 'cc-bg-default', name: 'collective' %}</div>
+  {%- endif -%}
+  {%- comment -%} Portrait artwork for phones; the desktop image is hidden below 750px when this is set {%- endcomment -%}
+  {%- if section.settings.image_mobile != blank -%}
+    <div class="cc-media-cover cc-only-mobile">
+      {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+    </div>
   {%- endif -%}
   <div class="cc-overlay"></div>
 
@@ -91,7 +97,9 @@
   "class": "cc-section",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Portrait artwork shown below 750px." },
     { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
+    { "type": "range", "id": "mobile_offset", "label": "Space above copy on mobile", "min": 0, "max": 400, "step": 10, "unit": "px", "default": 0, "info": "Pushes the copy below the focal point of the mobile image (e.g. the book stack)." },
     { "type": "text", "id": "heading_kicker", "label": "Heading lead-in", "info": "Optional, e.g. \"Welcome to the\". Its own smaller line on mobile." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Corrupted Collective" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Be the first to know about new releases, pre-orders, exclusive editions, and behind-the-scenes updates.</p>" },

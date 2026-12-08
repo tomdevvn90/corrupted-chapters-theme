@@ -2,7 +2,7 @@
 {%- assign collection = section.settings.collection -%}
 <section
   id="cc-releases-{{ section.id }}"
-  class="cc-releases cc-dark{% if section.settings.light_mobile %} cc-releases--light-mobile{% endif %}{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--vault{% endif %}"
+  class="cc-releases cc-dark{% if section.settings.light_mobile %} cc-releases--light-mobile{% endif %}{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--vault{% endif %}{% if section.settings.image_mobile != blank %} cc-releases--mobile-image{% endif %}"
   style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
 >
   {%- if section.settings.image != blank -%}
@@ -11,6 +11,12 @@
     </div>
   {%- else -%}
     <div class="cc-media-cover cc-only-desktop">{% render 'cc-bg-default', name: 'releases' %}</div>
+  {%- endif -%}
+  {%- comment -%} Portrait artwork for phones; the desktop image is hidden below 750px when this is set {%- endcomment -%}
+  {%- if section.settings.image_mobile != blank -%}
+    <div class="cc-media-cover cc-only-mobile">
+      {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+    </div>
   {%- endif -%}
   <div class="cc-overlay cc-only-desktop"></div>
 
@@ -81,6 +87,7 @@
     { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
     { "type": "text", "id": "label", "label": "Label under each title", "default": "Coming soon" },
     { "type": "image_picker", "id": "image", "label": "Background image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Portrait artwork shown below 750px." },
     { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
     { "type": "checkbox", "id": "light_mobile", "label": "Light stone background on mobile", "default": true }
   ],
