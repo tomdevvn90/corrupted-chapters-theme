@@ -1119,3 +1119,11 @@ details[open] > .header__menu-item { text-decoration: none; }
 @media screen and (min-width: 990px) {
   .cc-hero { min-height: max(var(--cc-min-h, 560px), calc(100svh - 23.6rem)); }
 }
+
+/* Section dividers (mockup + PM feedback): a thin silver rule where one homepage section meets the next,
+   except between Upcoming releases and Choose your corruption, which run together */
+.cc-section + .cc-section { border-top: 1px solid rgba(214, 214, 214, 0.85); }
+.cc-section + .cc-section:has(> .cc-genres) { border-top: 0; }
+@media screen and (min-width: 750px) {
+  .cc-section + .cc-section { border-top-width: 2px; }
+}
