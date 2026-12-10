@@ -1127,3 +1127,11 @@ details[open] > .header__menu-item { text-decoration: none; }
 @media screen and (min-width: 750px) {
   .cc-section + .cc-section { border-top-width: 2px; }
 }
+
+/* ---------- Upcoming Releases: keep the stone ledge at the bottom of the artwork ---------- */
+/* The ledge doubles as the divider into Choose Your Corruption: the image is pinned to the bottom
+   (any crop comes off the arches at the top) and the bottom padding lets the books sit on the ledge. */
+@media screen and (min-width: 750px) {
+  .cc-releases { padding-bottom: 4.4vw; }
+  .cc-releases .cc-media-cover img { object-position: 50% 100%; }
+}
