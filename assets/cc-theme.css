@@ -1108,3 +1108,14 @@ details[open] > .header__menu-item { text-decoration: none; }
 @media screen and (min-width: 750px) and (max-width: 1399px) {
   .cc-collective__heading { max-width: 64rem; }
 }
+
+/* Dawn hides empty divs (base.css `div:empty { display: none }`), which silently switched off every
+   "Dark overlay" setting; the overlay is an intentionally empty layer, so show it */
+.cc-overlay:empty { display: block; }
+
+/* Hero (desktop): fill the first screen so only the "Upcoming releases" heading peeks in at the bottom
+   (PM feedback). 23.6rem = announcement bar + header (~15.2rem) + releases top padding and heading (~8.4rem).
+   The section's "Min height (desktop)" setting still applies as the floor. */
+@media screen and (min-width: 990px) {
+  .cc-hero { min-height: max(var(--cc-min-h, 560px), calc(100svh - 23.6rem)); }
+}
