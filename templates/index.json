@@ -63,7 +63,7 @@
         "overlay": 0,
         "light_mobile": true,
         "image": "shopify://shop_images/cc-bg-releases-v2.webp",
-        "image_mobile": "shopify://shop_images/cc-bg-releases-mobile.webp"
+        "image_mobile": "shopify://shop_images/cc-bg-releases-mobile-v2.webp"
       }
     },
     "genres": {
@@ -113,7 +113,7 @@
         "button_label": "Browse the shop",
         "button_link": "shopify://collections/all",
         "image": "shopify://shop_images/cc-bg-craft-v2.webp",
-        "image_mobile": "shopify://shop_images/cc-bg-craft-mobile.webp",
+        "image_mobile": "shopify://shop_images/cc-bg-craft-mobile-v2.webp",
         "mobile_offset": 220
       }
     },

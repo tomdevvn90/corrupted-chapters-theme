@@ -1135,3 +1135,13 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-releases { padding-bottom: 4.4vw; }
   .cc-releases .cc-media-cover img { object-position: 50% 100%; }
 }
+
+/* ---------- Mobile candles (Kate, 10 Dec) ---------- */
+/* Upcoming Releases: the portrait artwork (887x2085) is taller than the section, so it is scaled to the
+   full width and pinned to the bottom: the candles in its bottom corners stay in view. */
+/* Beautifully Bound: the section is at least as tall as its portrait artwork (1001x2074), so the
+   candle at the bottom right sits below the copy instead of behind it. */
+@media screen and (max-width: 749px) {
+  .cc-releases .cc-media-cover.cc-only-mobile img { object-position: 50% 100%; }
+  .cc-feature--right { min-height: calc(100vw * 2074 / 1001); }
+}
