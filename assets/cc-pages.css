@@ -706,6 +706,8 @@
 .cc-product__add[disabled] { color: var(--cc-silver); background: transparent; border-color: var(--cc-line-strong); cursor: not-allowed; box-shadow: none; }
 .cc-product__add.loading > span { visibility: hidden; }
 .cc-product__add .loading__spinner { position: absolute; inset: 0; margin: auto; width: 1.8rem; height: 1.8rem; color: var(--cc-black); }
+/* Dawn draws the spinner in the scheme foreground (ivory), invisible on the ivory button: use black */
+.cc-product__add .loading__spinner .path { stroke: var(--cc-black); }
 .cc-product__wish {
   flex: 0 0 5rem;
   display: inline-flex;

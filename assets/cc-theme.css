@@ -1146,3 +1146,20 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-releases .cc-media-cover.cc-only-mobile img { object-position: 50% 100%; }
   .cc-feature--right { min-height: calc(100vw * 2074 / 1001); }
 }
+
+/* Header cart count: Dawn's 17px bubble with 9px digits is hard to read; larger candlelight badge */
+.header__icon--cart .cart-count-bubble {
+  width: auto;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  font-family: var(--cc-font);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cc-black);
+  background-color: var(--cc-candle);
+  bottom: 0.6rem;
+  left: 2.1rem;
+}
