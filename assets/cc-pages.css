@@ -666,9 +666,25 @@
   list-style: none;
 }
 .cc-accordion__summary::-webkit-details-marker { display: none; }
-.cc-accordion__summary::after { content: '+'; font-size: 2rem; color: var(--cc-silver); transition: transform 0.35s ease; }
-/* plus becomes minus with a half turn, in step with the panel animation */
-.cc-accordion__item[open] > .cc-accordion__summary::after { content: '\2212'; transform: rotate(180deg); }
+.cc-accordion__summary::after {
+  /* plus drawn as two 1px bars; opening shrinks the horizontal bar while the icon turns a quarter,
+     so the vertical bar lies down as the minus, in step with the panel */
+  content: '';
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--cc-silver);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), color var(--cc-hover);
+}
+/* .is-closing is set by the accordion script the moment a close starts, so the icon turns back at once */
+.cc-accordion__item[open]:not(.is-closing) > .cc-accordion__summary::after {
+  background-size: 0 1px, 1px 100%;   /* horizontal bar fades out; the vertical one turns flat */
+  transform: rotate(90deg);
+}
+.cc-accordion__summary:hover::after { color: var(--cc-candle); }
 .cc-accordion__summary:hover { color: var(--cc-candle); }
 .cc-accordion__summary:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
 .cc-accordion__body { overflow: hidden; transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1); }

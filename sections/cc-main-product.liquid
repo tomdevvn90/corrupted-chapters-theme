@@ -237,6 +237,7 @@
         if (event.propertyName !== 'height') return;
         if (closing) details.open = false;
         closing = false;
+        details.classList.remove('is-closing');
         body.style.height = '';
       });
 
@@ -247,6 +248,7 @@
           // open (or reopen mid-close): from the current height up to the content height
           var start = closing ? body.getBoundingClientRect().height : 0;
           closing = false;
+          details.classList.remove('is-closing');
           details.open = true;
           body.style.height = start + 'px';
           body.getBoundingClientRect(); // commit the start height before transitioning
@@ -254,6 +256,7 @@
         } else {
           // close: pin the current height, then run it down to 0
           closing = true;
+          details.classList.add('is-closing');
           body.style.height = body.getBoundingClientRect().height + 'px';
           body.getBoundingClientRect();
           body.style.height = '0px';
