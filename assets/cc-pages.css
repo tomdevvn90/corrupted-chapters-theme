@@ -519,13 +519,13 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 3.2rem;
-  max-width: 120rem;
+  max-width: none;   /* spans the page width like the header and footer */
   margin: 2rem auto 0;
 }
 @media screen and (min-width: 990px) {
   .cc-product__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 5.6rem; align-items: start; }
 }
-.cc-product .cc-breadcrumbs { max-width: 120rem; margin: 0 auto; }
+.cc-product .cc-breadcrumbs { max-width: none; margin: 0 auto; }
 
 .cc-product__stage {
   display: flex;
@@ -709,7 +709,7 @@
 .cc-section:has(> .cc-related) { border-top-color: rgba(214, 214, 214, 0.3); }
 @media screen and (min-width: 750px) {
   /* one centred row: up to three cards, each at most 24rem wide */
-  .cc-related .cc-grid { display: flex; justify-content: center; max-width: 120rem; }
+  .cc-related .cc-grid { display: flex; justify-content: center; max-width: none; }
   /* three cards fill the product container; two keep the same width, centred */
   .cc-related .cc-grid > .cc-grid__item { flex: 0 0 calc((100% - 2 * 2.4rem) / 3); min-width: 0; }
   .cc-related .cc-grid > .cc-grid__item:nth-child(n + 4) { display: none; }
