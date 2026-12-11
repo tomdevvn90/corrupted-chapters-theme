@@ -543,6 +543,7 @@
 /* Carousel: arrows on the big image, scrolling thumbnail strip */
 .cc-product__stage { position: relative; }
 .cc-product__nav {
+  /* style D: a large thin chevron, no frame; a soft shadow keeps it readable on light covers */
   position: absolute;
   top: 50%;
   z-index: 1;
@@ -550,21 +551,24 @@
   align-items: center;
   justify-content: center;
   width: 4.4rem;
-  height: 4.4rem;
+  height: 6rem;
   padding: 0;
   color: var(--cc-ivory);
-  background: rgba(8, 8, 8, 0.6);
-  border: 1px solid var(--cc-line-strong);
+  background: none;
+  border: 0;
   cursor: pointer;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.8));
   transform: translateY(-50%);
-  transition: color var(--cc-hover), border-color var(--cc-hover), background-color var(--cc-hover), opacity var(--cc-hover);
+  transition: color var(--cc-hover), opacity var(--cc-hover), transform var(--cc-hover);
 }
-.cc-product__nav svg,
-.cc-product__thumbs-nav svg { width: 1.6rem; height: 1.1rem; }
-.cc-product__nav--prev { left: 1.2rem; }
-.cc-product__nav--next { right: 1.2rem; }
+.cc-product__nav svg { width: 1.4rem; height: 2.6rem; }
+.cc-product__thumbs-nav svg { width: 0.9rem; height: 1.7rem; }
+.cc-product__nav--prev { left: 0.4rem; }
+.cc-product__nav--next { right: 0.4rem; }
 .cc-product__nav:hover,
-.cc-product__nav:focus-visible { color: var(--cc-candle); border-color: var(--cc-line-warm); background: rgba(8, 8, 8, 0.85); }
+.cc-product__nav:focus-visible { color: var(--cc-candle); }
+.cc-product__nav--prev:hover { transform: translate(-2px, -50%); }
+.cc-product__nav--next:hover { transform: translate(2px, -50%); }
 .cc-product__nav:focus-visible,
 .cc-product__thumbs-nav:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
 @media (hover: hover) and (min-width: 990px) {
@@ -593,17 +597,17 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 3.2rem;
+  width: 2.4rem;
   height: 6.4rem;
   padding: 0;
   color: var(--cc-ivory);
   background: none;
-  border: 1px solid var(--cc-line);
+  border: 0;
   cursor: pointer;
-  transition: color var(--cc-hover), border-color var(--cc-hover), opacity var(--cc-hover);
+  transition: color var(--cc-hover), opacity var(--cc-hover);
 }
 .cc-product__thumbs-nav[hidden] { display: none; }
-.cc-product__thumbs-nav:hover:not(:disabled) { color: var(--cc-candle); border-color: var(--cc-line-warm); }
+.cc-product__thumbs-nav:hover:not(:disabled) { color: var(--cc-candle); }
 .cc-product__thumbs-nav:disabled { opacity: 0.3; cursor: default; }
 .cc-product__thumb {
   display: block;

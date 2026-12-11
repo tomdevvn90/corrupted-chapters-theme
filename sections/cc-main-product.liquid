@@ -61,14 +61,14 @@
             {%- endfor -%}
           {%- endif -%}
           {%- if gallery_size > 1 -%}
-            <button type="button" class="cc-product__nav cc-product__nav--prev" data-cc-prev aria-label="Previous image"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M17 6H1M6 1 1 6l5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="cc-product__nav cc-product__nav--next" data-cc-next aria-label="Next image"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h16M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="cc-product__nav cc-product__nav--prev" data-cc-prev aria-label="Previous image"><svg viewBox="0 0 14 26" aria-hidden="true" focusable="false"><path d="M12 1 2 13l10 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
+            <button type="button" class="cc-product__nav cc-product__nav--next" data-cc-next aria-label="Next image"><svg viewBox="0 0 14 26" aria-hidden="true" focusable="false"><path d="M2 1l10 12L2 25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
             <p class="visually-hidden" aria-live="polite" data-cc-status></p>
           {%- endif -%}
         </div>
         {%- if gallery_size > 1 -%}
           <div class="cc-product__thumbs-wrap">
-          <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--prev" data-cc-thumbs-prev aria-label="Scroll thumbnails left" hidden><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M17 6H1M6 1 1 6l5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--prev" data-cc-thumbs-prev aria-label="Scroll thumbnails left" hidden><svg viewBox="0 0 14 26" aria-hidden="true" focusable="false"><path d="M12 1 2 13l10 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
           <ul class="cc-product__thumbs" role="list" aria-label="Choose an image" data-cc-thumbs>
             {%- for media in images -%}
               <li>
@@ -90,7 +90,7 @@
               {%- endfor -%}
             {%- endif -%}
           </ul>
-          <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--next" data-cc-thumbs-next aria-label="Scroll thumbnails right" hidden><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h16M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--next" data-cc-thumbs-next aria-label="Scroll thumbnails right" hidden><svg viewBox="0 0 14 26" aria-hidden="true" focusable="false"><path d="M2 1l10 12L2 25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
           </div>
         {%- endif -%}
       </div>
