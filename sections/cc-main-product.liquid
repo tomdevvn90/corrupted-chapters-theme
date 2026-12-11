@@ -19,6 +19,12 @@
     assign is_preorder = true
   endif
   assign images = product.media | where: 'media_type', 'image'
+  # Until real interior shots arrive, pad the gallery with "image coming soon" slides
+  assign placeholder_count = 0
+  if images.size > 0 and section.settings.placeholder_images > images.size
+    assign placeholder_count = section.settings.placeholder_images | minus: images.size
+  endif
+  assign gallery_size = images.size | plus: placeholder_count
 -%}
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
@@ -44,17 +50,38 @@
           {%- else -%}
             <div class="cc-product__slide"><span class="cc-book__placeholder">{{ product.title | escape }}</span></div>
           {%- endif -%}
+          {%- if placeholder_count > 0 -%}
+            {%- for i in (1..placeholder_count) -%}
+              <div class="cc-product__slide" data-index="{{ images.size | plus: forloop.index0 }}" hidden>
+                <div class="cc-product__ph">
+                  {%- render 'cc-submark', class: 'cc-product__ph-mark' -%}
+                  <span class="cc-product__ph-text">Image coming soon</span>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
         </div>
-        {%- if images.size > 1 -%}
+        {%- if gallery_size > 1 -%}
           <ul class="cc-product__thumbs" role="list" aria-label="Book images">
             {%- for media in images -%}
               <li>
                 <button type="button" class="cc-product__thumb" data-index="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-                  <span class="visually-hidden">Show image {{ forloop.index }} of {{ images.size }}</span>
+                  <span class="visually-hidden">Show image {{ forloop.index }} of {{ gallery_size }}</span>
                   {{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
                 </button>
               </li>
             {%- endfor -%}
+            {%- if placeholder_count > 0 -%}
+              {%- for i in (1..placeholder_count) -%}
+                {%- assign ph_index = images.size | plus: forloop.index0 -%}
+                <li>
+                  <button type="button" class="cc-product__thumb cc-product__thumb--ph" data-index="{{ ph_index }}" aria-pressed="false">
+                    <span class="visually-hidden">Show image {{ ph_index | plus: 1 }} of {{ gallery_size }} (coming soon)</span>
+                    {%- render 'cc-submark', class: 'cc-product__ph-mark' -%}
+                  </button>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
           </ul>
         {%- endif -%}
       </div>
@@ -72,8 +99,9 @@
             Coming soon
           {%- endif -%}
         </p>
-        {%- if product.metafields.custom.format != blank -%}
-          <p class="cc-product__format">{{ product.metafields.custom.format | escape }}</p>
+        {%- assign book_format = product.metafields.custom.format.value | default: section.settings.default_format -%}
+        {%- if book_format != blank -%}
+          <p class="cc-product__format">{{ book_format | escape }}</p>
         {%- endif -%}
         {%- if product.metafields.custom.author != blank -%}
           <p class="cc-product__author cc-italic">Written by {{ product.metafields.custom.author | escape }}</p>
@@ -149,6 +177,12 @@
               <summary class="cc-accordion__summary">Edition details</summary>
               <div class="cc-accordion__body rte">{{ product.metafields.custom.edition_details | metafield_tag }}</div>
             </details>
+          {%- elsif section.settings.edition_fallback != blank -%}
+            {%- comment -%} Shared text until the book's own "Edition details" metafield is filled in {%- endcomment -%}
+            <details class="cc-accordion__item">
+              <summary class="cc-accordion__summary">Edition details</summary>
+              <div class="cc-accordion__body rte">{{ section.settings.edition_fallback }}</div>
+            </details>
           {%- endif -%}
           {%- if section.settings.shipping_text != blank -%}
             <details class="cc-accordion__item">
@@ -187,6 +221,9 @@
   "settings": [
     { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "default": "Shop" },
     { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" },
+    { "type": "text", "id": "default_format", "label": "Format line (fallback)", "default": "Hardcover · Special edition", "info": "Shown under the title when the book's Format metafield is empty." },
+    { "type": "richtext", "id": "edition_fallback", "label": "Edition details (fallback)", "default": "<p>Hardcover special edition with sprayed edges, foil detailing and exclusive illustrated endpapers. Full edition details to come.</p>", "info": "Shown when the book's Edition details metafield is empty." },
+    { "type": "range", "id": "placeholder_images", "label": "Gallery size with placeholders", "min": 0, "max": 5, "step": 1, "default": 3, "info": "Books with fewer images get 'Image coming soon' slides up to this number. 0 turns it off." },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true, "info": "Layout only until a wishlist app is installed." },
     { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Shipping & returns" },
     { "type": "richtext", "id": "shipping_text", "label": "Shipping & returns text", "default": "<p>Orders ship from Australia. Pre-orders ship together once the edition is released. See our Shipping Policy for delivery times and returns.</p>" }

@@ -551,6 +551,23 @@
   cursor: pointer;
 }
 .cc-product__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* "Image coming soon" slide and thumbnail (until Kate sends interior images) */
+.cc-product__ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  width: 64%;
+  aspect-ratio: 2 / 3;
+  color: var(--cc-stone);
+  background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(184, 184, 184, 0.08), transparent 70%), #0d0c0c;
+  border: 1px solid var(--cc-line);
+}
+.cc-product__ph .cc-product__ph-mark { width: 38%; height: auto; }
+.cc-product__ph-text { font-size: var(--cc-fs-small); letter-spacing: var(--cc-track-wide); text-transform: uppercase; color: var(--cc-silver); }
+.cc-product__thumb--ph { display: flex; align-items: center; justify-content: center; color: var(--cc-stone); }
+.cc-product__thumb--ph .cc-product__ph-mark { width: 60%; height: auto; }
 .cc-product__thumb:hover { border-color: var(--cc-line-warm); }
 .cc-product__thumb[aria-pressed='true'] { border-color: var(--cc-ivory); }
 .cc-product__thumb:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
@@ -559,14 +576,15 @@
 .cc-product__title {
   margin: 1.2rem 0 0;
   font-family: var(--cc-font-heading);
-  font-size: clamp(3rem, 4.4vw, 4.6rem);
-  line-height: 1.08;
+  font-size: clamp(2.8rem, 3.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--cc-ivory);
   word-break: normal;
 }
 .cc-product__price { margin: 1.6rem 0 0; font-size: clamp(2rem, 2.2vw, 2.4rem); }
 .cc-product__compare { margin-left: 1rem; color: var(--cc-stone); font-size: 0.8em; }
-.cc-product__format { margin: 0.6rem 0 0; font-size: var(--cc-fs-body-sm); color: var(--cc-silver); }
+.cc-product__format { margin: 0.8rem 0 0; font-size: var(--cc-fs-body); color: var(--cc-silver); }
 .cc-product__author { margin: 1rem 0 0; font-size: var(--cc-fs-body); }
 .cc-product__blurb { max-width: 54rem; margin-top: 0.8rem; font-size: var(--cc-fs-body); line-height: 1.45; color: var(--cc-silver); }
 
@@ -648,13 +666,14 @@
 /* You may also like */
 /* custom elements are inline by default, which made the page-width padding ignored on phones */
 .cc-related product-recommendations { display: block; }
+/* a touch lighter than the product area, with a softer rule above it (mockup) */
+.cc-related { background: #121111; }
+.cc-section:has(> .cc-related) { border-top-color: rgba(214, 214, 214, 0.3); }
 @media screen and (min-width: 750px) {
-  /* fixed-width columns centred, so two recommendations sit in the middle instead of the left */
-  .cc-related .cc-grid {
-    grid-template-columns: repeat(auto-fit, minmax(0, 24rem));
-    justify-content: center;
-    max-width: 76rem;
-  }
+  /* one centred row: up to three cards, each at most 24rem wide */
+  .cc-related .cc-grid { display: flex; justify-content: center; max-width: 80rem; }
+  .cc-related .cc-grid > .cc-grid__item { flex: 0 1 24rem; min-width: 0; }
+  .cc-related .cc-grid > .cc-grid__item:nth-child(n + 4) { display: none; }
 }
 @media screen and (max-width: 749px) {
   /* phones show two recommendations, as in the mobile mockup */

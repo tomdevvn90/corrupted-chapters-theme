@@ -5,6 +5,9 @@
       "settings": {
         "parent_label": "Shop",
         "parent_link": "/collections/shop",
+        "default_format": "Hardcover · Special edition",
+        "edition_fallback": "<p>Hardcover special edition with sprayed edges, foil detailing and exclusive illustrated endpapers. Full edition details to come.</p>",
+        "placeholder_images": 3,
         "show_wishlist": true,
         "shipping_heading": "Shipping & returns",
         "shipping_text": "<p>Orders ship from Australia. Pre-orders ship once the edition is released. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for delivery times and returns.</p>"
