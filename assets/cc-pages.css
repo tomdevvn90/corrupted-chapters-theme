@@ -27,7 +27,8 @@
   min-width: 26rem;
   /* Dawn fixes the disclosure width at 20rem; grow with the longest label so the arrow stays inside */
   width: max-content;
-  padding: 0.4rem 1.6rem;
+  /* no side padding: each link spans the full panel width so the whole row is the hover target */
+  padding: 0;
   background: #0e0d0d;
   border: 1px solid var(--cc-line-warm);
   border-radius: 0;
@@ -43,13 +44,22 @@
   bottom: 100%;
   height: 1.2rem;
 }
-.header__inline-menu .header__submenu > li + li { border-top: 1px solid var(--cc-line); }
+.header__inline-menu .header__submenu > li { position: relative; }
+/* row separators stay inset like the mockup, drawn on the li so they don't shrink the link */
+.header__inline-menu .header__submenu > li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.6rem;
+  right: 1.6rem;
+  border-top: 1px solid var(--cc-line);
+}
 .header__inline-menu .header__submenu .header__menu-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2.4rem;
-  padding: 1.3rem 0;
+  padding: 1.5rem 1.6rem;
   font-family: var(--cc-font);
   font-size: 2rem;
   font-weight: 400;
