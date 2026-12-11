@@ -2,7 +2,7 @@
   Corrupted Chapters – "Choose your corruption" link cards for inner pages: a heading over
   two or more arch-shaped cards, each with a title, short text and a button.
 {%- endcomment -%}
-<section id="cc-arch-links-{{ section.id }}" class="cc-arch-links">
+<section id="cc-arch-links-{{ section.id }}" class="cc-arch-links{% if section.blocks.size == 0 %} cc-arch-links--head-only{% endif %}">
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
       <div class="cc-grid-section__head">
@@ -13,6 +13,7 @@
     <div class="cc-arch-links__list">
       {%- for block in section.blocks -%}
         <div class="cc-arch-card" {{ block.shopify_attributes }}>
+          <span class="cc-arch-card__frame" aria-hidden="true"></span>
           <h3 class="cc-arch-card__title cc-title">{{ block.settings.title | escape }}</h3>
           {%- if block.settings.text != blank -%}
             <div class="cc-arch-card__text">{{ block.settings.text }}</div>
@@ -20,7 +21,6 @@
           {%- if block.settings.button_label != blank -%}
             <a class="cc-btn cc-btn--{{ block.settings.button_style }} cc-btn--small" href="{{ block.settings.button_link | default: '#' }}">
               {{- block.settings.button_label | escape -}}
-              <span class="cc-btn__arrow" aria-hidden="true">&rarr;</span>
             </a>
           {%- endif -%}
         </div>

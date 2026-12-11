@@ -105,8 +105,6 @@
 @media screen and (min-width: 750px) {
   .cc-btn--small { min-width: 0; min-height: 4.6rem; }
 }
-.cc-btn__arrow { margin-left: 1.2rem; font-weight: 400; transition: transform var(--cc-hover); }
-.cc-btn:hover .cc-btn__arrow { transform: translateX(3px); }
 
 .cc-arrow-link {
   font-family: var(--cc-font);
@@ -365,21 +363,75 @@
 @media screen and (min-width: 750px) {
   .cc-arch-links__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
 }
-.cc-arch-links:not(:has(.cc-arch-card)) { padding-bottom: 2.4rem; }
-.cc-arch-links:not(:has(.cc-arch-card)) .cc-grid-section__head { margin-bottom: 0; }
+.cc-arch-links--head-only { padding: 4rem 0 0.8rem; }
+@media screen and (min-width: 750px) {
+  .cc-arch-links--head-only { padding: 4.8rem 0 0.8rem; }
+}
+/* the heading flows straight into the plan rows: no separator line under it */
+.cc-section:has(> .cc-arch-links--head-only) + .cc-section { border-top: 0; }
+@media screen and (min-width: 990px) {
+  /* with no rule between them, fade the top of the first plan's artwork into the heading band */
+  .cc-section:has(> .cc-arch-links--head-only) + .cc-section .cc-plan__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--cc-black) 0%, rgba(8, 8, 8, 0) 22%);
+  }
+}
+.cc-arch-links--head-only .cc-grid-section__head { margin-bottom: 0; }
 
 .cc-arch-card {
+  /* Mockup frame: gothic arch (rounded shoulders, sides sloping to a centre peak) drawn as a double
+     bronze rule. Four stacked clip-path layers sharing one shape: outer rule, fill, inner rule, fill. */
+  --cc-arch-h: 6rem;              /* height from shoulder to peak */
+  --cc-arch-r: 2.6rem;              /* shoulder rounding */
+  --cc-arch-gap: 6px;               /* space between the two rules */
+  --cc-arch-outer: #8a7a66;
+  --cc-arch-inner: #4e4234;
+  --cc-arch-fill: #0b0a0a;
+  --cc-arch-shape: polygon(
+    0 100%,
+    0 var(--cc-arch-h),
+    calc(var(--cc-arch-r) * 0.1) calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.45),
+    calc(var(--cc-arch-r) * 0.35) calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.8),
+    calc(var(--cc-arch-r) * 0.7) calc(var(--cc-arch-h) - var(--cc-arch-r) * 1.02),
+    var(--cc-arch-r) calc(var(--cc-arch-h) - var(--cc-arch-r) * 1.12),
+    25% calc(var(--cc-arch-h) * 0.34),
+    calc(50% - 1.2rem) 0.25rem,
+    50% 0,
+    calc(50% + 1.2rem) 0.25rem,
+    75% calc(var(--cc-arch-h) * 0.34),
+    calc(100% - var(--cc-arch-r)) calc(var(--cc-arch-h) - var(--cc-arch-r) * 1.12),
+    calc(100% - var(--cc-arch-r) * 0.7) calc(var(--cc-arch-h) - var(--cc-arch-r) * 1.02),
+    calc(100% - var(--cc-arch-r) * 0.35) calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.8),
+    calc(100% - var(--cc-arch-r) * 0.1) calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.45),
+    100% var(--cc-arch-h),
+    100% 100%
+  );
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 5.6rem 2.4rem 3.2rem;
+  padding: 4.8rem 3.2rem 3.6rem;
   text-align: center;
   color: var(--cc-ivory);
-  border: 1px solid var(--cc-line-strong);
-  border-radius: 50% 50% 0 0 / 3.6rem 3.6rem 0 0;
-  background: rgba(8, 8, 8, 0.72);
-  box-shadow: inset 0 0 0 6px rgba(8, 8, 8, 0.72), inset 0 0 0 7px var(--cc-line);
+}
+.cc-arch-card::before,
+.cc-arch-card::after,
+.cc-arch-card__frame::before,
+.cc-arch-card__frame::after {
+  content: '';
+  position: absolute;
+  clip-path: var(--cc-arch-shape);
+}
+.cc-arch-card::before { inset: 0; z-index: -4; background: var(--cc-arch-outer); }
+.cc-arch-card::after { inset: 1px; z-index: -3; background: var(--cc-arch-fill); }
+.cc-arch-card__frame { position: absolute; inset: 0; pointer-events: none; }
+.cc-arch-card__frame::before { inset: var(--cc-arch-gap); z-index: -2; background: var(--cc-arch-inner); }
+.cc-arch-card__frame::after { inset: calc(var(--cc-arch-gap) + 1px); z-index: -1; background: var(--cc-arch-fill); }
+@media screen and (max-width: 749px) {
+  .cc-arch-card { --cc-arch-h: 4.8rem; --cc-arch-r: 2rem; --cc-arch-gap: 5px; padding: 4rem 2rem 3rem; }
 }
 .cc-arch-card__title { font-size: var(--cc-fs-h3); }
 .cc-arch-card__text {
@@ -391,23 +443,32 @@
 }
 .cc-arch-card__text p { margin: 0; }
 .cc-arch-card .cc-btn { margin-top: 2.4rem; }
+@media screen and (max-width: 749px) {
+  /* keep "Choose your corruption" on one line on phones, as in the mobile mockups */
+  .cc-arch-links .cc-grid-section__title { font-size: min(var(--cc-fs-h2), 5.4vw); }
+}
 
 /* ---------- Subscription plan rows ---------- */
 .cc-plan { text-align: center; }
 .cc-plan__media img { display: block; width: 100%; height: auto; }
-.cc-plan__inner { padding-top: 3.2rem; padding-bottom: 3.2rem; }
+.cc-plan__inner { padding-top: 2.4rem; padding-bottom: 3.2rem; }
 .cc-plan__text { margin-top: 1.4rem; font-size: var(--cc-fs-body); line-height: 1.35; }
 .cc-plan__text p { margin: 0 0 0.8rem; }
 .cc-plan__text p + p { color: var(--cc-silver); }
 .cc-plan__note { margin: 0.4rem 0 0; font-size: var(--cc-fs-body-sm); line-height: 1.35; color: var(--cc-silver); }
-@media screen and (max-width: 749px) {
-  /* card first, artwork underneath */
+@media screen and (max-width: 989px) {
+  /* phones and tablets: card first, artwork underneath (side by side the card hides the artwork) */
   .cc-plan { display: flex; flex-direction: column; }
   .cc-plan__media { order: 2; }
   .cc-plan__media:not(.cc-plan__media--mobile) img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 85% 50%; }
+  .cc-plan__card { max-width: 56rem; margin: 0 auto; }
 }
-@media screen and (min-width: 750px) {
-  .cc-plan { display: flex; align-items: center; min-height: 36rem; }
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  /* tablets use the landscape artwork, cropped to its right-hand subject */
+  .cc-plan__media:not(.cc-plan__media--mobile) img { aspect-ratio: 16 / 9; object-position: 90% 50%; }
+}
+@media screen and (min-width: 990px) {
+  .cc-plan { display: flex; align-items: center; min-height: 34rem; }
   .cc-plan__media { position: absolute; inset: 0; z-index: -2; }
   .cc-plan__media img { height: 100%; object-fit: cover; object-position: 100% 50%; }
   /* darken the left half so the card reads over the artwork */
@@ -418,12 +479,22 @@
     z-index: -1;
     background: linear-gradient(90deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.55) 45%, rgba(8, 8, 8, 0) 70%);
   }
-  .cc-plan__inner { width: 100%; padding-top: 4rem; padding-bottom: 4rem; }
+  .cc-plan__inner { width: 100%; padding-top: 3.2rem; padding-bottom: 3.2rem; }
   .cc-plan__card { width: min(48rem, 46%); margin-left: 8%; }
+}
+@media screen and (min-width: 990px) and (max-width: 1279px) {
+  /* small laptops: the card would cover the books, so the artwork moves to the right 56% and fades in */
+  .cc-plan__card { width: 40%; margin-left: 2%; }
+  .cc-plan__media { left: 44%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .cc-plan__media img { object-position: 78% 50%; }
 }
 
 /* Waitlist band on the Subscriptions page (cc-collective with "Plain dark background") */
 .cc-collective--plain { background: #141312; }
+.cc-collective.cc-collective--plain { padding: 4.8rem 0 5.6rem; }
+@media screen and (max-width: 749px) {
+  .cc-collective.cc-collective--plain { padding: 4rem 0 4.4rem; }
+}
 
 /* ---------- Product page ---------- */
 .cc-product { padding: 2.4rem 0 5.6rem; color: var(--cc-ivory); background: var(--cc-black); }

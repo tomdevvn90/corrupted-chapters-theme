@@ -22,6 +22,7 @@
   {%- endif -%}
   <div class="cc-plan__inner page-width">
     <div class="cc-arch-card cc-plan__card">
+      <span class="cc-arch-card__frame" aria-hidden="true"></span>
       <h2 id="cc-plan-title-{{ section.id }}" class="cc-arch-card__title cc-title">{{ section.settings.title | escape }}</h2>
       {%- if section.settings.text != blank -%}
         <div class="cc-plan__text">{{ section.settings.text }}</div>
@@ -32,7 +33,6 @@
       {%- if section.settings.button_label != blank -%}
         <a class="cc-btn cc-btn--solid cc-btn--small" href="{{ section.settings.button_link | default: '#waitlist' }}">
           {{- section.settings.button_label | escape -}}
-          <span class="cc-btn__arrow" aria-hidden="true">&rarr;</span>
         </a>
       {%- endif -%}
     </div>
