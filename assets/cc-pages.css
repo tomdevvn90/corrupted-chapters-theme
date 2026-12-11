@@ -34,6 +34,15 @@
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
   top: calc(100% + 0.6rem);
 }
+.header__inline-menu .header__submenu::before {
+  /* invisible bridge over the gap under the nav label, so hover survives the trip to the panel */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 1.2rem;
+}
 .header__inline-menu .header__submenu > li + li { border-top: 1px solid var(--cc-line); }
 .header__inline-menu .header__submenu .header__menu-item {
   display: flex;
@@ -49,16 +58,25 @@
   white-space: nowrap;
   color: var(--cc-ivory);
 }
+.header__inline-menu .header__submenu .header__menu-item,
+.header__inline-menu .header__submenu .header__menu-item:hover,
+.header__inline-menu .header__submenu .header__menu-item span,
+.header__inline-menu .header__submenu .list-menu__item--active { text-decoration: none; }
+/* Mockup arrow: long thin shaft with an open chevron head, drawn as an SVG mask so it takes the text colour */
 .header__inline-menu .header__submenu .header__menu-item::after {
-  content: '\2192';
-  font-size: 1.6rem;
-  color: var(--cc-silver);
-  transition: transform var(--cc-hover), color var(--cc-hover);
+  content: '';
+  flex: none;
+  width: 1.8rem;
+  height: 1.2rem;
+  background-color: var(--cc-silver);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h16M12 1l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h16M12 1l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--cc-hover), background-color var(--cc-hover);
 }
 .header__inline-menu .header__submenu .header__menu-item:hover,
 .header__inline-menu .header__submenu .header__menu-item:focus-visible { color: var(--cc-candle); }
 .header__inline-menu .header__submenu .header__menu-item:hover::after,
-.header__inline-menu .header__submenu .header__menu-item:focus-visible::after { color: var(--cc-candle); transform: translateX(3px); }
+.header__inline-menu .header__submenu .header__menu-item:focus-visible::after { background-color: var(--cc-candle); transform: translateX(3px); }
 .header__inline-menu .header__submenu .list-menu__item--active { color: var(--cc-candle); }
 
 /* mobile drawer: submenu items keep the site's uppercase nav style */

@@ -335,6 +335,8 @@
     {{ 'cc-theme.css' | asset_url | stylesheet_tag }}
     {%- comment -%} Inner pages (Shop, Pre-orders, Subscriptions, Product) and header dropdowns {%- endcomment -%}
     {{ 'cc-pages.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Desktop header dropdowns open on hover {%- endcomment -%}
+    <script src="{{ 'cc-header-hover.js' | asset_url }}" defer="defer"></script>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
