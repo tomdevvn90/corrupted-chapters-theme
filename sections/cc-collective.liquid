@@ -1,14 +1,17 @@
 {%- comment -%}
   Corrupted Chapters – Corrupted Collective sign-up.
-  Customers are tagged "newsletter" plus one tag per selected interest (e.g. "interest-horror"),
-  so genre-specific lists can be segmented in Shopify Email / Klaviyo.
+  Customers are tagged with the "Customer tag" setting ("newsletter" on the homepage, "waitlist" on the
+  Subscriptions page) plus one tag per selected interest (e.g. "interest-horror"), so genre-specific
+  lists can be segmented in Shopify Email / Klaviyo.
 {%- endcomment -%}
 <section
   id="cc-collective-{{ section.id }}"
-  class="cc-collective cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--library{% endif %}"
+  class="cc-collective cc-dark{% if section.settings.plain %} cc-collective--plain{% elsif section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--library{% endif %}"
   style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --cc-mobile-offset: {{ section.settings.mobile_offset | default: 0 }}px;"
 >
-  {%- if section.settings.image != blank -%}
+  {%- if section.settings.plain -%}
+    {%- comment -%} Plain dark band: no artwork (Subscriptions page waitlist) {%- endcomment -%}
+  {%- elsif section.settings.image != blank -%}
     <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">
       {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
     </div>
@@ -16,14 +19,14 @@
     <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">{% render 'cc-bg-default', name: 'collective' %}</div>
   {%- endif -%}
   {%- comment -%} Portrait artwork for phones; the desktop image is hidden below 750px when this is set {%- endcomment -%}
-  {%- if section.settings.image_mobile != blank -%}
+  {%- if section.settings.image_mobile != blank and section.settings.plain == false -%}
     <div class="cc-media-cover cc-only-mobile">
       {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
     </div>
   {%- endif -%}
   <div class="cc-overlay"></div>
 
-  <span id="join" class="cc-anchor" aria-hidden="true"></span>
+  <span id="{{ section.settings.anchor | default: 'join' | handleize }}" class="cc-anchor" aria-hidden="true"></span>
   <div class="cc-collective__inner page-width">
     <h2 class="cc-collective__heading cc-title">{%- if section.settings.heading_kicker != blank -%}<span class="cc-title__kicker">{{ section.settings.heading_kicker | escape }}</span> {% endif -%}{{ section.settings.heading | escape }}</h2>
     {%- render 'cc-ornament', style: 'divider' -%}
@@ -33,7 +36,7 @@
 
     {%- assign cc_form_id = 'cc-collective-form-' | append: section.id -%}
     {%- form 'customer', id: cc_form_id, class: 'cc-collective__form' -%}
-      <input type="hidden" name="contact[tags]" value="newsletter" data-cc-tags>
+      <input type="hidden" name="contact[tags]" value="{{ section.settings.base_tag | default: 'newsletter' | escape }}" data-cc-tags>
       {%- if form.posted_successfully? -%}
         <p class="cc-form-message" tabindex="-1" autofocus>{{ section.settings.success | escape }}</p>
       {%- else -%}
@@ -83,7 +86,7 @@
     var form = document.getElementById('cc-collective-form-{{ section.id }}');
     if (!form) return;
     form.addEventListener('submit', function () {
-      var tags = ['newsletter'];
+      var tags = [{{ section.settings.base_tag | default: 'newsletter' | json }}];
       form.querySelectorAll('[data-cc-interest]:checked').forEach(function (el) { tags.push(el.value); });
       form.querySelector('[data-cc-tags]').value = tags.join(', ');
     });
@@ -96,6 +99,7 @@
   "tag": "div",
   "class": "cc-section",
   "settings": [
+    { "type": "checkbox", "id": "plain", "label": "Plain dark background", "default": false, "info": "Hides the artwork (used for the waitlist on the Subscriptions page)." },
     { "type": "image_picker", "id": "image", "label": "Background image" },
     { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Portrait artwork shown below 750px." },
     { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
@@ -106,7 +110,9 @@
     { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email address" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the waitlist" },
     { "type": "text", "id": "interests_label", "label": "Interests label", "default": "I'm most interested in:" },
-    { "type": "text", "id": "success", "label": "Success message", "default": "Welcome to the Collective. Watch your inbox." }
+    { "type": "text", "id": "success", "label": "Success message", "default": "Welcome to the Collective. Watch your inbox." },
+    { "type": "text", "id": "base_tag", "label": "Customer tag", "default": "newsletter", "info": "Added to everyone who signs up, e.g. newsletter or waitlist." },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "join", "info": "Lets links jump here, e.g. #join or #waitlist." }
   ],
   "blocks": [
     {

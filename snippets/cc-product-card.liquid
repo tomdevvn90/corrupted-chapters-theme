@@ -1,0 +1,77 @@
+{%- comment -%}
+  Corrupted Chapters – book card used on the Shop, Pre-orders and product pages.
+
+  Status logic (built-in Shopify, no app):
+  - "Coming soon": the product is not available (no stock and "continue selling" off).
+  - "Pre-order": the product is tagged "pre-order" and available (stock 0 with "continue selling" on).
+
+  Accepts:
+  - product {Object}: the product to show (required)
+  - action {String}: what sits under the title
+      'view'     – price + "View book" (Shop books grid)
+      'preorder' – price, tagline and a Pre-order / Add to cart button (Pre-orders page)
+      'status'   – "Coming soon" / "Pre-order" label only (Upcoming releases strip)
+      'price'    – price only (You may also like)
+  - heading_tag {String}: tag for the title, defaults to h3
+  - loading {String}: image loading, defaults to 'lazy'
+
+  Usage:
+  {% render 'cc-product-card', product: product, action: 'view' %}
+{%- endcomment -%}
+{%- liquid
+  assign tag = heading_tag | default: 'h3'
+  assign img_loading = loading | default: 'lazy'
+  assign is_preorder = false
+  if product.tags contains 'pre-order' or product.tags contains 'Pre-order'
+    assign is_preorder = true
+  endif
+  assign variant = product.selected_or_first_available_variant
+  assign genre = product.type | handleize
+-%}
+<article class="cc-card cc-card--{{ action | default: 'view' }}" data-genre="{{ genre }}">
+  <a class="cc-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 700 | image_tag: loading: img_loading, sizes: '(min-width: 990px) 280px, 45vw', widths: '300, 450, 700', alt: '' }}
+    {%- else -%}
+      <span class="cc-book__placeholder cc-card__placeholder">{{ product.title | escape }}</span>
+    {%- endif -%}
+  </a>
+  <div class="cc-card__body">
+    {%- render 'cc-genre-badge', product: product -%}
+    <{{ tag }} class="cc-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ tag }}>
+
+    {%- case action -%}
+      {%- when 'status' -%}
+        <p class="cc-card__status">{% if product.available and is_preorder %}Pre-order{% else %}Coming soon{% endif %}</p>
+
+      {%- when 'preorder' -%}
+        {%- if product.available -%}
+          <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
+          {%- if product.metafields.custom.tagline != blank -%}
+            <p class="cc-card__tagline">{{ product.metafields.custom.tagline }}</p>
+          {%- endif -%}
+          {%- comment -%} Native cart form: works without JS and with Dawn's cart notification {%- endcomment -%}
+          {%- form 'product', product, class: 'cc-card__form' -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <button type="submit" class="cc-btn cc-btn--solid cc-btn--small">
+              {%- if is_preorder -%}Pre-order{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+              <span class="visually-hidden">: {{ product.title | escape }}</span>
+            </button>
+          {%- endform -%}
+        {%- else -%}
+          <p class="cc-card__status">Coming soon</p>
+        {%- endif -%}
+
+      {%- when 'price' -%}
+        <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
+
+      {%- else -%}
+        {%- if product.available -%}
+          <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
+        {%- else -%}
+          <p class="cc-card__status">Coming soon</p>
+        {%- endif -%}
+        <p class="cc-card__more" aria-hidden="true">View book</p>
+    {%- endcase -%}
+  </div>
+</article>

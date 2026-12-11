@@ -1,0 +1,20 @@
+{%- comment -%}
+  Corrupted Chapters – breadcrumb trail (Home / [parent] / current page).
+
+  Accepts:
+  - current {String}: label of the current page (required)
+  - parent_label {String}: optional middle crumb, e.g. "Shop"
+  - parent_url {String}: link for the middle crumb
+
+  Usage:
+  {% render 'cc-breadcrumbs', current: collection.title, parent_label: 'Shop', parent_url: '/collections/shop' %}
+{%- endcomment -%}
+<nav class="cc-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="cc-breadcrumbs__list" role="list">
+    <li class="cc-breadcrumbs__item"><a href="{{ routes.root_url }}">Home</a></li>
+    {%- if parent_label != blank -%}
+      <li class="cc-breadcrumbs__item"><a href="{{ parent_url | default: '#' }}">{{ parent_label | escape }}</a></li>
+    {%- endif -%}
+    <li class="cc-breadcrumbs__item"><span aria-current="page">{{ current | escape }}</span></li>
+  </ol>
+</nav>

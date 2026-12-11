@@ -1,0 +1,59 @@
+{%- comment -%}
+  Corrupted Chapters – "Choose your corruption" link cards for inner pages: a heading over
+  two or more arch-shaped cards, each with a title, short text and a button.
+{%- endcomment -%}
+<section id="cc-arch-links-{{ section.id }}" class="cc-arch-links">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="cc-grid-section__head">
+        <h2 class="cc-grid-section__title cc-title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.show_divider -%}{%- render 'cc-ornament', style: 'divider' -%}{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="cc-arch-links__list">
+      {%- for block in section.blocks -%}
+        <div class="cc-arch-card" {{ block.shopify_attributes }}>
+          <h3 class="cc-arch-card__title cc-title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}
+            <div class="cc-arch-card__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <a class="cc-btn cc-btn--{{ block.settings.button_style }} cc-btn--small" href="{{ block.settings.button_link | default: '#' }}">
+              {{- block.settings.button_label | escape -}}
+              <span class="cc-btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Arch link cards",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your corruption" },
+    { "type": "checkbox", "id": "show_divider", "label": "Show divider under heading", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Pre-Orders" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Explore upcoming special editions.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "View pre-orders" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "select", "id": "button_style", "label": "Button style", "default": "solid", "options": [
+          { "value": "solid", "label": "Solid" },
+          { "value": "outline", "label": "Outline" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "CC – Arch link cards", "blocks": [{ "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

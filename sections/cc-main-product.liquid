@@ -1,0 +1,194 @@
+{%- comment -%}
+  Corrupted Chapters – product page (book).
+  Left: cover with thumbnails. Right: genre badge, title, price, format line, author, short blurb,
+  quantity + Add to cart (Dawn's <product-form>, so the cart notification still opens), wishlist
+  button, and accordions (Description, Edition details, Shipping & returns).
+
+  Book details come from product metafields (Settings → Custom data → Products):
+  - custom.author          single line text   "Written by …"
+  - custom.format          single line text   e.g. "Hardcover · Special edition"
+  - custom.tagline         single line text   short blurb under the author (falls back to the description)
+  - custom.edition_details multi-line text    "Edition details" accordion
+  A product tagged "pre-order" shows "Pre-order" on the button.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'cc-product-form-' | append: section.id
+  assign is_preorder = false
+  if product.tags contains 'pre-order' or product.tags contains 'Pre-order'
+    assign is_preorder = true
+  endif
+  assign images = product.media | where: 'media_type', 'image'
+-%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<section id="cc-product-{{ section.id }}" class="cc-product">
+  <div class="page-width">
+    {%- render 'cc-breadcrumbs', current: product.title, parent_label: section.settings.parent_label, parent_url: section.settings.parent_link -%}
+
+    <div class="cc-product__grid">
+      {%- comment -%} Gallery: one large cover, thumbnails swap it (aria-pressed marks the current one) {%- endcomment -%}
+      <div class="cc-product__gallery" data-cc-gallery>
+        <div class="cc-product__stage">
+          {%- if images.size > 0 -%}
+            {%- for media in images -%}
+              <div class="cc-product__slide" data-index="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+                {%- capture alt -%}{{ media.alt | default: product.title }}{%- endcapture -%}
+                {%- if forloop.first -%}
+                  {{ media | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200', alt: alt }}
+                {%- else -%}
+                  {{ media | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200', alt: alt }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="cc-product__slide"><span class="cc-book__placeholder">{{ product.title | escape }}</span></div>
+          {%- endif -%}
+        </div>
+        {%- if images.size > 1 -%}
+          <ul class="cc-product__thumbs" role="list" aria-label="Book images">
+            {%- for media in images -%}
+              <li>
+                <button type="button" class="cc-product__thumb" data-index="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                  <span class="visually-hidden">Show image {{ forloop.index }} of {{ images.size }}</span>
+                  {{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="cc-product__info">
+        {%- render 'cc-genre-badge', product: product -%}
+        <h1 class="cc-product__title">{{ product.title | escape }}</h1>
+        <p class="cc-product__price">
+          {%- if product.available -%}
+            {{ cart.currency.iso_code }} {{ variant.price | money }}
+            {%- if variant.compare_at_price > variant.price -%}
+              <s class="cc-product__compare"><span class="visually-hidden">Regular price</span> {{ variant.compare_at_price | money }}</s>
+            {%- endif -%}
+          {%- else -%}
+            Coming soon
+          {%- endif -%}
+        </p>
+        {%- if product.metafields.custom.format != blank -%}
+          <p class="cc-product__format">{{ product.metafields.custom.format | escape }}</p>
+        {%- endif -%}
+        {%- if product.metafields.custom.author != blank -%}
+          <p class="cc-product__author cc-italic">Written by {{ product.metafields.custom.author | escape }}</p>
+        {%- endif -%}
+        <div class="cc-product__blurb">
+          {%- if product.metafields.custom.tagline != blank -%}
+            {{ product.metafields.custom.tagline | escape }}
+          {%- else -%}
+            {{ product.description | strip_html | truncatewords: 30 }}
+          {%- endif -%}
+        </div>
+
+        <product-form class="cc-product__form" data-section-id="{{ section.id }}">
+          <div class="product-form__error-message-wrapper" role="alert" hidden>
+            <span class="product-form__error-message"></span>
+          </div>
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate' -%}
+            {%- if product.has_only_default_variant -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+            {%- else -%}
+              <label class="cc-product__variant-label" for="cc-variant-{{ section.id }}">{{ product.options | join: ' / ' | escape }}</label>
+              <select id="cc-variant-{{ section.id }}" name="id" class="cc-product__variant">
+                {%- for v in product.variants -%}
+                  <option value="{{ v.id }}" {% if v == variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} – {{ v.price | money }}</option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+
+            <div class="cc-product__buy">
+              <quantity-input class="quantity cc-product__qty">
+                <button class="quantity__button" name="minus" type="button">
+                  <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}</span>
+                  <span class="svg-wrapper">{{- 'icon-minus.svg' | inline_asset_content -}}</span>
+                </button>
+                <label class="visually-hidden" for="cc-qty-{{ section.id }}">{{ 'products.product.quantity.label' | t }}</label>
+                <input class="quantity__input" type="number" name="quantity" id="cc-qty-{{ section.id }}" min="1" value="1" data-min="1" step="1">
+                <button class="quantity__button" name="plus" type="button">
+                  <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: product.title | escape }}</span>
+                  <span class="svg-wrapper">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+                </button>
+              </quantity-input>
+
+              <button type="submit" name="add" class="cc-product__add" {% unless product.available %}disabled aria-disabled="true"{% endunless %}>
+                <span>
+                  {%- if product.available == false -%}Coming soon
+                  {%- elsif is_preorder -%}Pre-order
+                  {%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+                </span>
+                {%- render 'loading-spinner' -%}
+              </button>
+
+              {%- if section.settings.show_wishlist -%}
+                {%- comment -%} Layout only: a wishlist needs an app; the button is inert until one is installed {%- endcomment -%}
+                <button type="button" class="cc-product__wish" aria-disabled="true" title="Wishlist coming soon">
+                  <span class="visually-hidden">Add to wishlist (coming soon)</span>
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.6l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                </button>
+              {%- endif -%}
+            </div>
+          {%- endform -%}
+        </product-form>
+
+        <div class="cc-accordion">
+          {%- if product.description != blank -%}
+            <details class="cc-accordion__item">
+              <summary class="cc-accordion__summary">Description</summary>
+              <div class="cc-accordion__body rte">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
+          {%- if product.metafields.custom.edition_details != blank -%}
+            <details class="cc-accordion__item">
+              <summary class="cc-accordion__summary">Edition details</summary>
+              <div class="cc-accordion__body rte">{{ product.metafields.custom.edition_details | metafield_tag }}</div>
+            </details>
+          {%- endif -%}
+          {%- if section.settings.shipping_text != blank -%}
+            <details class="cc-accordion__item">
+              <summary class="cc-accordion__summary">{{ section.settings.shipping_heading | escape }}</summary>
+              <div class="cc-accordion__body rte">{{ section.settings.shipping_text }}</div>
+            </details>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Gallery: clicking a thumbnail shows its image and marks it as current. */
+  (function () {
+    var root = document.querySelector('#cc-product-{{ section.id }} [data-cc-gallery]');
+    if (!root) return;
+    var slides = root.querySelectorAll('.cc-product__slide');
+    var thumbs = root.querySelectorAll('.cc-product__thumb');
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        var index = thumb.getAttribute('data-index');
+        slides.forEach(function (s) { s.hidden = s.getAttribute('data-index') !== index; });
+        thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false'); });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "CC – Product (book)",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "default": "Shop" },
+    { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true, "info": "Layout only until a wishlist app is installed." },
+    { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Shipping & returns" },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping & returns text", "default": "<p>Orders ship from Australia. Pre-orders ship together once the edition is released. See our Shipping Policy for delivery times and returns.</p>" }
+  ]
+}
+{% endschema %}

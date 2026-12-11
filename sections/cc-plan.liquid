@@ -1,0 +1,59 @@
+{%- comment -%}
+  Corrupted Chapters – subscription plan row (Subscriptions page).
+  Desktop: the artwork fills the row and the arch card sits on the left.
+  Mobile: the card comes first and the artwork follows as its own picture.
+  The button is a plain link: subscriptions need an app (e.g. Shopify Subscriptions), so until one is
+  installed it can point to the waitlist (#waitlist).
+{%- endcomment -%}
+<section
+  id="{{ section.settings.anchor | default: section.id | handleize }}"
+  class="cc-plan cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--books{% endif %}"
+  aria-labelledby="cc-plan-title-{{ section.id }}"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="cc-plan__media{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', alt: '' }}
+    </div>
+  {%- endif -%}
+  {%- if section.settings.image_mobile != blank -%}
+    <div class="cc-plan__media cc-plan__media--mobile cc-only-mobile">
+      {{ section.settings.image_mobile | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '500, 750, 1000', alt: '' }}
+    </div>
+  {%- endif -%}
+  <div class="cc-plan__inner page-width">
+    <div class="cc-arch-card cc-plan__card">
+      <h2 id="cc-plan-title-{{ section.id }}" class="cc-arch-card__title cc-title">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="cc-plan__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}
+        <p class="cc-plan__note">{{ section.settings.note | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="cc-btn cc-btn--solid cc-btn--small" href="{{ section.settings.button_link | default: '#waitlist' }}">
+          {{- section.settings.button_label | escape -}}
+          <span class="cc-btn__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Subscription plan",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "horror", "info": "Used by menu links, e.g. /pages/subscriptions#horror." },
+    { "type": "image_picker", "id": "image", "label": "Artwork", "info": "Landscape, subject on the right half. Leave empty for the placeholder." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Artwork (mobile)", "info": "Optional. Shown under the card below 750px." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Horror" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sinister stories, unsettling worlds and a lingering sense of dread.</p><p>Sprayed edges, foil detailing and exclusive illustrated endpapers.</p>" },
+    { "type": "text", "id": "note", "label": "Content note", "default": "May contain graphic gore, violence and disturbing themes. Ages 18+." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to jump to the waitlist on the same page." }
+  ],
+  "presets": [{ "name": "CC – Subscription plan" }]
+}
+{% endschema %}

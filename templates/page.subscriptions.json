@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "tagline": "Limited-edition hardcovers every two months.",
+        "show_breadcrumbs": true,
+        "parent_label": "Shop",
+        "parent_link": "/collections/shop",
+        "overlay": 40
+      }
+    },
+    "choose": {
+      "type": "cc-arch-links",
+      "settings": {
+        "heading": "Choose your corruption",
+        "show_divider": true
+      }
+    },
+    "horror": {
+      "type": "cc-plan",
+      "settings": {
+        "anchor": "horror",
+        "title": "Horror",
+        "text": "<p>Sinister stories, unsettling worlds and a lingering sense of dread.</p><p>Sprayed edges, foil detailing and exclusive illustrated endpapers.</p>",
+        "note": "May contain graphic gore, violence and disturbing themes. Ages 18+.",
+        "button_label": "Subscribe",
+        "image": "shopify://shop_images/cc-sub-horror.webp",
+        "image_mobile": "shopify://shop_images/cc-sub-horror-mobile.webp"
+      }
+    },
+    "romance": {
+      "type": "cc-plan",
+      "settings": {
+        "anchor": "dark-romance",
+        "title": "Dark Romance",
+        "text": "<p>Forbidden desire, obsession and dark love stories that stay with you.</p><p>Sprayed edges, foil detailing and exclusive 18+ illustrated endpapers.</p>",
+        "note": "May contain explicit sexual content, violence and coercion. Ages 18+.",
+        "button_label": "Subscribe",
+        "image": "shopify://shop_images/cc-sub-romance.webp",
+        "image_mobile": "shopify://shop_images/cc-sub-romance-mobile.webp"
+      }
+    },
+    "waitlist": {
+      "type": "cc-collective",
+      "blocks": {
+        "i1": {
+          "type": "interest",
+          "settings": {
+            "label": "Horror"
+          }
+        },
+        "i2": {
+          "type": "interest",
+          "settings": {
+            "label": "Dark Romance"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2"
+      ],
+      "settings": {
+        "plain": true,
+        "overlay": 0,
+        "heading_kicker": "",
+        "heading": "Join the waitlist",
+        "text": "<p>Choose Horror or Dark Romance to hear when subscriptions open.</p>",
+        "placeholder": "Enter your email address",
+        "button_label": "Join the waitlist",
+        "interests_label": "I'm most interested in:",
+        "success": "You're on the list. We'll email you when subscriptions open.",
+        "base_tag": "waitlist",
+        "anchor": "waitlist",
+        "mobile_offset": 0
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "choose",
+    "horror",
+    "romance",
+    "waitlist"
+  ]
+}

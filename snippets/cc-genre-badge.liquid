@@ -1,0 +1,13 @@
+{%- comment -%}
+  Corrupted Chapters – genre badge ("Horror" / "Dark Romance").
+  The genre is the product type set in the admin; nothing renders when it is blank.
+
+  Accepts:
+  - product {Object}: the product whose type is shown
+
+  Usage:
+  {% render 'cc-genre-badge', product: product %}
+{%- endcomment -%}
+{%- if product.type != blank -%}
+  <span class="cc-badge cc-badge--{{ product.type | handleize }}">{{ product.type | escape }}</span>
+{%- endif -%}

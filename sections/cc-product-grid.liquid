@@ -1,0 +1,141 @@
+{%- comment -%}
+  Corrupted Chapters – grid of book cards.
+  Source: the collection picked in the settings, or the collection being viewed (collection templates).
+  Optional genre filter (All / one button per product type found), filtered in the browser so it
+  needs no Search & Discovery setup; the book count is announced to screen readers.
+{%- endcomment -%}
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collection
+  endif
+  assign limit = section.settings.limit
+  assign title_id = 'cc-grid-title-' | append: section.id
+-%}
+<section
+  id="cc-grid-{{ section.id }}"
+  class="cc-grid-section cc-grid-section--{{ section.settings.tone }}"
+  {% if section.settings.heading != blank %}aria-labelledby="{{ title_id }}"{% endif %}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="cc-grid-section__head">
+        {%- if section.settings.divider_position == 'above' -%}{%- render 'cc-ornament', style: 'divider' -%}{%- endif -%}
+        <h2 id="{{ title_id }}" class="cc-grid-section__title cc-title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.divider_position == 'below' -%}{%- render 'cc-ornament', style: 'divider' -%}{%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="cc-grid-section__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if source == blank or source.products_count == 0 -%}
+      <p class="cc-grid-section__empty">{{ section.settings.empty_message | escape }}</p>
+    {%- else -%}
+      {%- paginate source.products by limit -%}
+        {%- if section.settings.show_filter -%}
+          {%- assign genres = source.products | map: 'type' | uniq | compact -%}
+          <div class="cc-filter" data-cc-filter>
+            <div class="cc-filter__group" role="group" aria-label="{{ section.settings.filter_label | escape }}">
+              <p class="cc-filter__label" aria-hidden="true">{{ section.settings.filter_label | escape }}</p>
+              <div class="cc-filter__buttons">
+                <button type="button" class="cc-filter__btn" data-genre="all" aria-pressed="true">All genres</button>
+                {%- for g in genres -%}
+                  {%- if g != blank -%}
+                    <button type="button" class="cc-filter__btn" data-genre="{{ g | handleize }}" aria-pressed="false">{{ g | escape }}</button>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+            <p class="cc-filter__count" aria-live="polite"><span data-cc-count>{{ source.products.size }}</span> {% if source.products.size == 1 %}book{% else %}books{% endif %}</p>
+          </div>
+        {%- endif -%}
+
+        <ul class="cc-grid cc-grid--{{ section.settings.columns }}" role="list" data-cc-grid>
+          {%- for product in source.products -%}
+            <li class="cc-grid__item" data-genre="{{ product.type | handleize }}">
+              {%- render 'cc-product-card', product: product, action: section.settings.action -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if paginate.pages > 1 and section.settings.collection == blank -%}
+          {%- render 'pagination', paginate: paginate, anchor: '' -%}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+
+    {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
+      <p class="cc-grid-section__more">
+        <a class="cc-arrow-link" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }}<span aria-hidden="true"> &rarr;</span></a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if section.settings.show_filter -%}
+  <script>
+    /* Genre filter: shows only the cards whose product type matches the pressed button
+       and keeps the visible book count (aria-live) in sync. */
+    (function () {
+      var root = document.getElementById('cc-grid-{{ section.id }}');
+      if (!root) return;
+      var buttons = root.querySelectorAll('.cc-filter__btn');
+      var items = root.querySelectorAll('[data-cc-grid] > .cc-grid__item');
+      var count = root.querySelector('[data-cc-count]');
+      var countLabel = count ? count.parentNode : null;
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var genre = btn.getAttribute('data-genre');
+          var shown = 0;
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          items.forEach(function (item) {
+            var match = genre === 'all' || item.getAttribute('data-genre') === genre;
+            item.hidden = !match;
+            if (match) shown++;
+          });
+          if (countLabel) countLabel.innerHTML = '<span data-cc-count>' + shown + '</span> ' + (shown === 1 ? 'book' : 'books');
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "CC – Book grid",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty on collection pages to list the collection being viewed." },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "divider_position", "label": "Divider", "default": "above", "options": [
+      { "value": "above", "label": "Above heading" },
+      { "value": "below", "label": "Below heading" },
+      { "value": "none", "label": "None" }
+    ] },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "select", "id": "action", "label": "Card details", "default": "view", "options": [
+      { "value": "view", "label": "Price + View book" },
+      { "value": "preorder", "label": "Price, tagline + Pre-order button" },
+      { "value": "status", "label": "Coming soon / Pre-order label" },
+      { "value": "price", "label": "Price only" }
+    ] },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "3", "options": [
+      { "value": "3", "label": "3" },
+      { "value": "4", "label": "4" }
+    ] },
+    { "type": "range", "id": "limit", "label": "Books shown", "min": 3, "max": 48, "step": 3, "default": 24, "info": "Per page when listing the collection being viewed." },
+    { "type": "checkbox", "id": "show_filter", "label": "Show genre filter", "default": false },
+    { "type": "text", "id": "filter_label", "label": "Filter label", "default": "Genre" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "dark", "options": [
+      { "value": "dark", "label": "Dark" },
+      { "value": "darker", "label": "Darker" }
+    ] },
+    { "type": "text", "id": "view_all_label", "label": "Link label", "info": "Optional link under the grid, e.g. View all pre-orders." },
+    { "type": "url", "id": "view_all_link", "label": "Link" },
+    { "type": "text", "id": "empty_message", "label": "Empty message", "default": "New titles are on their way. Check back soon." }
+  ],
+  "presets": [{ "name": "CC – Book grid" }]
+}
+{% endschema %}

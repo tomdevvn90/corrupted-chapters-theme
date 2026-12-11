@@ -1,0 +1,64 @@
+{%- comment -%}
+  Corrupted Chapters – inner-page banner: breadcrumbs, page title, divider and tagline over a background.
+  The title defaults to the collection / page / product title, so one section serves every inner page.
+  Without a background image it falls back to the dark cloister placeholder until Kate sends the artwork.
+{%- endcomment -%}
+{%- liquid
+  assign title = section.settings.title
+  if title == blank
+    if collection
+      assign title = collection.title
+    elsif page
+      assign title = page.title
+    else
+      assign title = page_title
+    endif
+  endif
+-%}
+<section
+  id="cc-page-banner-{{ section.id }}"
+  class="cc-page-banner cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--cloister{% endif %}"
+  style="--cc-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
+>
+  {%- if section.settings.image != blank -%}
+    <div class="cc-media-cover{% if section.settings.image_mobile != blank %} cc-only-desktop{% endif %}">
+      {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
+    </div>
+    {%- if section.settings.image_mobile != blank -%}
+      <div class="cc-media-cover cc-only-mobile">
+        {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+      </div>
+    {%- endif -%}
+    <div class="cc-overlay"></div>
+  {%- endif -%}
+
+  <div class="cc-page-banner__inner page-width">
+    {%- if section.settings.show_breadcrumbs -%}
+      {%- render 'cc-breadcrumbs', current: title, parent_label: section.settings.parent_label, parent_url: section.settings.parent_link -%}
+    {%- endif -%}
+    <h1 class="cc-page-banner__title cc-title">{{ title | escape }}</h1>
+    {%- render 'cc-ornament', style: 'divider' -%}
+    {%- if section.settings.tagline != blank -%}
+      <p class="cc-page-banner__tagline cc-italic">{{ section.settings.tagline | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Page banner",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Leave empty to show the dark placeholder." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Shown below 750px." },
+    { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 40 },
+    { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection or page title." },
+    { "type": "text", "id": "tagline", "label": "Tagline" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "info": "Optional middle crumb, e.g. Shop." },
+    { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" }
+  ],
+  "presets": [{ "name": "CC – Page banner" }]
+}
+{% endschema %}

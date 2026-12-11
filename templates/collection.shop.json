@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "tagline": "Beautifully Bound. Deliciously Corrupted.",
+        "show_breadcrumbs": true,
+        "overlay": 40
+      }
+    },
+    "choose": {
+      "type": "cc-arch-links",
+      "blocks": {
+        "pre": {
+          "type": "card",
+          "settings": {
+            "title": "Pre-Orders",
+            "text": "<p>Explore upcoming special editions.</p>",
+            "button_label": "View pre-orders",
+            "button_link": "/collections/pre-orders",
+            "button_style": "solid"
+          }
+        },
+        "sub": {
+          "type": "card",
+          "settings": {
+            "title": "Subscriptions",
+            "text": "<p>Bi-monthly Horror and Dark Romance special editions.</p>",
+            "button_label": "Explore subscriptions",
+            "button_link": "/pages/subscriptions",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "pre",
+        "sub"
+      ],
+      "settings": {
+        "heading": "Choose your corruption",
+        "show_divider": false
+      }
+    },
+    "upcoming": {
+      "type": "cc-product-grid",
+      "settings": {
+        "collection": "pre-orders",
+        "heading": "Upcoming releases",
+        "divider_position": "above",
+        "action": "status",
+        "columns": "3",
+        "limit": 3,
+        "show_filter": false,
+        "tone": "darker",
+        "view_all_label": "View all pre-orders",
+        "view_all_link": "/collections/pre-orders",
+        "empty_message": "New titles are on their way. Check back soon."
+      }
+    },
+    "books": {
+      "type": "cc-product-grid",
+      "settings": {
+        "heading": "Shop books",
+        "divider_position": "above",
+        "action": "view",
+        "columns": "3",
+        "limit": 24,
+        "show_filter": true,
+        "filter_label": "Genre",
+        "tone": "dark",
+        "empty_message": "New titles are on their way. Check back soon."
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "choose",
+    "upcoming",
+    "books"
+  ]
+}
