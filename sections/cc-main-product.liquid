@@ -34,8 +34,8 @@
 
     <div class="cc-product__grid">
       {%- comment -%} Gallery: one large cover, thumbnails swap it (aria-pressed marks the current one) {%- endcomment -%}
-      <div class="cc-product__gallery" data-cc-gallery>
-        <div class="cc-product__stage">
+      <div class="cc-product__gallery" data-cc-gallery role="region" aria-roledescription="carousel" aria-label="Book images">
+        <div class="cc-product__stage" data-cc-stage>
           {%- if images.size > 0 -%}
             {%- for media in images -%}
               <div class="cc-product__slide" data-index="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
@@ -60,9 +60,16 @@
               </div>
             {%- endfor -%}
           {%- endif -%}
+          {%- if gallery_size > 1 -%}
+            <button type="button" class="cc-product__nav cc-product__nav--prev" data-cc-prev aria-label="Previous image"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M17 6H1M6 1 1 6l5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="cc-product__nav cc-product__nav--next" data-cc-next aria-label="Next image"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h16M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="visually-hidden" aria-live="polite" data-cc-status></p>
+          {%- endif -%}
         </div>
         {%- if gallery_size > 1 -%}
-          <ul class="cc-product__thumbs" role="list" aria-label="Book images">
+          <div class="cc-product__thumbs-wrap">
+          <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--prev" data-cc-thumbs-prev aria-label="Scroll thumbnails left" hidden><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M17 6H1M6 1 1 6l5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="cc-product__thumbs" role="list" aria-label="Choose an image" data-cc-thumbs>
             {%- for media in images -%}
               <li>
                 <button type="button" class="cc-product__thumb" data-index="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
@@ -83,6 +90,8 @@
               {%- endfor -%}
             {%- endif -%}
           </ul>
+          <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--next" data-cc-thumbs-next aria-label="Scroll thumbnails right" hidden><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h16M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
         {%- endif -%}
       </div>
 
@@ -204,18 +213,81 @@
 </section>
 
 <script>
-  /* Gallery: clicking a thumbnail shows its image and marks it as current. */
+  /* Gallery carousel.
+     - show(i): one slide visible, its thumbnail marked (aria-pressed), status read out, thumbnail
+       scrolled into the middle of the strip.
+     - Prev/next arrows on the big image wrap around; on touch screens a horizontal swipe does the same.
+     - The thumbnail strip scrolls sideways; its arrows only appear when it overflows and are disabled
+       at either end. */
   (function () {
     var root = document.querySelector('#cc-product-{{ section.id }} [data-cc-gallery]');
     if (!root) return;
-    var slides = root.querySelectorAll('.cc-product__slide');
-    var thumbs = root.querySelectorAll('.cc-product__thumb');
-    thumbs.forEach(function (thumb) {
-      thumb.addEventListener('click', function () {
-        var index = thumb.getAttribute('data-index');
-        slides.forEach(function (s) { s.hidden = s.getAttribute('data-index') !== index; });
-        thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false'); });
-      });
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.cc-product__slide'));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll('.cc-product__thumb'));
+    var strip = root.querySelector('[data-cc-thumbs]');
+    var stage = root.querySelector('[data-cc-stage]');
+    var status = root.querySelector('[data-cc-status]');
+    var stripPrev = root.querySelector('[data-cc-thumbs-prev]');
+    var stripNext = root.querySelector('[data-cc-thumbs-next]');
+    var current = 0;
+    if (slides.length < 2) return;
+
+    /** Show slide i (wraps around) and sync thumbnails, status text and strip position. */
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { s.hidden = n !== current; });
+      thumbs.forEach(function (t, n) { t.setAttribute('aria-pressed', n === current ? 'true' : 'false'); });
+      if (status) status.textContent = 'Image ' + (current + 1) + ' of ' + slides.length;
+      var thumb = thumbs[current];
+      if (strip && thumb) {
+        var li = thumb.parentElement;
+        strip.scrollTo({ left: li.offsetLeft - (strip.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    }
+
+    /** Show the strip arrows only when the thumbnails overflow, and disable them at each end. */
+    function updateStrip() {
+      if (!strip || !stripPrev || !stripNext) return;
+      var overflow = strip.scrollWidth > strip.clientWidth + 1;
+      stripPrev.hidden = stripNext.hidden = !overflow;
+      root.classList.toggle('cc-product__gallery--scroll', overflow);
+      stripPrev.disabled = strip.scrollLeft <= 1;
+      stripNext.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+    }
+
+    thumbs.forEach(function (thumb, n) {
+      thumb.addEventListener('click', function () { show(n); });
+    });
+    root.querySelector('[data-cc-prev]').addEventListener('click', function () { show(current - 1); });
+    root.querySelector('[data-cc-next]').addEventListener('click', function () { show(current + 1); });
+
+    if (strip && stripPrev && stripNext) {
+      stripPrev.addEventListener('click', function () { strip.scrollBy({ left: -strip.clientWidth * 0.8, behavior: 'smooth' }); });
+      stripNext.addEventListener('click', function () { strip.scrollBy({ left: strip.clientWidth * 0.8, behavior: 'smooth' }); });
+      strip.addEventListener('scroll', updateStrip, { passive: true });
+      window.addEventListener('resize', updateStrip);
+      updateStrip();
+    }
+
+    // Swipe on the big image: a mostly horizontal drag of 40px or more changes the slide.
+    var startX = null;
+    var startY = null;
+    stage.addEventListener('touchstart', function (e) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? current + 1 : current - 1);
+      startX = null;
+    });
+
+    // Arrow keys while focus is inside the gallery.
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { show(current - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { show(current + 1); e.preventDefault(); }
     });
   })();
 
