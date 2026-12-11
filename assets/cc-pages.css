@@ -515,6 +515,10 @@
 /* ---------- Product page ---------- */
 .cc-product { padding: 2.4rem 0 5.6rem; color: var(--cc-ivory); background: var(--cc-black); }
 .cc-product .cc-breadcrumbs__list { justify-content: flex-start; }
+/* long book titles: keep the trail on one line and cut the current page with an ellipsis */
+.cc-product .cc-breadcrumbs__list { flex-wrap: nowrap; }
+.cc-product .cc-breadcrumbs__item { flex: none; white-space: nowrap; }
+.cc-product .cc-breadcrumbs__item:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .cc-product__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);   /* minmax keeps a long thumbnail strip from widening the page */
@@ -522,8 +526,12 @@
   max-width: none;   /* spans the page width like the header and footer */
   margin: 2rem auto 0;
 }
+@media screen and (min-width: 750px) {
+  /* tablets already get two columns, otherwise the cover alone fills a whole screen */
+  .cc-product__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 3.2rem; align-items: start; }
+}
 @media screen and (min-width: 990px) {
-  .cc-product__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 5.6rem; align-items: start; }
+  .cc-product__grid { gap: 5.6rem; }
 }
 .cc-product .cc-breadcrumbs { max-width: none; margin: 0 auto; }
 
@@ -579,6 +587,7 @@
 }
 .cc-product__thumbs-wrap { display: flex; align-items: center; gap: 0.8rem; margin: 1.2rem 0 0; }
 .cc-product__thumbs {
+  position: relative;       /* containing block for the visually-hidden labels, so they stay clipped */
   display: flex;
   flex: 1;
   gap: 1rem;
@@ -671,6 +680,12 @@
 .cc-product__variant-label { display: block; margin-bottom: 0.6rem; font-size: var(--cc-fs-small); text-transform: uppercase; letter-spacing: var(--cc-track-wide); }
 .cc-product__variant { width: 100%; min-height: 4.6rem; margin-bottom: 1.2rem; padding: 0 1.2rem; font: inherit; color: var(--cc-ivory); background: var(--cc-black); border: 1px solid var(--cc-line-strong); }
 .cc-product__buy { display: flex; gap: 1rem; align-items: stretch; }
+@media screen and (min-width: 750px) and (max-width: 1099px) {
+  /* narrow info column on tablets: quantity + wishlist on the first row, the buy button full width below */
+  .cc-product__buy { flex-wrap: wrap; }
+  .cc-product__qty.quantity { flex: 1 1 auto; width: auto; }
+  .cc-product__add { order: 3; flex: 1 1 100%; }
+}
 .cc-product__qty.quantity {
   flex: 0 0 auto;
   width: 12.4rem;
