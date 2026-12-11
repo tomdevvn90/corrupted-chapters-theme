@@ -101,7 +101,14 @@
         </p>
         {%- assign book_format = product.metafields.custom.format.value | default: section.settings.default_format -%}
         {%- if book_format != blank -%}
-          <p class="cc-product__format">{{ book_format | escape }}</p>
+          {%- comment -%} Parts split on "·" or "|" and joined by a round dot drawn in CSS {%- endcomment -%}
+          <p class="cc-product__format">
+            {%- assign format_parts = book_format | replace: '|', '·' | split: '·' -%}
+            {%- for part in format_parts -%}
+              {%- assign part = part | strip -%}
+              {%- if part != blank -%}<span class="cc-product__format-item">{{ part | escape }}</span>{%- endif -%}
+            {%- endfor -%}
+          </p>
         {%- endif -%}
         {%- if product.metafields.custom.author != blank -%}
           <p class="cc-product__author cc-italic">Written by {{ product.metafields.custom.author | escape }}</p>
@@ -208,6 +215,39 @@
         var index = thumb.getAttribute('data-index');
         slides.forEach(function (s) { s.hidden = s.getAttribute('data-index') !== index; });
         thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false'); });
+      });
+    });
+  })();
+
+  /* Accordions: animate the panel height when a <details> opens or closes.
+     The native toggle still happens (keyboard and screen readers unchanged); only the motion is added.
+     Skipped when the visitor prefers reduced motion. */
+  (function () {
+    var items = document.querySelectorAll('#cc-product-{{ section.id }} .cc-accordion__item');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    items.forEach(function (details) {
+      var summary = details.querySelector('summary');
+      var body = details.querySelector('.cc-accordion__body');
+      var anim = null;
+      summary.addEventListener('click', function (event) {
+        if (reduce.matches || !body.animate) return;
+        event.preventDefault();
+        if (anim) anim.cancel();
+        var opening = !details.open;
+        if (opening) details.open = true;
+        var full = body.scrollHeight;
+        var from = opening ? 0 : full;
+        var to = opening ? full : 0;
+        body.style.overflow = 'hidden';
+        anim = body.animate(
+          [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
+          { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+        );
+        anim.onfinish = function () {
+          if (!opening) details.open = false;
+          body.style.overflow = '';
+          anim = null;
+        };
       });
     });
   })();

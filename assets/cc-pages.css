@@ -584,7 +584,18 @@
 }
 .cc-product__price { margin: 1.6rem 0 0; font-size: clamp(2rem, 2.2vw, 2.4rem); }
 .cc-product__compare { margin-left: 1rem; color: var(--cc-stone); font-size: 0.8em; }
-.cc-product__format { margin: 0.8rem 0 0; font-size: var(--cc-fs-body); color: var(--cc-silver); }
+.cc-product__format { display: flex; flex-wrap: wrap; align-items: center; margin: 0.8rem 0 0; font-size: var(--cc-fs-body); color: var(--cc-silver); }
+/* round dot between format parts ("Hardcover • Special edition") */
+.cc-product__format-item + .cc-product__format-item::before {
+  content: '';
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 1rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: currentColor;
+}
 .cc-product__author { margin: 1rem 0 0; font-size: var(--cc-fs-body); }
 .cc-product__blurb { max-width: 54rem; margin-top: 0.8rem; font-size: var(--cc-fs-body); line-height: 1.45; color: var(--cc-silver); }
 
@@ -655,8 +666,9 @@
   list-style: none;
 }
 .cc-accordion__summary::-webkit-details-marker { display: none; }
-.cc-accordion__summary::after { content: '+'; font-size: 2rem; color: var(--cc-silver); transition: transform var(--cc-hover); }
-.cc-accordion__item[open] > .cc-accordion__summary::after { content: '\2212'; }
+.cc-accordion__summary::after { content: '+'; font-size: 2rem; color: var(--cc-silver); transition: transform 0.32s ease; }
+/* plus becomes minus with a half turn, in step with the panel animation */
+.cc-accordion__item[open] > .cc-accordion__summary::after { content: '\2212'; transform: rotate(180deg); }
 .cc-accordion__summary:hover { color: var(--cc-candle); }
 .cc-accordion__summary:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
 .cc-accordion__body { padding: 0 0 1.8rem; font-size: var(--cc-fs-body); line-height: 1.5; color: var(--cc-silver); }
@@ -668,11 +680,13 @@
 .cc-related product-recommendations { display: block; }
 /* a touch lighter than the product area, with a softer rule above it (mockup) */
 .cc-related { background: #121111; }
+.cc-related .cc-grid-section__title { font-weight: 600; }
 .cc-section:has(> .cc-related) { border-top-color: rgba(214, 214, 214, 0.3); }
 @media screen and (min-width: 750px) {
   /* one centred row: up to three cards, each at most 24rem wide */
-  .cc-related .cc-grid { display: flex; justify-content: center; max-width: 80rem; }
-  .cc-related .cc-grid > .cc-grid__item { flex: 0 1 24rem; min-width: 0; }
+  .cc-related .cc-grid { display: flex; justify-content: center; max-width: 120rem; }
+  /* three cards fill the product container; two keep the same width, centred */
+  .cc-related .cc-grid > .cc-grid__item { flex: 0 0 calc((100% - 2 * 2.4rem) / 3); min-width: 0; }
   .cc-related .cc-grid > .cc-grid__item:nth-child(n + 4) { display: none; }
 }
 @media screen and (max-width: 749px) {
