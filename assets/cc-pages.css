@@ -596,7 +596,12 @@
   color: var(--cc-black);
   background: var(--cc-ivory);
   border: 1px solid var(--cc-ivory);
+  white-space: nowrap;
   cursor: pointer;
+}
+@media screen and (max-width: 749px) {
+  /* "Coming soon" must fit on one line beside the quantity box */
+  .cc-product__add { padding: 0 1.2rem; letter-spacing: 0.1em; }
 }
 .cc-product__add:hover,
 .cc-product__add:focus-visible { background: #f1efec; border-color: var(--cc-candle); box-shadow: 0 0 14px rgba(213, 177, 123, 0.3); }
@@ -641,12 +646,25 @@
 .cc-accordion__body p:first-child { margin-top: 0; }
 
 /* You may also like */
-.cc-related .cc-grid { max-width: 76rem; }
+/* custom elements are inline by default, which made the page-width padding ignored on phones */
+.cc-related product-recommendations { display: block; }
+@media screen and (min-width: 750px) {
+  /* fixed-width columns centred, so two recommendations sit in the middle instead of the left */
+  .cc-related .cc-grid {
+    grid-template-columns: repeat(auto-fit, minmax(0, 24rem));
+    justify-content: center;
+    max-width: 76rem;
+  }
+}
+@media screen and (max-width: 749px) {
+  /* phones show two recommendations, as in the mobile mockup */
+  .cc-related .cc-grid > .cc-grid__item:nth-child(n + 3) { display: none; }
+}
 
 /* Mobile: a lone last card in a 2-column grid sits centred (Upcoming releases strip, per mobile mockup).
    Skipped on filterable grids, where hidden cards would make the "last" card wrong. */
 @media screen and (max-width: 749px) {
-  .cc-grid-section:not(:has(.cc-filter)) .cc-grid > .cc-grid__item:last-child:nth-child(odd) {
+  .cc-grid-section:not(:has(.cc-filter)):not(.cc-related) .cc-grid > .cc-grid__item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 0.8rem);

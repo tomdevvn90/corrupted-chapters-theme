@@ -82,7 +82,8 @@
           {%- if product.metafields.custom.tagline != blank -%}
             {{ product.metafields.custom.tagline | escape }}
           {%- else -%}
-            {{ product.description | strip_html | truncatewords: 30 }}
+            {%- comment -%} Space after block tags first, or strip_html glues paragraphs together ("go.Demo") {%- endcomment -%}
+            {{ product.description | replace: '</p>', '</p> ' | replace: '<br>', ' ' | strip_html | strip | truncatewords: 30 }}
           {%- endif -%}
         </div>
 
