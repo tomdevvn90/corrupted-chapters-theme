@@ -666,14 +666,16 @@
   list-style: none;
 }
 .cc-accordion__summary::-webkit-details-marker { display: none; }
-.cc-accordion__summary::after { content: '+'; font-size: 2rem; color: var(--cc-silver); transition: transform 0.32s ease; }
+.cc-accordion__summary::after { content: '+'; font-size: 2rem; color: var(--cc-silver); transition: transform 0.35s ease; }
 /* plus becomes minus with a half turn, in step with the panel animation */
 .cc-accordion__item[open] > .cc-accordion__summary::after { content: '\2212'; transform: rotate(180deg); }
 .cc-accordion__summary:hover { color: var(--cc-candle); }
 .cc-accordion__summary:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
-.cc-accordion__body { padding: 0 0 1.8rem; font-size: var(--cc-fs-body); line-height: 1.5; color: var(--cc-silver); }
-.cc-accordion__body a { color: var(--cc-ivory); }
-.cc-accordion__body p:first-child { margin-top: 0; }
+.cc-accordion__body { overflow: hidden; transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+.cc-accordion__inner { padding: 0 0 1.8rem; font-size: var(--cc-fs-body); line-height: 1.5; color: var(--cc-silver); }
+.cc-accordion__inner > :last-child { margin-bottom: 0; }
+.cc-accordion__inner a { color: var(--cc-ivory); }
+.cc-accordion__inner > :first-child { margin-top: 0; }
 
 /* You may also like */
 /* custom elements are inline by default, which made the page-width padding ignored on phones */
@@ -681,6 +683,13 @@
 /* a touch lighter than the product area, with a softer rule above it (mockup) */
 .cc-related { background: #121111; }
 .cc-related .cc-grid-section__title { font-weight: 600; }
+/* more air above the cover and below the price inside the recommendation cards */
+.cc-related .cc-card__media { padding: 3.2rem 2.4rem 0.4rem; }
+.cc-related .cc-card__body { padding-bottom: 2.8rem; }
+@media screen and (max-width: 749px) {
+  .cc-related .cc-card__media { padding: 2rem 1.6rem 0.2rem; }
+  .cc-related .cc-card__body { padding-bottom: 2rem; }
+}
 .cc-section:has(> .cc-related) { border-top-color: rgba(214, 214, 214, 0.3); }
 @media screen and (min-width: 750px) {
   /* one centred row: up to three cards, each at most 24rem wide */
