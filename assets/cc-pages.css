@@ -363,9 +363,9 @@
 @media screen and (min-width: 750px) {
   .cc-arch-links__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
 }
-.cc-arch-links--head-only { padding: 4rem 0 0.8rem; }
+.cc-arch-links--head-only { padding: 4.8rem 0 1.6rem; }
 @media screen and (min-width: 750px) {
-  .cc-arch-links--head-only { padding: 4.8rem 0 0.8rem; }
+  .cc-arch-links--head-only { padding: 6.4rem 0 2.4rem; }
 }
 /* the heading flows straight into the plan rows: no separator line under it */
 .cc-section:has(> .cc-arch-links--head-only) + .cc-section { border-top: 0; }
@@ -385,10 +385,10 @@
      bronze rule. Four stacked clip-path layers sharing one shape: outer rule, fill, inner rule, fill. */
   --cc-arch-h: 6rem;              /* height from shoulder to peak */
   --cc-arch-r: 2.6rem;              /* shoulder rounding */
-  --cc-arch-gap: 6px;               /* space between the two rules */
-  --cc-arch-outer: #8a7a66;
-  --cc-arch-inner: #4e4234;
-  --cc-arch-fill: #0b0a0a;
+  --cc-arch-gap: 5px;               /* space between the two rules */
+  --cc-arch-outer: #877765;         /* colours sampled from the Subscriptions mockup */
+  --cc-arch-inner: #3e342b;
+  --cc-arch-fill: #070707;
   --cc-arch-shape: polygon(
     0 100%,
     0 var(--cc-arch-h),
@@ -425,6 +425,22 @@
   position: absolute;
   clip-path: var(--cc-arch-shape);
 }
+/* Where supported, shape() draws the shoulders and the gently curved roof with real curves
+   (the polygon above is the fallback for browsers without it). */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .cc-arch-card {
+    --cc-arch-shape: shape(
+      from 0 100%,
+      line to 0 var(--cc-arch-h),
+      curve to var(--cc-arch-r) calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.95) with 0 calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.8),
+      curve to 50% 0 with 30% calc(var(--cc-arch-h) * 0.3),
+      curve to calc(100% - var(--cc-arch-r)) calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.95) with 70% calc(var(--cc-arch-h) * 0.3),
+      curve to 100% var(--cc-arch-h) with 100% calc(var(--cc-arch-h) - var(--cc-arch-r) * 0.8),
+      line to 100% 100%,
+      close
+    );
+  }
+}
 .cc-arch-card::before { inset: 0; z-index: -4; background: var(--cc-arch-outer); }
 .cc-arch-card::after { inset: 1px; z-index: -3; background: var(--cc-arch-fill); }
 .cc-arch-card__frame { position: absolute; inset: 0; pointer-events: none; }
@@ -451,7 +467,7 @@
 /* ---------- Subscription plan rows ---------- */
 .cc-plan { text-align: center; }
 .cc-plan__media img { display: block; width: 100%; height: auto; }
-.cc-plan__inner { padding-top: 2.4rem; padding-bottom: 3.2rem; }
+.cc-plan__inner { padding-top: 3.2rem; padding-bottom: 4rem; }
 .cc-plan__text { margin-top: 1.4rem; font-size: var(--cc-fs-body); line-height: 1.35; }
 .cc-plan__text p { margin: 0 0 0.8rem; }
 .cc-plan__text p + p { color: var(--cc-silver); }
@@ -479,7 +495,7 @@
     z-index: -1;
     background: linear-gradient(90deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.55) 45%, rgba(8, 8, 8, 0) 70%);
   }
-  .cc-plan__inner { width: 100%; padding-top: 3.2rem; padding-bottom: 3.2rem; }
+  .cc-plan__inner { width: 100%; padding-top: 4.8rem; padding-bottom: 4.8rem; }
   .cc-plan__card { width: min(48rem, 46%); margin-left: 8%; }
 }
 @media screen and (min-width: 990px) and (max-width: 1279px) {
@@ -491,9 +507,9 @@
 
 /* Waitlist band on the Subscriptions page (cc-collective with "Plain dark background") */
 .cc-collective--plain { background: #141312; }
-.cc-collective.cc-collective--plain { padding: 4.8rem 0 5.6rem; }
+.cc-collective.cc-collective--plain { padding: 6.4rem 0 7.2rem; }
 @media screen and (max-width: 749px) {
-  .cc-collective.cc-collective--plain { padding: 4rem 0 4.4rem; }
+  .cc-collective.cc-collective--plain { padding: 4.8rem 0 5.6rem; }
 }
 
 /* ---------- Product page ---------- */

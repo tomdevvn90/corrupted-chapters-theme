@@ -57,7 +57,7 @@
           >
           <button type="submit" class="cc-btn cc-btn--solid cc-collective__submit" aria-label="{{ section.settings.button_label | escape }}">
             <span class="cc-collective__submit-label">{{ section.settings.button_label | escape }}</span>
-            <span class="cc-collective__submit-arrow" aria-hidden="true">&rarr;</span>
+            <svg class="cc-collective__submit-arrow" aria-hidden="true" focusable="false" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h16M12 1l5 5-5 5"/></svg>
           </button>
         </div>
         {%- if form.errors -%}

@@ -704,7 +704,8 @@ details[open] > .header__menu-item { text-decoration: none; }
   border-image: none;
 }
 .cc-collective__submit-label { display: none; }
-.cc-collective__submit-arrow { font-size: 2rem; }
+/* thin mockup arrow (same drawing as the header dropdown arrows) */
+.cc-collective__submit-arrow { width: 2rem; height: 1.4rem; }
 .cc-collective__submit.cc-btn--solid { background: transparent; color: var(--cc-ivory); border-color: var(--cc-silver); }
 @media screen and (min-width: 750px) {
   .cc-collective__row { border: 0; background: none; gap: 1.2rem; }
