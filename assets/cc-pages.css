@@ -519,13 +519,13 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 3.2rem;
-  max-width: 104rem;
+  max-width: 120rem;
   margin: 2rem auto 0;
 }
 @media screen and (min-width: 990px) {
   .cc-product__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 5.6rem; align-items: start; }
 }
-.cc-product .cc-breadcrumbs { max-width: 104rem; margin: 0 auto; }
+.cc-product .cc-breadcrumbs { max-width: 120rem; margin: 0 auto; }
 
 .cc-product__stage {
   display: flex;
@@ -568,7 +568,7 @@
 .cc-product__compare { margin-left: 1rem; color: var(--cc-stone); font-size: 0.8em; }
 .cc-product__format { margin: 0.6rem 0 0; font-size: var(--cc-fs-body-sm); color: var(--cc-silver); }
 .cc-product__author { margin: 1rem 0 0; font-size: var(--cc-fs-body); }
-.cc-product__blurb { max-width: 46rem; margin-top: 0.8rem; font-size: var(--cc-fs-body); line-height: 1.45; color: var(--cc-silver); }
+.cc-product__blurb { max-width: 54rem; margin-top: 0.8rem; font-size: var(--cc-fs-body); line-height: 1.45; color: var(--cc-silver); }
 
 .cc-product__form { display: block; margin-top: 2.8rem; }
 .cc-product__variant-label { display: block; margin-bottom: 0.6rem; font-size: var(--cc-fs-small); text-transform: uppercase; letter-spacing: var(--cc-track-wide); }
