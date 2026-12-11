@@ -523,3 +523,13 @@
 
 /* You may also like */
 .cc-related .cc-grid { max-width: 76rem; }
+
+/* Mobile: a lone last card in a 2-column grid sits centred (Upcoming releases strip, per mobile mockup).
+   Skipped on filterable grids, where hidden cards would make the "last" card wrong. */
+@media screen and (max-width: 749px) {
+  .cc-grid-section:not(:has(.cc-filter)) .cc-grid > .cc-grid__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.8rem);
+  }
+}

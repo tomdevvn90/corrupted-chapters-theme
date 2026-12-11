@@ -42,7 +42,13 @@
 
     {%- case action -%}
       {%- when 'status' -%}
-        <p class="cc-card__status">{% if product.available and is_preorder %}Pre-order{% else %}Coming soon{% endif %}</p>
+        {%- if product.available and is_preorder -%}
+          <p class="cc-card__status">Pre-order</p>
+        {%- elsif product.available -%}
+          <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
+        {%- else -%}
+          <p class="cc-card__status">Coming soon</p>
+        {%- endif -%}
 
       {%- when 'preorder' -%}
         {%- if product.available -%}

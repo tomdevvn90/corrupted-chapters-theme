@@ -1,12 +1,13 @@
 {%- comment -%}
   Corrupted Chapters – grid of book cards.
-  Source: the collection picked in the settings, or the collection being viewed (collection templates).
+  Source: the collection picked in the settings, or (when "Use the collection being viewed" is on)
+  the collection being viewed. A missing picked collection shows the empty message, never another list.
   Optional genre filter (All / one button per product type found), filtered in the browser so it
   needs no Search & Discovery setup; the book count is announced to screen readers.
 {%- endcomment -%}
 {%- liquid
   assign source = section.settings.collection
-  if source == blank
+  if source == blank and section.settings.use_current
     assign source = collection
   endif
   assign limit = section.settings.limit
@@ -107,7 +108,8 @@
   "tag": "div",
   "class": "cc-section",
   "settings": [
-    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty on collection pages to list the collection being viewed." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "checkbox", "id": "use_current", "label": "Use the collection being viewed", "default": true, "info": "When no collection is picked above. Turn off for strips that should only show the picked collection." },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "select", "id": "divider_position", "label": "Divider", "default": "above", "options": [
       { "value": "above", "label": "Above heading" },

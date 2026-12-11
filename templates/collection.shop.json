@@ -54,7 +54,8 @@
         "tone": "darker",
         "view_all_label": "View all pre-orders",
         "view_all_link": "/collections/pre-orders",
-        "empty_message": "New titles are on their way. Check back soon."
+        "empty_message": "New titles are on their way. Check back soon.",
+        "use_current": false
       }
     },
     "books": {
