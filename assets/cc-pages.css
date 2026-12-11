@@ -25,6 +25,8 @@
 
 .header__inline-menu .header__submenu {
   min-width: 26rem;
+  /* Dawn fixes the disclosure width at 20rem; grow with the longest label so the arrow stays inside */
+  width: max-content;
   padding: 0.4rem 1.6rem;
   background: #0e0d0d;
   border: 1px solid var(--cc-line-warm);
