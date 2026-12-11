@@ -683,8 +683,8 @@
 @media screen and (min-width: 750px) and (max-width: 1099px) {
   /* narrow info column on tablets: quantity + wishlist on the first row, the buy button full width below */
   .cc-product__buy { flex-wrap: wrap; }
-  .cc-product__qty.quantity { flex: 1 1 auto; width: auto; }
-  .cc-product__add { order: 3; flex: 1 1 100%; }
+  .cc-product__buy .cc-product__qty.quantity { flex: 1 1 0; width: auto; min-width: 0; }   /* scoped: beats the base rules below */
+  .cc-product__buy .cc-product__add { order: 3; flex: 1 1 100%; }
 }
 .cc-product__qty.quantity {
   flex: 0 0 auto;
