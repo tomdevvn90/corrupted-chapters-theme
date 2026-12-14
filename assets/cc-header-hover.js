@@ -155,6 +155,8 @@
     event.preventDefault();
     closeMenus(event);
     history.pushState(history.state, '', url.hash);
+    // Let page scripts react before scrolling (e.g. Subscriptions shows only the chosen plan).
+    document.dispatchEvent(new CustomEvent('cc:anchor', { detail: { hash: url.hash } }));
     // Let the drawer start closing (it unlocks page scroll) before scrolling.
     setTimeout(() => scrollToTarget(target), 50);
   });
@@ -165,6 +167,7 @@
     if (!hash) return;
     window.__ccPendingHash = null;
     history.replaceState(history.state, '', hash);
+    document.dispatchEvent(new CustomEvent('cc:anchor', { detail: { hash } }));
     const target = findTarget(hash);
     if (target) setTimeout(() => scrollToTarget(target), 120);
   });

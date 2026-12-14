@@ -10,7 +10,7 @@
         "heading": "Corruption",
         "text": "<p>Exclusive special editions for readers who embrace the darker side of literature.</p>",
         "button_label_1": "Explore pre-orders",
-        "button_link_1": "shopify://collections/all",
+        "button_link_1": "shopify://collections/pre-orders",
         "button_label_2": "Join the waitlist",
         "button_link_2": "",
         "image": "shopify://shop_images/cc-bg-hero-v3.webp",
@@ -24,6 +24,7 @@
           "type": "book",
           "settings": {
             "title": "The Silent Covenant",
+            "link": "shopify://products/the-silent-covenant",
             "image": "shopify://shop_images/cc-book-the-silent-covenant.webp"
           }
         },
@@ -31,6 +32,7 @@
           "type": "book",
           "settings": {
             "title": "A House of Shadows",
+            "link": "shopify://products/a-house-of-shadows",
             "image": "shopify://shop_images/cc-book-a-house-of-shadows.webp"
           }
         },
@@ -38,6 +40,7 @@
           "type": "book",
           "settings": {
             "title": "The Beautiful Ruin",
+            "link": "shopify://products/the-beautiful-ruin",
             "image": "shopify://shop_images/cc-book-the-beautiful-ruin.webp"
           }
         },
@@ -45,6 +48,7 @@
           "type": "book",
           "settings": {
             "title": "Sins of Velmere",
+            "link": "shopify://collections/pre-orders",
             "image": "shopify://shop_images/cc-book-sins-of-velmere.webp"
           }
         }
@@ -75,7 +79,7 @@
             "title": "Horror",
             "text": "<p>Haunting stories, atmospheric terrors, and beautifully sinister editions.</p>",
             "button_label": "Explore horror",
-            "button_link": "shopify://collections/all"
+            "button_link": "/collections/all?genre=horror"
           }
         },
         "romance": {
@@ -84,7 +88,7 @@
             "title": "Dark Romance",
             "text": "<p>Intense love, dangerous obsession, and morally complex stories.</p>",
             "button_label": "Explore dark romance",
-            "button_link": "shopify://collections/all"
+            "button_link": "/collections/all?genre=dark-romance"
           }
         }
       },

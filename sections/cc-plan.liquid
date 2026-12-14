@@ -5,8 +5,10 @@
   The button is a plain link: subscriptions need an app (e.g. Shopify Subscriptions), so until one is
   installed it can point to the waitlist (#waitlist).
 {%- endcomment -%}
+{%- assign cc_plan_anchor = section.settings.anchor | default: section.id | handleize -%}
 <section
-  id="{{ section.settings.anchor | default: section.id | handleize }}"
+  id="{{ cc_plan_anchor }}"
+  data-cc-plan="{{ cc_plan_anchor }}"
   class="cc-plan cc-dark{% if section.settings.image == blank %} cc-placeholder-bg cc-placeholder-bg--books{% endif %}"
   aria-labelledby="cc-plan-title-{{ section.id }}"
 >
@@ -31,13 +33,53 @@
         <p class="cc-plan__note">{{ section.settings.note | escape }}</p>
       {%- endif -%}
       {%- if section.settings.button_label != blank -%}
-        <a class="cc-btn cc-btn--solid cc-btn--small" href="{{ section.settings.button_link | default: '#waitlist' }}">
+        <a class="cc-btn cc-btn--solid cc-btn--small" href="{{ section.settings.button_link | default: '#waitlist' }}" data-cc-pick="interest-{{ cc_plan_anchor }}">
           {{- section.settings.button_label | escape -}}
         </a>
       {%- endif -%}
     </div>
   </div>
 </section>
+
+<script>
+  /* Subscriptions page – runs once however many plan rows the page has.
+     1. Menu links such as /pages/subscriptions#horror show only that plan (the other plan rows are hidden);
+        the page without a plan hash shows every plan; #waitlist keeps whatever is showing.
+     2. A plan's Subscribe button ticks its genre in the waitlist form (interest-<anchor>) before jumping there. */
+  (function () {
+    if (window.__ccPlanInit) return;
+    window.__ccPlanInit = true;
+
+    /** Show only the plan whose anchor matches the hash; show all plans for any other hash. */
+    function applyPlanHash(hash) {
+      var id = (hash || '').replace(/^#/, '');
+      var plans = document.querySelectorAll('[data-cc-plan]');
+      var match = Array.prototype.some.call(plans, function (p) { return p.getAttribute('data-cc-plan') === id; });
+      // Any other hash (e.g. #waitlist from a Subscribe button) keeps the current view; a fresh visit shows all.
+      if (!match) return;
+      plans.forEach(function (p) {
+        var wrapper = p.closest('.shopify-section') || p;
+        wrapper.hidden = match && p.getAttribute('data-cc-plan') !== id;
+      });
+    }
+
+    // cc-header-hover.js announces every anchor it scrolls to (same-page clicks and arrivals from other pages).
+    document.addEventListener('cc:anchor', function (e) { applyPlanHash(e.detail && e.detail.hash); });
+    window.addEventListener('hashchange', function () { applyPlanHash(window.location.hash); });
+    // Later plan rows are not parsed yet when this first runs, so apply again once the page is parsed.
+    applyPlanHash(window.__ccPendingHash || window.location.hash);
+    document.addEventListener('DOMContentLoaded', function () {
+      applyPlanHash(window.__ccPendingHash || window.location.hash);
+    });
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cc-pick]');
+      if (!btn) return;
+      var box = document.querySelector('[data-cc-interest][value="' + btn.getAttribute('data-cc-pick') + '"]');
+      if (box) box.checked = true;
+    });
+  })();
+</script>
 
 {% schema %}
 {

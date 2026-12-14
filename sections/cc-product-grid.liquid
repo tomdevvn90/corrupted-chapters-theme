@@ -98,6 +98,22 @@
           if (countLabel) countLabel.innerHTML = '<span data-cc-count>' + shown + '</span> ' + (shown === 1 ? countLabel.dataset.one : countLabel.dataset.other);
         });
       });
+
+      /* Deep link from elsewhere (e.g. homepage "Explore horror" -> /collections/all?genre=horror):
+         press the matching genre button and glide down to this grid so the filtered books are in view. */
+      var wanted = new URLSearchParams(window.location.search).get('genre');
+      if (wanted) {
+        var target = root.querySelector('.cc-filter__btn[data-genre="' + wanted.toLowerCase().replace(/[^a-z0-9-]/g, '') + '"]');
+        if (target) {
+          target.click();
+          window.addEventListener('load', function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            setTimeout(function () {
+              window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY, behavior: reduce ? 'auto' : 'smooth' });
+            }, 120);
+          });
+        }
+      }
     })();
   </script>
 {%- endif -%}
