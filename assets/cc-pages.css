@@ -1081,3 +1081,7 @@ cart-items .quantity,
 cart-items cart-remove-button .button { box-sizing: border-box; height: 4.4rem; min-height: 0; }
 cart-items cart-remove-button .button { width: 4.4rem; min-width: 0; padding: 0; }
 cart-items .cart-item__quantity-wrapper { align-items: center; }
+/* cart rules a step stronger than the site default (row lines, table head, totals box, divider above the footer) */
+cart-items,
+#main-cart-footer { --cc-line: rgba(184, 184, 184, 0.35); }
+cart-items .cart__items { border-bottom: 1px solid var(--cc-line); }
