@@ -323,7 +323,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.2rem;
-  max-width: 96rem;
+  max-width: 112rem; /* matches .cc-grid width */
   margin: 0 auto 2rem;
   text-align: left;
 }
