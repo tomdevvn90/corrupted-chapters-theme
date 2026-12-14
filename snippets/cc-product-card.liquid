@@ -36,6 +36,7 @@
       {{ settings.cc_product_placeholder | image_url: width: 700 | image_tag: loading: img_loading, sizes: '(min-width: 990px) 280px, 45vw', widths: '300, 450, 700', alt: '' }}
     {%- endif -%}
   </a>
+  {%- render 'cc-wish-button', product: product, class: 'cc-card__wish' -%}
   <div class="cc-card__body">
     {%- render 'cc-genre-badge', product: product -%}
     <{{ tag }} class="cc-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ tag }}>
@@ -77,7 +78,7 @@
         {%- else -%}
           <p class="cc-card__status">{{ 'books.coming_soon' | t }}</p>
         {%- endif -%}
-        <p class="cc-card__more" aria-hidden="true">View book</p>
+        <p class="cc-card__more" aria-hidden="true">{{ 'books.view_book' | t }}</p>
     {%- endcase -%}
   </div>
 </article>

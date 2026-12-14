@@ -541,6 +541,12 @@
     "edition_details": "Edition details",
     "all_genres": "All genres",
     "book_singular": "book",
-    "book_plural": "books"
+    "book_plural": "books",
+    "view_book": "View book",
+    "wishlist": "Wishlist",
+    "wishlist_save": "Save to wishlist",
+    "wishlist_added": "Added to your wishlist",
+    "wishlist_removed": "Removed from your wishlist",
+    "wishlist_count": "Wishlist, {{ n }} saved"
   }
 }

@@ -719,8 +719,8 @@
   color: var(--cc-ivory);
   background: transparent;
   border: 1px solid var(--cc-line-strong);
-  cursor: not-allowed;
 }
+.cc-product__wish:hover { border-color: var(--cc-candle); }
 .cc-product__wish:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
 .cc-product .product-form__error-message-wrapper { margin-bottom: 1rem; color: #e7a9a9; font-size: var(--cc-fs-body-sm); }
 
@@ -800,4 +800,83 @@
     justify-self: center;
     width: calc(50% - 0.8rem);
   }
+}
+
+/* ---------------------------------------------------------------
+   Wishlist (assets/cc-wishlist.js, snippets/cc-wish-button, sections/cc-wishlist)
+   --------------------------------------------------------------- */
+/* Heart toggle: outline when not saved, filled candle when saved (aria-pressed) */
+.cc-wish { padding: 0; cursor: pointer; transition: color var(--cc-hover), border-color var(--cc-hover), background-color var(--cc-hover); }
+.cc-wish__icon { display: block; fill: transparent; transition: fill var(--cc-hover), transform 0.2s ease-out; }
+.cc-wish:hover { color: var(--cc-candle); }
+.cc-wish[aria-pressed='true'] { color: var(--cc-candle); }
+.cc-wish[aria-pressed='true'] .cc-wish__icon { fill: currentColor; }
+.cc-wish:active .cc-wish__icon { transform: scale(0.88); }
+.cc-wish:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
+
+/* Heart on product cards: top-right of the cover, above the card's full-size title link */
+.cc-card__wish {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  color: var(--cc-ivory);
+  background: rgba(7, 7, 7, 0.55);
+  border: 1px solid var(--cc-line);
+  border-radius: 50%;
+}
+.cc-card__wish:hover { border-color: var(--cc-candle); }
+
+/* Header heart with saved count (same badge as the cart count) */
+.header__icon--wishlist { position: relative; }
+.header__icon--wishlist .svg-wrapper svg { width: 2.2rem; height: 2.2rem; }
+.header__icon .cc-wish-count {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  font-family: var(--cc-font);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cc-black);
+  background-color: var(--cc-candle);
+}
+.header__icon .cc-wish-count[hidden] { display: none; }
+
+/* Wishlist page */
+.cc-wishlist__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; margin: 0 0 2.4rem; }
+.cc-wishlist__bar[hidden] { display: none; }
+.cc-wishlist__count { margin: 0; color: var(--cc-silver); font-size: var(--cc-fs-body-sm); letter-spacing: var(--cc-track-wide); text-transform: uppercase; }
+.cc-wishlist__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.cc-wishlist__actions [hidden] { display: none; }
+.cc-wishlist__loading { text-align: center; color: var(--cc-silver); }
+.cc-wishlist__loading[hidden],
+.cc-wishlist__empty[hidden] { display: none; }
+.cc-wishlist__empty { text-align: center; }
+.cc-wishlist__note { margin: 3.2rem auto 0; max-width: 60rem; text-align: center; color: var(--cc-silver); font-size: var(--cc-fs-body-sm); }
+@media screen and (max-width: 749px) {
+  /* three header icons on phones: tighter icon boxes keep the logo flourishes clear */
+  .header__icons .header__icon--wishlist,
+  .header__icons .header__icon--cart,
+  .header__icons .header__icon--search { width: 3.6rem; }
+  .header__icon .cc-wish-count { left: 1.8rem; }
+  .cc-card__wish { top: 0.4rem; right: 0.4rem; width: 3.6rem; height: 3.6rem; }
+  .cc-card__wish .cc-wish__icon { width: 1.7rem; height: 1.7rem; }
+}
+@media screen and (max-width: 389px) {
+  /* narrow phones: shorter logo flourishes so they don't run into the header icons */
+  .cc-header-logo::before,
+  .cc-header-logo::after { width: 1.5rem; }
 }

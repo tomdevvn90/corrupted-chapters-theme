@@ -2,7 +2,7 @@
   Corrupted Chapters – product page (book).
   Left: cover with thumbnails. Right: genre badge, title, price, format line, author, short blurb,
   quantity + Add to cart (Dawn's <product-form>, so the cart notification still opens), wishlist
-  button, and accordions (Description, Edition details, Shipping & returns).
+  heart (snippets/cc-wish-button, assets/cc-wishlist.js), and accordions (Description, Edition details, Shipping & returns).
 
   Book details come from product metafields (Settings → Custom data → Products):
   - custom.author          single line text   "Written by …"
@@ -151,11 +151,7 @@
               </button>
 
               {%- if section.settings.show_wishlist -%}
-                {%- comment -%} Layout only: a wishlist needs an app; the button is inert until one is installed {%- endcomment -%}
-                <button type="button" class="cc-product__wish" aria-disabled="true" title="Wishlist coming soon">
-                  <span class="visually-hidden">Add to wishlist (coming soon)</span>
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.6l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                </button>
+                {%- render 'cc-wish-button', product: product, class: 'cc-product__wish' -%}
               {%- endif -%}
             </div>
           {%- endform -%}
@@ -361,7 +357,7 @@
   "settings": [
     { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "default": "Shop" },
     { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" },
-    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true, "info": "Layout only until a wishlist app is installed." },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true, "info": "Saves the book to the visitor's wishlist (kept in their browser)." },
     { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Shipping & returns" },
     { "type": "richtext", "id": "shipping_text", "label": "Shipping & returns text", "default": "<p>Orders ship from Australia. Pre-orders ship together once the edition is released. See our Shipping Policy for delivery times and returns.</p>" }
   ]

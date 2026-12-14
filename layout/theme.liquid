@@ -337,6 +337,14 @@
     {{ 'cc-pages.css' | asset_url | stylesheet_tag }}
     {%- comment -%} Desktop header dropdowns open on hover {%- endcomment -%}
     <script src="{{ 'cc-header-hover.js' | asset_url }}" defer="defer"></script>
+    <script>
+      window.ccWishlist = { strings: {
+        added: {{ 'books.wishlist_added' | t | json }},
+        removed: {{ 'books.wishlist_removed' | t | json }},
+        count: {{ 'books.wishlist_count' | t: n: '__N__' | json }}
+      } };
+    </script>
+    <script src="{{ 'cc-wishlist.js' | asset_url }}" defer="defer"></script>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
