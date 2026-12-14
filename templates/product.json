@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -5,7 +14,6 @@
       "settings": {
         "parent_label": "Shop",
         "parent_link": "/collections/shop",
-        "placeholder_images": 0,
         "show_wishlist": true,
         "shipping_heading": "Shipping & returns",
         "shipping_text": "<p>Orders ship from Australia. Pre-orders ship once the edition is released. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for delivery times and returns.</p>"
@@ -16,7 +24,7 @@
       "settings": {
         "heading": "You may also like",
         "limit": 3,
-        "collection": "shop"
+        "collection": "all"
       }
     }
   },
