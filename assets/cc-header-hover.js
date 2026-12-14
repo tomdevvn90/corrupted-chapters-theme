@@ -70,3 +70,17 @@
     init();
   }
 })();
+
+/*
+ * Corrupted Chapters – hide the predictive search suggestions on a click outside the search field.
+ * Dawn only closes them when focus leaves the field, so a click on the empty band around the
+ * header search bar (which is still inside the search modal) left the list open.
+ */
+(function () {
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('predictive-search[open]').forEach((search) => {
+      if (search.contains(event.target)) return;
+      if (typeof search.close === 'function') search.close();
+    });
+  });
+})();
