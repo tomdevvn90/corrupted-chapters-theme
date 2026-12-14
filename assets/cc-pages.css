@@ -1409,3 +1409,8 @@ cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
   .cc-cart-suggest .cc-grid { display: flex; justify-content: center; max-width: none; }
   .cc-cart-suggest .cc-grid > .cc-grid__item { flex: 0 0 calc((100% - 2 * 2.4rem) / 3); min-width: 0; }
 }
+/* desktop: the cart table keeps border-collapse: separate, so a <tr> border never paints – rule each
+   row through its cells instead (the last row's rule is the line above the totals) */
+@media screen and (min-width: 750px) {
+  cart-items .cart-item > td { border-bottom: 1px solid var(--cc-line); }
+}
