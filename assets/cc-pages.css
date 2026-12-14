@@ -1494,3 +1494,21 @@ cart-drawer-items .cart-item__image {
 .mobile-facets .mobile-facets__sort .select__select option { background: var(--cc-surface); color: var(--cc-ivory); }
 .mobile-facets .mobile-facets__sort .select .svg-wrapper { right: 1.4rem; }
 .mobile-facets .mobile-facets__footer { background: var(--cc-surface); border-top: 1px solid var(--cc-line); }
+
+/* Shop genre filter on mobile: one swipeable row (no stacking of rows when the client adds more genres),
+   running to the screen edge so it is clear there is more to scroll */
+@media screen and (max-width: 749px) {
+  .cc-filter { gap: 1rem; margin-bottom: 1.6rem; }
+  .cc-filter__group { width: 100%; min-width: 0; }
+  .cc-filter__buttons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    /* inner room so the keyboard focus outline is not clipped by the scroll box */
+    margin: -0.4rem -1.5rem -0.4rem -0.4rem;
+    padding: 0.4rem 1.5rem 0.4rem 0.4rem;
+  }
+  .cc-filter__buttons::-webkit-scrollbar { display: none; }
+  .cc-filter__btn { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+}
