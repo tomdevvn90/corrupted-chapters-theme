@@ -7,7 +7,8 @@
         "tagline": "Beautifully Bound. Deliciously Corrupted.",
         "show_breadcrumbs": true,
         "overlay": 40,
-        "image": "shopify://shop_images/cc-banner-image-coming-soon.webp"
+        "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
+        "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp"
       }
     },
     "cart-items": {
