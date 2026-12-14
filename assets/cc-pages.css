@@ -941,3 +941,8 @@
   .cc-header-logo::before,
   .cc-header-logo::after { width: 1.5rem; }
 }
+
+/* ---------- Cart page (Dawn main-cart-items) ---------- */
+/* larger "Your cart" title and column headings (Product / Quantity / Total) */
+cart-items .title--primary { font-size: var(--cc-fs-h1); }
+cart-items .cart-items thead th { font-size: var(--cc-fs-body-sm); }
