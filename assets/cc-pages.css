@@ -858,6 +858,8 @@
 .header__icon .cc-wish-count[hidden] { display: none; }
 
 /* Wishlist page */
+/* faint rule between the banner and the list (same tone as the You may also like line) */
+.cc-wishlist { border-top: 1px solid rgba(214, 214, 214, 0.3); }
 .cc-wishlist__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; margin: 0 0 2.4rem; }
 .cc-wishlist__bar[hidden] { display: none; }
 .cc-wishlist__count { margin: 0; color: var(--cc-silver); font-size: var(--cc-fs-body-sm); letter-spacing: var(--cc-track-wide); text-transform: uppercase; }
