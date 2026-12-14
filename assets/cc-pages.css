@@ -1526,3 +1526,42 @@ cart-drawer-items .cart-item__image {
   text-decoration: none;
 }
 .cc-drawer-parent-link:hover { color: var(--cc-candle); }
+
+/* Mobile/tablet header: wishlist moves into the menu drawer (account is already hidden there),
+   leaving search + cart beside the logo */
+@media screen and (max-width: 989px) {
+  .header__icons .header__icon--wishlist { display: none; }
+}
+@media screen and (min-width: 990px) {
+  .cc-drawer-account { display: none; }
+}
+/* account + wishlist rows in the drawer, under the main menu */
+.cc-drawer-account { margin: 0; padding: 1.6rem 0; border-top: 1px solid var(--cc-line); }
+.cc-drawer-account__link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 4.4rem;
+  padding: 0.6rem 3rem;
+  font-size: var(--cc-fs-body-sm);
+  letter-spacing: var(--cc-track);
+  text-transform: uppercase;
+  color: var(--cc-ivory);
+  text-decoration: none;
+}
+.cc-drawer-account__link:hover { color: var(--cc-candle); }
+.cc-drawer-account__link .svg-wrapper { width: 2rem; height: 2rem; }
+.cc-drawer-account__link .svg-wrapper svg { width: 2rem; height: 2rem; }
+.cc-drawer-account__count {
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border-radius: 1rem;
+  background: var(--cc-candle);
+  color: var(--cc-black);
+  font-size: 1.2rem;
+  line-height: 2rem;
+  text-align: center;
+  letter-spacing: 0;
+}
+.cc-drawer-account__count[hidden] { display: none; }
