@@ -1160,3 +1160,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-footer__inner--thirds .cc-footer__col { padding-left: 3.2rem; }
   .cc-footer__inner--thirds .cc-footer__col:first-child { padding-left: 0; }
 }
+
+/* Jump targets (#join etc.): pinned to the very top of their section, so a link lands on the whole
+   section (top padding + heading) instead of wherever the empty span falls in the layout */
+.cc-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }

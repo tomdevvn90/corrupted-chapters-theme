@@ -100,7 +100,7 @@
  * Corrupted Chapters – smooth scrolling to #anchors (menu links such as /pages/subscriptions#horror).
  * - Same page: the click glides to the section instead of jumping, and closes the open menu.
  * - Other page: the <head> script held the hash back; once the page has loaded we glide to it.
- * The sticky header only shows when scrolling up, so the header's height is kept clear only then.
+ * A header-height gap is kept above the target so it never sits flush against the top edge.
  * Respects prefers-reduced-motion (jumps instead).
  */
 (function () {
@@ -126,9 +126,10 @@
   /** Scroll the window to a target element, smoothly unless the user prefers reduced motion. */
   function scrollToTarget(target) {
     const top = target.getBoundingClientRect().top + window.scrollY;
-    const goingUp = top < window.scrollY;
+    // Always leave a header-height gap above the section: the header reappears on scroll up and,
+    // scrolling down, the gap keeps the section from sitting flush against the top edge.
     window.scrollTo({
-      top: Math.max(0, top - (goingUp ? headerHeight() : 0)),
+      top: Math.max(0, top - headerHeight()),
       behavior: reduceMotion.matches ? 'auto' : 'smooth',
     });
   }
