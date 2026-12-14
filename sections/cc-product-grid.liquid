@@ -68,7 +68,7 @@
 
     {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
       <p class="cc-grid-section__more">
-        <a class="cc-arrow-link" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }}<span aria-hidden="true"> &rarr;</span></a>
+        <a class="cc-btn cc-btn--{{ section.settings.view_all_style | default: 'outline' }} cc-btn--small" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }}</a>
       </p>
     {%- endif -%}
   </div>
@@ -136,6 +136,10 @@
     ] },
     { "type": "text", "id": "view_all_label", "label": "Link label", "info": "Optional link under the grid, e.g. View all pre-orders." },
     { "type": "url", "id": "view_all_link", "label": "Link" },
+    { "type": "select", "id": "view_all_style", "label": "Button style", "default": "outline", "options": [
+      { "value": "solid", "label": "Solid" },
+      { "value": "outline", "label": "Outline" }
+    ] },
     { "type": "text", "id": "empty_message", "label": "Empty message", "default": "New titles are on their way. Check back soon." }
   ],
   "presets": [{ "name": "CC – Book grid" }]
