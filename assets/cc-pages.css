@@ -289,8 +289,8 @@
 }
 .cc-card--status .cc-card__status,
 .cc-card--preorder .cc-card__status { margin-top: auto; padding-top: 0.6rem; }
-.cc-card__more { margin-top: auto; transition: color var(--cc-hover); }
-.cc-card:hover .cc-card__more { color: var(--cc-candle); }
+.cc-card__more { margin-top: auto; color: var(--cc-candle); transition: color var(--cc-hover); }
+.cc-card:hover .cc-card__more { color: var(--cc-ivory); }
 .cc-card__tagline {
   max-width: 26rem;
   margin: 0;
