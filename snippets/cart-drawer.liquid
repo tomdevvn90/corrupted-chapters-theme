@@ -602,6 +602,8 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          {%- comment -%} cc: link to the full cart page (label: Edit default theme content → General → Cart → View cart) {%- endcomment -%}
+          <a href="{{ routes.cart_url }}" class="cc-cart-drawer__view">{{ 'general.cart.view_empty_cart' | t }}</a>
         </div>
       </div>
     </div>

@@ -1190,3 +1190,19 @@ cart-drawer .cart__empty-text { font-family: var(--cc-font-heading); font-weight
 cart-drawer .cart__login-title { font-size: var(--cc-fs-h5); }
 cart-drawer .cart__login-paragraph { color: var(--cc-silver); }
 cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
+/* "View cart" text link under the drawer's checkout button */
+.cc-cart-drawer__view {
+  display: block;
+  margin-top: 1.2rem;
+  padding: 0.6rem 0;
+  text-align: center;
+  font-size: var(--cc-fs-small);
+  font-weight: 600;
+  letter-spacing: var(--cc-track-wide);
+  text-transform: uppercase;
+  color: var(--cc-candle);
+  text-decoration: none;
+  transition: color var(--cc-hover);
+}
+.cc-cart-drawer__view:hover { color: var(--cc-ivory); }
+.cc-cart-drawer__view:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
