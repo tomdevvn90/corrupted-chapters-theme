@@ -1144,3 +1144,19 @@ details[open] > .header__menu-item { text-decoration: none; }
   bottom: 0.6rem;
   left: 2.1rem;
 }
+
+/* ---------- Footer per Kate's panoramic mockup (2026-12-14): logo | Legal | Contact us in equal thirds ---------- */
+.cc-footer__phone-line { margin: 0; }
+.cc-footer__phone:hover { color: var(--cc-candle); }
+@media screen and (min-width: 750px) {
+  .cc-footer__columns { grid-template-columns: repeat(var(--cc-footer-cols, 3), 1fr); }
+  /* two link columns: the logo takes the first third, each column a third, ruled between */
+  .cc-footer__inner--thirds { grid-template-columns: 1fr 2fr; column-gap: 0; }
+  .cc-footer__inner--thirds .cc-footer__col { padding-left: clamp(3.2rem, 7vw, 10rem); }
+}
+/* tablet keeps the logo above the columns; first column then needs no rule */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .cc-footer__inner--thirds { grid-template-columns: 1fr; }
+  .cc-footer__inner--thirds .cc-footer__col { padding-left: 3.2rem; }
+  .cc-footer__inner--thirds .cc-footer__col:first-child { padding-left: 0; }
+}

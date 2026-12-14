@@ -1,11 +1,11 @@
 {%- comment -%} Corrupted Chapters – Footer (columns on desktop, accordion on mobile) {%- endcomment -%}
 <footer class="cc-footer">
-  <div class="cc-footer__inner page-width">
+  <div class="cc-footer__inner page-width{% if section.blocks.size <= 2 %} cc-footer__inner--thirds{% endif %}">
     <a href="{{ routes.root_url }}" class="cc-footer__logo" aria-label="{{ shop.name | escape }}">
       {%- render 'cc-logo' -%}
     </a>
 
-    <div class="cc-footer__columns">
+    <div class="cc-footer__columns" style="--cc-footer-cols: {{ section.blocks.size | at_least: 1 }};">
       {%- for block in section.blocks -%}
         <details class="cc-footer__col" {{ block.shopify_attributes }} data-cc-footer-col>
           <summary class="cc-footer__col-title cc-title">
@@ -25,6 +25,10 @@
             {%- endif -%}
             {%- if block.settings.show_email and section.settings.email != blank -%}
               <p class="cc-footer__email-line"><a class="cc-footer__email" href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a></p>
+            {%- endif -%}
+            {%- comment -%} Contact phone: tel: link with spaces stripped so phones dial it {%- endcomment -%}
+            {%- if block.settings.show_phone and section.settings.phone != blank -%}
+              <p class="cc-footer__phone-line"><a class="cc-footer__phone" href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone | escape }}</a></p>
             {%- endif -%}
           </div>
         </details>
@@ -75,6 +79,7 @@
   "class": "cc-section",
   "settings": [
     { "type": "text", "id": "email", "label": "Contact email", "default": "corruptedchapters@gmail.com" },
+    { "type": "text", "id": "phone", "label": "Contact phone", "info": "Shown in columns with \"Show contact phone\" ticked." },
     { "type": "text", "id": "copyright", "label": "Copyright text", "default": "All Rights Reserved." },
     { "type": "paragraph", "content": "Social icons use the Instagram and Facebook links in Theme settings > Social media." }
   ],
@@ -86,7 +91,8 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Help" },
         { "type": "link_list", "id": "menu", "label": "Menu" },
         { "type": "richtext", "id": "text", "label": "Text (shown under the menu)" },
-        { "type": "checkbox", "id": "show_email", "label": "Show contact email", "default": false }
+        { "type": "checkbox", "id": "show_email", "label": "Show contact email", "default": false },
+        { "type": "checkbox", "id": "show_phone", "label": "Show contact phone", "default": false }
       ]
     }
   ],

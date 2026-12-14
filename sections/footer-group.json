@@ -5,13 +5,6 @@
     "cc_footer": {
       "type": "cc-footer",
       "blocks": {
-        "help": {
-          "type": "column",
-          "settings": {
-            "title": "Help",
-            "text": "<p><a href=\"/pages/faqs\" title=\"FAQs\">FAQs</a></p><p><a href=\"/pages/contact\" title=\"Contact Us\">Contact Us</a></p><p><a href=\"/pages/shipping-updates\" title=\"Shipping Updates\">Shipping Updates</a></p><p><a href=\"/policies/shipping-policy\" title=\"Policies\">Policies</a></p>"
-          }
-        },
         "legal": {
           "type": "column",
           "settings": {
@@ -19,23 +12,23 @@
             "text": "<p><a href=\"/policies/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a></p><p><a href=\"/policies/terms-of-service\" title=\"Terms &amp; Agreements\">Terms &amp; Agreements</a></p><p><a href=\"/pages/legal-information\" title=\"Legal Information\">Legal Information</a></p>"
           }
         },
-        "about": {
+        "contact": {
           "type": "column",
           "settings": {
-            "title": "About the store",
+            "title": "Contact us",
             "show_email": true,
-            "text": "<p><a href=\"/pages/about\" title=\"About Us\">About Us</a></p>"
+            "show_phone": true
           }
         }
       },
       "block_order": [
-        "help",
         "legal",
-        "about"
+        "contact"
       ],
       "settings": {
         "email": "corruptedchapters@gmail.com",
-        "copyright": "All Rights Reserved."
+        "copyright": "All Rights Reserved.",
+        "phone": "+49 30 30078"
       }
     }
   },
@@ -43,3 +36,4 @@
     "cc_footer"
   ]
 }
+ 
