@@ -44,7 +44,7 @@
                   {{- 'icon-close.svg' | inline_asset_content -}}
                 </span>
               </button>
-              <a href="{{ routes.all_products_collection_url }}" class="button">
+              <a href="{{ routes.all_products_collection_url }}" class="cc-btn cc-btn--solid">
                 {{ 'general.continue_shopping' | t }}
               </a>
 
@@ -164,6 +164,7 @@
                               modal_id: cart_disclosure_modal_id
                             -%}
                           </div>
+                          {%- render 'cc-cart-item-meta', item: item -%}
 
                           {%- if item.original_price != item.final_price -%}
                             <div class="cart-item__discounted-prices">
@@ -526,6 +527,20 @@
             {%- endif -%}
           </div>
 
+          {%- comment -%} cc: pre-order notice (text in Edit default theme content → Books → Pre-order notice) {%- endcomment -%}
+          {%- liquid
+            assign cc_has_preorder = false
+            for item in cart.items
+              if item.product.tags contains 'pre-order' or item.product.tags contains 'Pre-order'
+                assign cc_has_preorder = true
+                break
+              endif
+            endfor
+            assign cc_preorder_note = 'books.preorder_note' | t
+          -%}
+          {%- if cc_has_preorder and cc_preorder_note != blank -%}
+            <p class="cc-cart-preorder">{{ cc_preorder_note }}</p>
+          {%- endif -%}
           <div class="totals" role="status">
             <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
@@ -578,7 +593,7 @@
           <button
             type="submit"
             id="CartDrawer-Checkout"
-            class="cart__checkout-button button"
+            class="cart__checkout-button cc-btn cc-btn--solid cc-btn--full"
             name="checkout"
             form="CartDrawer-Form"
             {% if cart == empty %}

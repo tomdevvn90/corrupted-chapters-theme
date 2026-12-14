@@ -142,34 +142,7 @@
                         -%}
                       </div>
 
-                      {%- comment -%}
-                        cc: book details from the admin – genre badge (product type), format (metafield
-                        custom.format), a Pre-order label (tag "pre-order") and, when set, the release date
-                        (metafield custom.release_date, a date). Each line hides when its data is empty.
-                      {%- endcomment -%}
-                      {%- liquid
-                        assign cc_preorder = false
-                        if item.product.tags contains 'pre-order' or item.product.tags contains 'Pre-order'
-                          assign cc_preorder = true
-                        endif
-                        assign cc_format = item.product.metafields.custom.format.value
-                        assign cc_release = item.product.metafields.custom.release_date.value
-                      -%}
-                      {%- if item.product.type != blank or cc_preorder -%}
-                        <div class="cc-cart-item__tags">
-                          {%- render 'cc-genre-badge', product: item.product -%}
-                          {%- if cc_preorder -%}
-                            <span class="cc-badge cc-badge--preorder">{{ 'books.pre_order' | t }}</span>
-                          {%- endif -%}
-                        </div>
-                      {%- endif -%}
-                      {%- if cc_format != blank -%}
-                        <p class="cc-cart-item__format">{{ cc_format | replace: ' / ', ' · ' | escape }}</p>
-                      {%- endif -%}
-                      {%- if cc_preorder and cc_release != blank -%}
-                        {%- assign cc_release_text = cc_release | date: format: 'date' -%}
-                        <p class="cc-cart-item__release">{{ 'books.release_date' | t: date: cc_release_text }}</p>
-                      {%- endif -%}
+                      {%- render 'cc-cart-item-meta', item: item -%}
 
                       {%- if item.original_price != item.final_price -%}
                         <div class="cart-item__discounted-prices">
