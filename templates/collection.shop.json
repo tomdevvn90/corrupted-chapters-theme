@@ -55,6 +55,7 @@
         "tone": "darker",
         "view_all_label": "View all pre-orders",
         "view_all_link": "/collections/pre-orders",
+        "view_all_style": "solid",
         "empty_message": "New titles are on their way. Check back soon.",
         "use_current": false
       }
