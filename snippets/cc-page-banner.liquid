@@ -1,0 +1,54 @@
+{%- comment -%}
+  Corrupted Chapters – inner-page banner markup: breadcrumbs, page title, divider and tagline over a
+  background image. Used by sections/cc-page-banner and by sections/cc-wishlist (banner + list in one
+  section). The title defaults to the collection / page title.
+
+  Accepts:
+  - banner {Object}: the section settings (image, image_mobile, overlay, title, tagline,
+    show_breadcrumbs, parent_label, parent_link)
+  - section_id {String}: the calling section's id, for a unique element id
+  - title_attrs {String}: optional extra attributes on the <h1> (the wishlist page hooks its JS here)
+
+  Usage:
+  {% render 'cc-page-banner', banner: section.settings, section_id: section.id %}
+{%- endcomment -%}
+{%- liquid
+  assign title = banner.title
+  if title == blank
+    if collection
+      assign title = collection.title
+    elsif page
+      assign title = page.title
+    else
+      assign title = page_title
+    endif
+  endif
+-%}
+<section
+  id="cc-page-banner-{{ section_id }}"
+  class="cc-page-banner cc-dark{% if banner.image == blank %} cc-placeholder-bg cc-placeholder-bg--cloister{% endif %}"
+  style="--cc-overlay: {{ banner.overlay | divided_by: 100.0 }};"
+>
+  {%- if banner.image != blank -%}
+    <div class="cc-media-cover{% if banner.image_mobile != blank %} cc-only-desktop{% endif %}">
+      {{ banner.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 3000', alt: '' }}
+    </div>
+    {%- if banner.image_mobile != blank -%}
+      <div class="cc-media-cover cc-only-mobile">
+        {{ banner.image_mobile | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+      </div>
+    {%- endif -%}
+    <div class="cc-overlay"></div>
+  {%- endif -%}
+
+  <div class="cc-page-banner__inner page-width">
+    {%- if banner.show_breadcrumbs -%}
+      {%- render 'cc-breadcrumbs', current: title, parent_label: banner.parent_label, parent_url: banner.parent_link -%}
+    {%- endif -%}
+    <h1 class="cc-page-banner__title cc-title"{% if title_attrs %} {{ title_attrs }}{% endif %}>{{ title | escape }}</h1>
+    {%- render 'cc-ornament', style: 'divider' -%}
+    {%- if banner.tagline != blank -%}
+      <p class="cc-page-banner__tagline cc-italic">{{ banner.tagline | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>

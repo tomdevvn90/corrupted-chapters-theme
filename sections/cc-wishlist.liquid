@@ -1,5 +1,6 @@
 {%- comment -%}
-  Corrupted Chapters – wishlist page (no app). Lists the books saved with the heart buttons.
+  Corrupted Chapters – wishlist page (no app): page banner and the list of books saved with the
+  heart buttons, in one section (banner markup from snippets/cc-page-banner).
 
   The saved handles live in the visitor's browser (assets/cc-wishlist.js). This section fetches each
   book's card with the Section Rendering API (sections/cc-wishlist-card) so prices, stock and
@@ -9,13 +10,11 @@
   books with a "Save to my wishlist" button, which merges them into the visitor's own list.
   All wording is in the section settings (Customize → Wishlist page).
 {%- endcomment -%}
-<section id="cc-wishlist-{{ section.id }}" class="cc-wishlist cc-grid-section" data-cc-wishlist aria-labelledby="cc-wishlist-title-{{ section.id }}">
-  <div class="page-width">
-    <div class="cc-grid-section__head">
-      <h2 id="cc-wishlist-title-{{ section.id }}" class="cc-grid-section__title cc-title" data-cc-wl-heading data-shared="{{ section.settings.shared_heading | escape }}">{{ section.settings.heading | escape }}</h2>
-      {%- render 'cc-ornament', style: 'divider' -%}
-    </div>
+{%- capture title_attrs -%}data-cc-wl-heading data-shared="{{ section.settings.shared_heading | escape }}"{%- endcapture -%}
+{%- render 'cc-page-banner', banner: section.settings, section_id: section.id, title_attrs: title_attrs -%}
 
+<section id="cc-wishlist-{{ section.id }}" class="cc-wishlist cc-grid-section" data-cc-wishlist aria-label="{{ 'books.wishlist' | t | escape }}">
+  <div class="page-width">
     <div class="cc-wishlist__bar" data-cc-wl-bar hidden>
       <p class="cc-wishlist__count" aria-live="polite" data-cc-wl-count data-one="{{ 'books.book_singular' | t | escape }}" data-other="{{ 'books.book_plural' | t | escape }}"></p>
       <div class="cc-wishlist__actions">
@@ -52,7 +51,7 @@
     var count = root.querySelector('[data-cc-wl-count]');
     var empty = root.querySelector('[data-cc-wl-empty]');
     var loading = root.querySelector('[data-cc-wl-loading]');
-    var heading = root.querySelector('[data-cc-wl-heading]');
+    var heading = document.querySelector('#cc-page-banner-{{ section.id }} [data-cc-wl-heading]');
     var shareBtn = root.querySelector('[data-cc-wl-share]');
     var saveBtn = root.querySelector('[data-cc-wl-save]');
     var params = new URLSearchParams(window.location.search);
@@ -112,7 +111,7 @@
 
     ready(function () {
       if (shared) {
-        if (heading.dataset.shared) heading.textContent = heading.dataset.shared;
+        if (heading && heading.dataset.shared) heading.textContent = heading.dataset.shared;
         draw(shared);
       } else {
         draw(window.ccWishlist.read());
@@ -154,12 +153,20 @@
 
 {% schema %}
 {
-  "name": "Wishlist",
+  "name": "CC – Wishlist",
+  "tag": "div",
   "class": "cc-section",
   "settings": [
     { "type": "paragraph", "content": "Books saved with the heart buttons. The list is kept in the visitor's browser; the share link moves it to another device." },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Your wishlist" },
-    { "type": "text", "id": "shared_heading", "label": "Heading for a shared list", "default": "A shared wishlist" },
+    { "type": "header", "content": "Banner" },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)", "info": "Optional. Shown below 750px." },
+    { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 40 },
+    { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the page title." },
+    { "type": "text", "id": "shared_heading", "label": "Title for a shared list", "default": "A shared wishlist" },
+    { "type": "text", "id": "tagline", "label": "Tagline" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "header", "content": "List" },
     { "type": "text", "id": "loading_text", "label": "Loading text", "default": "Loading your wishlist…" },
     { "type": "richtext", "id": "empty_text", "label": "Empty wishlist text", "default": "<p>Your wishlist is empty. Tap the heart on any book to save it here.</p>" },
     { "type": "text", "id": "button_label", "label": "Empty wishlist button label", "default": "Browse the shop" },
