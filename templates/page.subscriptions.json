@@ -6,7 +6,7 @@
         "tagline": "Limited-edition hardcovers every two months.",
         "show_breadcrumbs": true,
         "parent_label": "Shop",
-        "parent_link": "/collections/shop",
+        "parent_link": "/collections/all",
         "overlay": 40,
         "image": "shopify://shop_images/cc-banner-image-coming-soon.webp"
       }

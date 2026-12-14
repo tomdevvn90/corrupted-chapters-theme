@@ -13,7 +13,7 @@
       "type": "cc-main-product",
       "settings": {
         "parent_label": "Shop",
-        "parent_link": "/collections/shop",
+        "parent_link": "/collections/all",
         "show_wishlist": true,
         "shipping_heading": "Shipping & returns",
         "shipping_text": "<p>Orders ship from Australia. Pre-orders ship once the edition is released. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for delivery times and returns.</p>"

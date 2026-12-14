@@ -15,7 +15,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "show_title": false,
-        "continue_link": "/collections/shop",
+        "continue_link": "/collections/all",
         "empty_heading": "Your shelf is empty",
         "empty_text": "<p>No books here yet. Find your next corrupted chapter.</p>",
         "empty_button_label": "Browse books",
