@@ -5,7 +5,8 @@
       "settings": {
         "tagline": "Beautifully Bound. Deliciously Corrupted.",
         "show_breadcrumbs": true,
-        "overlay": 40
+        "overlay": 40,
+        "image": "shopify://shop_images/cc-banner-image-coming-soon.webp"
       }
     },
     "choose": {

@@ -176,27 +176,39 @@
       "blocks": {
         "p1": {
           "type": "post",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/cc-instagram-image-coming-soon.webp"
+          }
         },
         "p2": {
           "type": "post",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/cc-instagram-image-coming-soon.webp"
+          }
         },
         "p3": {
           "type": "post",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/cc-instagram-image-coming-soon.webp"
+          }
         },
         "p4": {
           "type": "post",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/cc-instagram-image-coming-soon.webp"
+          }
         },
         "p5": {
           "type": "post",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/cc-instagram-image-coming-soon.webp"
+          }
         },
         "p6": {
           "type": "post",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/cc-instagram-image-coming-soon.webp"
+          }
         }
       },
       "block_order": [
