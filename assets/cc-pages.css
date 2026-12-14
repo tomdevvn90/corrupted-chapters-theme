@@ -229,7 +229,11 @@
   border-bottom: 1px solid var(--cc-line);
 }
 .cc-card--view .cc-card__media,
-.cc-card--price .cc-card__media { aspect-ratio: auto; padding: 1.2rem 1.2rem 0; background: none; border-bottom: 0; }
+.cc-card--price .cc-card__media { aspect-ratio: auto; padding: 3.2rem 2.4rem 0.4rem; background: none; border-bottom: 0; } /* same spacing as You may also like cards */
+@media screen and (max-width: 749px) {
+  .cc-card--view .cc-card__media,
+  .cc-card--price .cc-card__media { padding: 2rem 1.6rem 0.2rem; }
+}
 .cc-card__media img {
   display: block;
   width: 100%;
