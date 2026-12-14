@@ -39,7 +39,12 @@
                         id="HeaderDrawer-{{ link.handle }}"
                         class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
                       >
-                        {{ link.title | escape }}
+                        {%- comment -%} A parent with its own page (e.g. SHOP -> /collections/all): the title is a link to it, the rest of the row (arrow) opens the submenu. {%- endcomment -%}
+                        {%- if link.url != blank and link.url != '#' -%}
+                          <a href="{{ link.url }}" class="cc-drawer-parent-link">{{ link.title | escape }}</a>
+                        {%- else -%}
+                          {{ link.title | escape }}
+                        {%- endif -%}
                         <span class="svg-wrapper">
                           {{- 'icon-arrow.svg' | inline_asset_content -}}
                         </span>

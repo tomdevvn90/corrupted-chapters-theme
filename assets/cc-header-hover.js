@@ -84,3 +84,88 @@
     });
   });
 })();
+
+/*
+ * Corrupted Chapters – mobile menu drawer: a parent item with its own page (SHOP) has its title as a
+ * link. Stop that click reaching Dawn's summary handler, so it navigates instead of opening the submenu.
+ */
+(function () {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.cc-drawer-parent-link');
+    if (link) event.stopPropagation();
+  }, true);
+})();
+
+/*
+ * Corrupted Chapters – smooth scrolling to #anchors (menu links such as /pages/subscriptions#horror).
+ * - Same page: the click glides to the section instead of jumping, and closes the open menu.
+ * - Other page: the <head> script held the hash back; once the page has loaded we glide to it.
+ * The sticky header only shows when scrolling up, so the header's height is kept clear only then.
+ * Respects prefers-reduced-motion (jumps instead).
+ */
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Find the element a hash points at, or null. */
+  function findTarget(hash) {
+    if (!hash || hash.length < 2) return null;
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /** Height of the sticky header bar (0 if it is not sticky). */
+  function headerHeight() {
+    const header = document.querySelector('.section-header');
+    if (!header || getComputedStyle(header).position !== 'sticky') return 0;
+    return header.getBoundingClientRect().height;
+  }
+
+  /** Scroll the window to a target element, smoothly unless the user prefers reduced motion. */
+  function scrollToTarget(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    const goingUp = top < window.scrollY;
+    window.scrollTo({
+      top: Math.max(0, top - (goingUp ? headerHeight() : 0)),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth',
+    });
+  }
+
+  /** Close the mobile menu drawer and any open desktop dropdown, so the section is not hidden behind them. */
+  function closeMenus(event) {
+    document.querySelectorAll('header-drawer').forEach((drawer) => {
+      if (drawer.querySelector('details[open]') && typeof drawer.closeMenuDrawer === 'function') {
+        // HeaderDrawer only closes when given the element to return focus to (its hamburger summary).
+        drawer.closeMenuDrawer(event, drawer.querySelector('summary'));
+      }
+    });
+    document.querySelectorAll('header-menu > details[open]').forEach((d) => d.removeAttribute('open'));
+  }
+
+  // Same-page anchor links.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+    const target = findTarget(url.hash);
+    if (!target) return;
+    event.preventDefault();
+    closeMenus(event);
+    history.pushState(history.state, '', url.hash);
+    // Let the drawer start closing (it unlocks page scroll) before scrolling.
+    setTimeout(() => scrollToTarget(target), 50);
+  });
+
+  // Arrived from another page with a held-back hash.
+  window.addEventListener('load', () => {
+    const hash = window.__ccPendingHash;
+    if (!hash) return;
+    window.__ccPendingHash = null;
+    history.replaceState(history.state, '', hash);
+    const target = findTarget(hash);
+    if (target) setTimeout(() => scrollToTarget(target), 120);
+  });
+})();

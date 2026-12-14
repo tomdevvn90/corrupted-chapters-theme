@@ -1512,3 +1512,7 @@ cart-drawer-items .cart-item__image {
   .cc-filter__buttons::-webkit-scrollbar { display: none; }
   .cc-filter__btn { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
 }
+
+/* mobile menu drawer: parent title that links to its own page (SHOP) – looks like the other items */
+.cc-drawer-parent-link { color: inherit; text-decoration: none; padding: 0.6rem 1.2rem 0.6rem 0; margin: -0.6rem 0; }
+.cc-drawer-parent-link:hover { color: var(--cc-candle); }
