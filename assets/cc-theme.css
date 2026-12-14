@@ -864,7 +864,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-footer__logo { grid-area: logo; margin: 0; width: 180px; align-self: start; }
   .cc-footer__columns { grid-area: cols; display: grid; grid-template-columns: repeat(3, 1fr); border: 0; }
   .cc-footer__col { border: 0; border-left: 1px solid rgba(184, 184, 184, 0.3); padding-left: 3.2rem; }
-  .cc-footer__col-title { padding: 0 0 0.6rem; pointer-events: none; }
+  .cc-footer__col-title { padding: 0 0 1.2rem; pointer-events: none; }
   .cc-footer__chevron { display: none; }
   .cc-footer__col-body { padding: 0; font-size: var(--cc-fs-body-sm); line-height: 1.4; }
   .cc-footer__bottom { flex-direction: row; justify-content: space-between; margin-top: 3.2rem; padding-top: 1.6rem; }
