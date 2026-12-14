@@ -1076,3 +1076,27 @@ cart-items .quantity { height: 4.4rem; }
   #main-cart-footer .totals__total { font-size: var(--cc-fs-h6); }
   #main-cart-footer .totals__total-value { font-size: var(--cc-fs-h5); }
 }
+
+/* Cart, 1200px+: items on the left, totals panel in a sticky right column (narrower screens keep it stacked).
+   #MainContent becomes a grid only while the cart has items (it falls back to the stacked layout
+   as soon as cart.js marks the cart empty). Other sections (banner, book rows) span the full width. */
+@media screen and (min-width: 1200px) {
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) {
+    display: grid;
+    grid-template-columns: [full-start] minmax(5rem, 1fr) [main-start] minmax(0, 72rem) [aside-start] 38rem [main-end] minmax(5rem, 1fr) [full-end];
+  }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) > .shopify-section { grid-column: full; }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) > .shopify-section:has(> cart-items) { grid-column: main-start / aside-start; padding-right: 4rem; }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) > .shopify-section:has(> #main-cart-footer) {
+    grid-column: aside-start / main-end;
+    align-self: start;
+    position: sticky;
+    top: 3.2rem;
+  }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) :is(cart-items, #main-cart-footer) > .page-width { max-width: none; padding: 0; }
+  /* line the panel up with the table: same top offset as the Continue shopping row */
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) #main-cart-footer .cart__footer { display: flex; flex-direction: column; gap: 2.4rem; padding-top: 36px; }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) #main-cart-footer .cart__blocks { width: 100%; order: -1; }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) #main-cart-footer .cart__note { width: 100%; }
+  #MainContent:has(> .shopify-section > cart-items:not(.is-empty)) #main-cart-footer .cart__note .field__input { min-height: 10rem; }
+}
