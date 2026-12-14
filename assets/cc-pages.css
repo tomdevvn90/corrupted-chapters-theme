@@ -1565,3 +1565,10 @@ cart-drawer-items .cart-item__image {
   letter-spacing: 0;
 }
 .cc-drawer-account__count[hidden] { display: none; }
+
+/* Account popup (Shopify's <shopify-account> dialog, styled through its exposed part):
+   a ruled edge and a deep shadow lift it off the dark hero behind it */
+shopify-account::part(dialog) {
+  border: 1px solid var(--cc-line-strong);
+  box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
