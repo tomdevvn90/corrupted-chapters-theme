@@ -522,6 +522,12 @@
 .cc-plan__text p { margin: 0 0 0.8rem; }
 .cc-plan__text p + p { color: var(--cc-silver); }
 .cc-plan__note { margin: 0.4rem 0 0; font-size: var(--cc-fs-body-sm); line-height: 1.35; color: var(--cc-silver); }
+/* even line lengths (no single word left on the last line) inside the arch cards */
+.cc-plan__text,
+.cc-plan__note { max-width: 38rem; margin-left: auto; margin-right: auto; }
+.cc-plan__text p,
+.cc-plan__note,
+.cc-arch-card__text p { text-wrap: balance; }
 @media screen and (max-width: 989px) {
   /* phones and tablets: card first, artwork underneath (side by side the card hides the artwork) */
   .cc-plan { display: flex; flex-direction: column; }
