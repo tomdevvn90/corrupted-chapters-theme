@@ -272,7 +272,7 @@
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
                         {%- comment -%} cc: same book card as the Shop page {%- endcomment -%}
-                        {%- render 'cc-product-card', product: item, action: 'price' -%}
+                        {%- render 'cc-product-card', product: item, action: 'view' -%}
                       {%- when 'article' or 'page' -%}
                         {%- comment -%} cc: articles and pages as text cards in the book-card frame {%- endcomment -%}
                         <article class="cc-card cc-search-card">
