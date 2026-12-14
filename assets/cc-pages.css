@@ -1010,7 +1010,7 @@ cart-items cart-remove-button .button:hover { color: var(--cc-candle); border-co
   border: 1px solid var(--cc-line);
 }
 @media screen and (min-width: 750px) {
-  #main-cart-footer .cart__blocks { width: 48rem; max-width: 100%; }
+  #main-cart-footer .cart__blocks { width: 48rem; max-width: 100%; } /* totals box width */
 }
 #main-cart-footer .totals { justify-content: space-between; }
 #main-cart-footer .totals__total {
