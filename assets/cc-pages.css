@@ -547,6 +547,15 @@
 .cc-product__slide[hidden] { display: none; }
 .cc-product__slide { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .cc-product__slide img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(6px 10px 16px rgba(0, 0, 0, 0.6)); }
+/* Hover zoom (mouse only): the stage clips the scaled cover; JS sets transform + origin */
+@media (hover: hover) and (pointer: fine) {
+  .cc-product__stage { overflow: hidden; }
+  .cc-product__zoomable { cursor: zoom-in; transition: transform 0.25s ease-out; will-change: transform; }
+  .cc-product__zoomable.is-zoomed { filter: none; transition: transform 0.12s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-product__zoomable, .cc-product__zoomable.is-zoomed { transition: none; }
+}
 .cc-product__slide .cc-book__placeholder { position: relative; inset: auto; width: 60%; aspect-ratio: 2 / 3; }
 /* Carousel: arrows on the big image, scrolling thumbnail strip */
 .cc-product__stage { position: relative; }

@@ -42,9 +42,9 @@
               <div class="cc-product__slide" data-index="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
                 {%- capture alt -%}{{ media.alt | default: product.title }}{%- endcapture -%}
                 {%- if forloop.first -%}
-                  {{ media | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200', alt: alt }}
+                  {{ media | image_url: width: 2000 | image_tag: class: 'cc-product__zoomable', loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200, 1600, 2000', alt: alt }}
                 {%- else -%}
-                  {{ media | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200', alt: alt }}
+                  {{ media | image_url: width: 2000 | image_tag: class: 'cc-product__zoomable', loading: 'lazy', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200, 1600, 2000', alt: alt }}
                 {%- endif -%}
               </div>
             {%- endfor -%}
@@ -283,6 +283,47 @@
     root.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { show(current - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { show(current + 1); e.preventDefault(); }
+    });
+  })();
+
+  /* Hover zoom on the big image (mouse only).
+     While the pointer is over a cover, the image scales up 2.2x around the pointer, so moving the
+     mouse pans across it; the stage clips the overflow. The first zoom on an image widens its
+     `sizes`, which makes the browser fetch a sharper file from the srcset. Touch screens keep the
+     swipe carousel; keyboard users are unaffected (zoom is a visual extra, nothing is hidden). */
+  (function () {
+    var stage = document.querySelector('#cc-product-{{ section.id }} [data-cc-stage]');
+    if (!stage || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var SCALE = 2.2;
+
+    /** Move the zoom origin to the pointer position inside the image. */
+    function pan(img, e) {
+      var r = img.getBoundingClientRect();
+      var x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * 100;
+      var y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1) * 100;
+      img.style.transformOrigin = x + '% ' + y + '%';
+    }
+
+    stage.addEventListener('pointerover', function (e) {
+      var img = e.target.closest && e.target.closest('.cc-product__zoomable');
+      if (!img || e.pointerType !== 'mouse') return;
+      if (!img.dataset.ccZoomReady) {
+        img.dataset.ccZoomReady = '1';
+        img.sizes = Math.round(img.getBoundingClientRect().width * SCALE) + 'px';
+      }
+      pan(img, e);
+      img.style.transform = 'scale(' + SCALE + ')';
+      img.classList.add('is-zoomed');
+    });
+    stage.addEventListener('pointermove', function (e) {
+      var img = e.target.closest && e.target.closest('.cc-product__zoomable.is-zoomed');
+      if (img) pan(img, e);
+    });
+    stage.addEventListener('pointerout', function (e) {
+      var img = e.target.closest && e.target.closest('.cc-product__zoomable');
+      if (!img || (e.relatedTarget && img.contains(e.relatedTarget))) return;
+      img.style.transform = '';
+      img.classList.remove('is-zoomed');
     });
   })();
 
