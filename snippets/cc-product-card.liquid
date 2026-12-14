@@ -12,6 +12,7 @@
       'preorder' – price, tagline and a Pre-order / Add to cart button (Pre-orders page)
       'status'   – "Coming soon" / "Pre-order" label only (Upcoming releases strip)
       'price'    – price only (You may also like)
+  - hide_tagline {Boolean}: true leaves out the tagline on 'preorder' cards (Wishlist page)
   - heading_tag {String}: tag for the title, defaults to h3
   - loading {String}: image loading, defaults to 'lazy'
 
@@ -54,7 +55,7 @@
       {%- when 'preorder' -%}
         {%- if product.available -%}
           <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
-          {%- if product.metafields.custom.tagline != blank -%}
+          {%- if product.metafields.custom.tagline != blank and hide_tagline != true -%}
             <p class="cc-card__tagline">{{ product.metafields.custom.tagline }}</p>
           {%- endif -%}
           {%- comment -%} Native cart form: works without JS and with Dawn's cart notification {%- endcomment -%}

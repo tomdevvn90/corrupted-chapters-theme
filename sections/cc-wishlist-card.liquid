@@ -1,10 +1,10 @@
 {%- comment -%}
   Corrupted Chapters – one wishlist card, fetched by the wishlist page with the Section Rendering
-  API: /products/<handle>?section_id=cc-wishlist-card. Same card as the Shop grid, with price,
-  tagline and Add to cart / Pre-order. Not placed in any template.
+  API: /products/<handle>?section_id=cc-wishlist-card. Same card as the Shop grid, with price
+  and Add to cart / Pre-order (no tagline). Not placed in any template.
 {%- endcomment -%}
 {%- if product -%}
-  {%- render 'cc-product-card', product: product, action: 'preorder' -%}
+  {%- render 'cc-product-card', product: product, action: 'preorder', hide_tagline: true -%}
 {%- endif -%}
 
 {% schema %}
