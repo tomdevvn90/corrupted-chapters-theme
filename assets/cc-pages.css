@@ -1300,3 +1300,7 @@ cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
 .predictive-search__item,
 .predictive-search__item:hover { text-decoration: none; }
 .predictive-search__item:hover .predictive-search__item-heading { text-decoration: none; }
+/* clear (×) and search buttons centred vertically in the 5rem field */
+.search .field__button { top: 50%; bottom: auto; height: 4.4rem; width: 4.4rem; transform: translateY(-50%); }
+.search .field__button .svg-wrapper,
+.search .field__button > svg { display: flex; align-items: center; justify-content: center; }
