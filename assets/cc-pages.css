@@ -195,10 +195,12 @@
   padding: 0;
   list-style: none;
 }
+/* 4-up grid (Wishlist page): spans the full page width; one card per row on phones */
+.cc-grid--4 { grid-template-columns: minmax(0, 1fr); max-width: none; }
 @media screen and (min-width: 750px) {
   .cc-grid { gap: 2.4rem; }
   .cc-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cc-grid--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 120rem; }
+  .cc-grid--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media screen and (min-width: 990px) {
   .cc-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -795,7 +797,7 @@
 /* Mobile: a lone last card in a 2-column grid sits centred (Upcoming releases strip, per mobile mockup).
    Skipped on filterable grids, where hidden cards would make the "last" card wrong. */
 @media screen and (max-width: 749px) {
-  .cc-grid-section:not(:has(.cc-filter)):not(.cc-related) .cc-grid > .cc-grid__item:last-child:nth-child(odd) {
+  .cc-grid-section:not(:has(.cc-filter)):not(.cc-related) .cc-grid:not(.cc-grid--4) > .cc-grid__item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 0.8rem);
