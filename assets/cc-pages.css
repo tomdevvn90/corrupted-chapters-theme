@@ -1084,7 +1084,6 @@ cart-items .cart-item__quantity-wrapper { align-items: center; }
 /* cart rules a step stronger than the site default (row lines, table head, totals box, divider above the footer) */
 cart-items,
 #main-cart-footer { --cc-line: rgba(184, 184, 184, 0.35); }
-cart-items .cart__items { border-bottom: 1px solid var(--cc-line); }
 /* cart book rows: one card per row on phones (same as the Wishlist grid) */
 @media screen and (max-width: 749px) {
   .cc-cart-suggest .cc-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1098,8 +1097,8 @@ cart-items .cart__items { border-bottom: 1px solid var(--cc-line); }
   cart-items .cart-item {
     grid-template-columns: 9rem minmax(0, 1fr) auto;
     grid-template-areas:
-      'media details details'
-      'media qty total';
+      'media details total'
+      'media qty qty';
     column-gap: 1.6rem;
     row-gap: 1.6rem;
     margin-bottom: 0;
@@ -1109,7 +1108,11 @@ cart-items .cart__items { border-bottom: 1px solid var(--cc-line); }
   cart-items .cart-item__media { grid-area: media; }
   cart-items .cart-item__details { grid-area: details; }
   cart-items .cart-item__quantity { grid-area: qty; align-self: center; }
-  cart-items .cart-item__totals.medium-hide { grid-area: total; align-self: center; align-items: center; }
+  cart-items .cart-item__totals.medium-hide { grid-area: total; align-self: start; padding-top: 0.2rem; }
   cart-items .cart-item__quantity-wrapper { flex-wrap: nowrap; gap: 0.8rem; }
-  cart-items .quantity { width: 11rem; }
+  cart-items .quantity { width: 12.4rem; }
+  cart-items .quantity__button { width: 3.6rem; flex: 0 0 3.6rem; }
+  cart-items .quantity__input { flex: 1 1 auto; min-width: 0; padding: 0; text-align: center; }
 }
+/* the last row already draws a rule; drop Dawn's second line under the list */
+cart-items .cart__items { border-bottom: 0; }
