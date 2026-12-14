@@ -1076,3 +1076,8 @@ cart-items .quantity { height: 4.4rem; }
   #main-cart-footer .totals__total { font-size: var(--cc-fs-h6); }
   #main-cart-footer .totals__total-value { font-size: var(--cc-fs-h5); }
 }
+/* quantity box and remove button share one exact height (Dawn sizes them with different calc()s) */
+cart-items .quantity,
+cart-items cart-remove-button .button { box-sizing: border-box; height: 4.4rem; min-height: 0; }
+cart-items cart-remove-button .button { width: 4.4rem; min-width: 0; padding: 0; }
+cart-items .cart-item__quantity-wrapper { align-items: center; }
