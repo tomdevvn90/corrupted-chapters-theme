@@ -250,6 +250,14 @@
   filter: drop-shadow(4px 8px 12px rgba(0, 0, 0, 0.55));
   transition: transform var(--cc-hover);
 }
+/* framed box (Pre-orders, Wishlist): the cover sits in a fixed 2:3 frame and any upload is fitted inside it,
+   so the box is the same height whatever image size/ratio the client uploads */
+.cc-card:not(.cc-card--view):not(.cc-card--status):not(.cc-card--price) .cc-card__media { aspect-ratio: auto; }
+.cc-card:not(.cc-card--view):not(.cc-card--status):not(.cc-card--price) .cc-card__media img {
+  aspect-ratio: 2 / 3;
+  max-height: none;
+  object-position: 50% 100%;
+}
 .cc-card--view .cc-card__media img,
 .cc-card--status .cc-card__media img,
 .cc-card--price .cc-card__media img {
