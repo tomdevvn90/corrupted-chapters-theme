@@ -1514,5 +1514,15 @@ cart-drawer-items .cart-item__image {
 }
 
 /* mobile menu drawer: parent title that links to its own page (SHOP) – looks like the other items */
-.cc-drawer-parent-link { color: inherit; text-decoration: none; padding: 0.6rem 1.2rem 0.6rem 0; margin: -0.6rem 0; }
+/* the link fills the whole row up to the arrow (Dawn's summary padding: 1.1rem 5.2rem 1.1rem 3rem),
+   so only the 5.2rem arrow zone on the right opens the submenu */
+.cc-drawer-parent-link {
+  display: block;
+  flex: 1 1 auto;
+  align-self: stretch;
+  margin: -1.1rem 0 -1.1rem -3rem;
+  padding: 1.1rem 0 1.1rem 3rem;
+  color: inherit;
+  text-decoration: none;
+}
 .cc-drawer-parent-link:hover { color: var(--cc-candle); }
