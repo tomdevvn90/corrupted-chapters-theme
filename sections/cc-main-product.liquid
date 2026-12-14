@@ -8,7 +8,8 @@
   - custom.author          single line text   "Written by …"
   - custom.format          single line text   e.g. "Hardcover · Special edition"
   - custom.tagline         single line text   short blurb under the author (falls back to the description)
-  - custom.edition_details multi-line text    "Edition details" accordion
+  - custom.edition_details rich text          "Edition details" accordion
+  Each line is hidden when its metafield is empty (no shared sample text).
   A product tagged "pre-order" shows "Pre-order" on the button.
 {%- endcomment -%}
 {%- liquid
@@ -108,7 +109,7 @@
             Coming soon
           {%- endif -%}
         </p>
-        {%- assign book_format = product.metafields.custom.format.value | default: section.settings.default_format -%}
+        {%- assign book_format = product.metafields.custom.format.value -%}
         {%- if book_format != blank -%}
           {%- comment -%} Parts split on "·" or "|" and joined by a round dot drawn in CSS {%- endcomment -%}
           <p class="cc-product__format">
@@ -192,12 +193,6 @@
             <details class="cc-accordion__item">
               <summary class="cc-accordion__summary">Edition details</summary>
               <div class="cc-accordion__body"><div class="cc-accordion__inner rte">{{ product.metafields.custom.edition_details | metafield_tag }}</div></div>
-            </details>
-          {%- elsif section.settings.edition_fallback != blank -%}
-            {%- comment -%} Shared text until the book's own "Edition details" metafield is filled in {%- endcomment -%}
-            <details class="cc-accordion__item">
-              <summary class="cc-accordion__summary">Edition details</summary>
-              <div class="cc-accordion__body"><div class="cc-accordion__inner rte">{{ section.settings.edition_fallback }}</div></div>
             </details>
           {%- endif -%}
           {%- if section.settings.shipping_text != blank -%}
@@ -346,8 +341,6 @@
   "settings": [
     { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "default": "Shop" },
     { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" },
-    { "type": "text", "id": "default_format", "label": "Format line (fallback)", "default": "Hardcover · Special edition", "info": "Shown under the title when the book's Format metafield is empty." },
-    { "type": "richtext", "id": "edition_fallback", "label": "Edition details (fallback)", "default": "<p>Hardcover special edition with sprayed edges, foil detailing and exclusive illustrated endpapers. Full edition details to come.</p>", "info": "Shown when the book's Edition details metafield is empty." },
     { "type": "range", "id": "placeholder_images", "label": "Gallery size with placeholders", "min": 0, "max": 12, "step": 1, "default": 3, "info": "Books with fewer images get 'Image coming soon' slides up to this number. 0 turns it off." },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true, "info": "Layout only until a wishlist app is installed." },
     { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Shipping & returns" },
