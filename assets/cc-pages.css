@@ -168,6 +168,10 @@
 /* ---------- Section head + book grid ---------- */
 .cc-grid-section,
 .cc-arch-links { padding: 4.8rem 0 5.6rem; color: var(--cc-ivory); background: var(--cc-black); text-align: center; }
+/* Section tones sampled from the Shop R2 mockup: darkest (arch cards) → mid (Shop books) → lightest (Upcoming releases) */
+.cc-arch-links { background: #0d0c0c; }
+.cc-grid-section--dark { background: #131212; }
+.cc-grid-section--lighter { background: #191717; }
 .cc-grid-section--darker { background: #050505; }
 @media screen and (min-width: 750px) {
   .cc-grid-section,

@@ -52,7 +52,7 @@
         "columns": "3",
         "limit": 3,
         "show_filter": false,
-        "tone": "darker",
+        "tone": "lighter",
         "view_all_label": "View all pre-orders",
         "view_all_link": "/collections/pre-orders",
         "view_all_style": "solid",
