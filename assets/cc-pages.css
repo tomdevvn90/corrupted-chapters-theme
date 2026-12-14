@@ -1282,3 +1282,21 @@ cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
 .template-search--empty .template-search__header p,
 .template-search .collection--empty .title { color: var(--cc-silver); font-size: var(--cc-fs-body); }
 .template-search .collection--empty .title a { color: var(--cc-candle); }
+/* search field: no floating micro-label – the label stays for screen readers and the placeholder
+   shows "Search"; text is vertically centred */
+.search .field__label {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.search .field__input,
+.search .field__input:focus,
+.search .field__input:not(:placeholder-shown) { padding-top: 0; padding-bottom: 0; }
+.search .field__input::placeholder { color: var(--cc-silver); opacity: 1; }
+/* predictive panel sits flush under the field, same width, on every screen size */
+.search-modal__form { position: relative; }
+.search-modal .predictive-search,
+.template-search .predictive-search { top: calc(100% - 1px); left: 1px; right: 1px; width: auto; }
+.predictive-search__item,
+.predictive-search__item:hover { text-decoration: none; }
+.predictive-search__item:hover .predictive-search__item-heading { text-decoration: none; }
