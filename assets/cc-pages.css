@@ -363,6 +363,43 @@
 .cc-filter__btn:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
 .cc-filter__count { margin: 0; font-size: var(--cc-fs-body-sm); color: var(--cc-silver); }
 
+/* ---------- Pagination (book grids; Dawn's snippets/pagination markup, styled like the genre buttons) ---------- */
+.cc-grid-section .pagination-wrapper { margin-top: 4rem; }
+.cc-grid-section .pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cc-grid-section .pagination__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.4rem;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-body-sm);
+  color: var(--cc-ivory);
+  text-decoration: none;
+  border: 1px solid var(--cc-line-strong);
+  transition: color var(--cc-hover), border-color var(--cc-hover), background-color var(--cc-hover);
+}
+.cc-grid-section a.pagination__item:hover { color: var(--cc-candle); border-color: var(--cc-candle); }
+.cc-grid-section a.pagination__item:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 2px; }
+.cc-grid-section .pagination__item--current { color: var(--cc-black); background: var(--cc-ivory); border-color: var(--cc-ivory); opacity: 1; text-decoration: none; pointer-events: none; } /* Dawn adds .light (opacity) + an underline */
+.cc-grid-section .pagination__item--current::after { display: none; }
+/* the "…" gap between page numbers has no frame */
+.cc-grid-section span.pagination__item { min-width: 2.4rem; padding: 0; border-color: transparent; color: var(--cc-silver); }
+.cc-grid-section .pagination__item-arrow .svg-wrapper { display: inline-flex; width: 1.2rem; height: 1.2rem; }
+.cc-grid-section .pagination__item-arrow svg { width: 100%; height: 100%; }
+/* Dawn draws one caret icon and rotates it for "previous" (its --next/--prev class names are swapped) */
+.cc-grid-section .pagination__item--next svg { transform: rotate(90deg); }
+.cc-grid-section .pagination__item--prev svg { transform: rotate(-90deg); }
+
 /* ---------- Arch cards (Shop: Choose your corruption; Subscriptions plans) ---------- */
 .cc-arch-links__list {
   display: grid;
