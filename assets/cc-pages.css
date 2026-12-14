@@ -1395,3 +1395,17 @@ cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
 .template-search .facets__summary:focus,
 .template-search .facets__summary:focus-visible { outline: none; box-shadow: none; }
 .template-search .facets__summary:focus-visible { color: var(--cc-candle); border-color: var(--cc-candle); }
+
+/* Cart "You may also like" (and the empty-cart row) matched to the product page's You may also like:
+   same background, softer rule above, 600 heading, full container width, card spacing */
+.cc-cart-suggest--filled { background: #121111; }
+.cc-section:has(> .cc-cart-suggest) { border-top-color: rgba(214, 214, 214, 0.3); }
+.cc-cart-suggest .cc-grid-section__title { font-weight: 600; }
+.cc-cart-suggest .cc-card__body { padding-bottom: 2.8rem; }
+@media screen and (max-width: 749px) {
+  .cc-cart-suggest .cc-card__body { padding-bottom: 2rem; }
+}
+@media screen and (min-width: 750px) {
+  .cc-cart-suggest .cc-grid { display: flex; justify-content: center; max-width: none; }
+  .cc-cart-suggest .cc-grid > .cc-grid__item { flex: 0 0 calc((100% - 2 * 2.4rem) / 3); min-width: 0; }
+}
