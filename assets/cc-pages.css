@@ -278,6 +278,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 1.4rem 1.2rem 2rem;
+  text-align: center; /* centred on every page, not only where the parent section centres text (e.g. Search on mobile) */
 }
 .cc-card__title {
   margin: 0.4rem 0 0;
