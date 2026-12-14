@@ -224,14 +224,17 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1 / 1;
-  padding: 1.2rem 18%;
+  padding: 3.2rem 18%; /* framed cover box (Pre-orders, Wishlist): cover clear of the box edges */
   background: var(--cc-surface-2);
   border-bottom: 1px solid var(--cc-line);
 }
 .cc-card--view .cc-card__media,
+.cc-card--status .cc-card__media,
 .cc-card--price .cc-card__media { aspect-ratio: auto; padding: 3.2rem 2.4rem 0.4rem; background: none; border-bottom: 0; } /* same spacing as You may also like cards */
 @media screen and (max-width: 749px) {
+  .cc-card__media { padding: 2rem 18%; }
   .cc-card--view .cc-card__media,
+  .cc-card--status .cc-card__media,
   .cc-card--price .cc-card__media { padding: 2rem 1.6rem 0.2rem; }
 }
 .cc-card__media img {
@@ -244,6 +247,7 @@
   transition: transform var(--cc-hover);
 }
 .cc-card--view .cc-card__media img,
+.cc-card--status .cc-card__media img,
 .cc-card--price .cc-card__media img { width: 48%; margin: 0 auto; }
 .cc-card:hover .cc-card__media img { transform: translateY(-3px); }
 
