@@ -38,12 +38,12 @@
         <a
           href="{{ routes.cart_url }}"
           id="cart-notification-button"
-          class="button button--secondary button--full-width"
+          class="cc-btn cc-btn--outline cc-btn--full"
         >
           {{- 'general.cart.view_empty_cart' | t -}}
         </a>
         <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
-          <button class="button button--primary button--full-width" name="checkout">
+          <button class="cc-btn cc-btn--solid cc-btn--full" name="checkout">
             {{ 'sections.cart.checkout' | t }}
           </button>
         </form>

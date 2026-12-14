@@ -30,17 +30,39 @@
   view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
 >
   <div class="page-width">
-    <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
+    {%- comment -%} cc: the page title can come from a banner section above (Show title off); the continue link is set in the section {%- endcomment -%}
+    {%- assign cc_continue_url = section.settings.continue_link | default: routes.all_products_collection_url -%}
+    <div class="title-wrapper-with-link{% unless section.settings.show_title %} title-wrapper-with-link--no-title{% endunless %}">
+      {%- if section.settings.show_title -%}
+        <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      {%- endif -%}
+      <a href="{{ cc_continue_url }}" class="underlined-link">
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
 
     <div class="cart__warnings">
-      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
-        {{ 'general.continue_shopping' | t }}
+      {%- comment -%} cc: empty-cart copy comes from the section settings (falls back to Dawn's text) {%- endcomment -%}
+      {%- liquid
+        assign cc_empty_heading = section.settings.empty_heading
+        if cc_empty_heading == blank
+          assign cc_empty_heading = 'sections.cart.empty' | t
+        endif
+        assign cc_empty_button = section.settings.empty_button_label
+        if cc_empty_button == blank
+          assign cc_empty_button = 'general.continue_shopping' | t
+        endif
+      -%}
+      {%- if section.settings.show_title -%}
+        <h1 class="cart__empty-text">{{ cc_empty_heading | escape }}</h1>
+      {%- else -%}
+        <h2 class="cart__empty-text cc-title">{{ cc_empty_heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.empty_text != blank -%}
+        <div class="cart__empty-copy">{{ section.settings.empty_text }}</div>
+      {%- endif -%}
+      <a href="{{ cc_continue_url }}" class="{% if section.settings.show_title %}button{% else %}cc-btn cc-btn--solid{% endif %}">
+        {{ cc_empty_button | escape }}
       </a>
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
@@ -119,6 +141,35 @@
                           modal_id: cart_disclosure_modal_id
                         -%}
                       </div>
+
+                      {%- comment -%}
+                        cc: book details from the admin – genre badge (product type), format (metafield
+                        custom.format), a Pre-order label (tag "pre-order") and, when set, the release date
+                        (metafield custom.release_date, a date). Each line hides when its data is empty.
+                      {%- endcomment -%}
+                      {%- liquid
+                        assign cc_preorder = false
+                        if item.product.tags contains 'pre-order' or item.product.tags contains 'Pre-order'
+                          assign cc_preorder = true
+                        endif
+                        assign cc_format = item.product.metafields.custom.format.value
+                        assign cc_release = item.product.metafields.custom.release_date.value
+                      -%}
+                      {%- if item.product.type != blank or cc_preorder -%}
+                        <div class="cc-cart-item__tags">
+                          {%- render 'cc-genre-badge', product: item.product -%}
+                          {%- if cc_preorder -%}
+                            <span class="cc-badge cc-badge--preorder">{{ 'books.pre_order' | t }}</span>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                      {%- if cc_format != blank -%}
+                        <p class="cc-cart-item__format">{{ cc_format | replace: ' / ', ' · ' | escape }}</p>
+                      {%- endif -%}
+                      {%- if cc_preorder and cc_release != blank -%}
+                        {%- assign cc_release_text = cc_release | date: format: 'date' -%}
+                        <p class="cc-cart-item__release">{{ 'books.release_date' | t: date: cc_release_text }}</p>
+                      {%- endif -%}
 
                       {%- if item.original_price != item.final_price -%}
                         <div class="cart-item__discounted-prices">
@@ -475,6 +526,40 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "info": "Turn off when a page banner above already shows the title.",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "continue_link",
+      "label": "Continue shopping link",
+      "info": "Leave empty to use All products."
+    },
+    {
+      "type": "header",
+      "content": "Empty cart"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "info": "Leave empty for the default text."
+    },
+    {
+      "type": "richtext",
+      "id": "empty_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "empty_button_label",
+      "label": "Button label",
+      "info": "Leave empty for Continue shopping."
     },
     {
       "type": "header",

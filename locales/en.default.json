@@ -551,6 +551,7 @@
     "all_genres": "All genres",
     "book_singular": "book",
     "book_plural": "books",
+    "release_date": "Releases {{ date }}",
     "view_book": "View book",
     "wishlist": "Wishlist",
     "wishlist_save": "Save to wishlist",

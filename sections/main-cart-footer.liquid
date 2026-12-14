@@ -44,6 +44,44 @@
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
+                {%- comment -%}
+                  cc: free-shipping progress (shown only when a threshold is set in this section) and a
+                  pre-order notice when any book in the cart is tagged "pre-order". Both sit inside
+                  .js-contents so Dawn's cart.js refreshes them when quantities change.
+                {%- endcomment -%}
+                {%- liquid
+                  assign cc_threshold = section.settings.free_shipping_threshold | times: 100
+                  assign cc_has_preorder = false
+                  for item in cart.items
+                    if item.product.tags contains 'pre-order' or item.product.tags contains 'Pre-order'
+                      assign cc_has_preorder = true
+                      break
+                    endif
+                  endfor
+                -%}
+                {%- if cc_threshold > 0 -%}
+                  {%- liquid
+                    assign cc_left = cc_threshold | minus: cart.total_price
+                    assign cc_pct = cart.total_price | times: 100 | divided_by: cc_threshold
+                    if cc_pct > 100
+                      assign cc_pct = 100
+                    endif
+                  -%}
+                  <div class="cc-cart-ship">
+                    <p class="cc-cart-ship__text">
+                      {%- if cc_left > 0 -%}
+                        {%- assign cc_left_money = cc_left | money -%}
+                        {{ section.settings.free_shipping_text | escape | replace: '[amount]', cc_left_money }}
+                      {%- else -%}
+                        {{ section.settings.free_shipping_done | escape }}
+                      {%- endif -%}
+                    </p>
+                    <div class="cc-cart-ship__bar" aria-hidden="true"><span style="width: {{ cc_pct }}%;"></span></div>
+                  </div>
+                {%- endif -%}
+                {%- if cc_has_preorder and section.settings.preorder_note != blank -%}
+                  <p class="cc-cart-preorder">{{ section.settings.preorder_note | escape }}</p>
+                {%- endif -%}
                 <div>
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -108,7 +146,7 @@
                 <button
                   type="submit"
                   id="checkout"
-                  class="cart__checkout-button button"
+                  class="cart__checkout-button cc-btn cc-btn--solid"
                   name="checkout"
                   {% if cart == empty %}
                     disabled
@@ -143,6 +181,40 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Free shipping bar"
+    },
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Free shipping from (store currency)",
+      "info": "e.g. 100. Leave empty to hide the bar. Must match the shipping rates set in Settings → Shipping."
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_text",
+      "label": "Message",
+      "default": "You're [amount] away from free shipping.",
+      "info": "[amount] is replaced by the amount left."
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_done",
+      "label": "Message when reached",
+      "default": "Your order ships free."
+    },
+    {
+      "type": "header",
+      "content": "Pre-order notice"
+    },
+    {
+      "type": "text",
+      "id": "preorder_note",
+      "label": "Notice",
+      "default": "Pre-order titles ship once they are released.",
+      "info": "Shown when the cart holds a book tagged pre-order. Leave empty to hide."
     },
     {
       "type": "header",

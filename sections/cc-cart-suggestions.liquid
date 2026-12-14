@@ -1,0 +1,74 @@
+{%- comment -%}
+  Corrupted Chapters – book row on the cart page.
+  "Show when" decides which cart state it belongs to:
+  - filled: "You may also like" under a cart with items (books already in the cart are left out)
+  - empty:  e.g. "Upcoming releases" under the empty-cart message
+  Both rows are always rendered; CSS shows the right one (body:has(cart-items.is-empty)), so the
+  switch also happens when the last item is removed without a page reload.
+  Books come from the collection picked in the settings (falls back to all products).
+{%- endcomment -%}
+{%- liquid
+  assign pool = section.settings.collection.products
+  if pool == blank
+    assign pool = collections.all.products
+  endif
+  assign in_cart = cart.items | map: 'product_id'
+  assign limit = section.settings.limit
+  assign shown = 0
+-%}
+<section
+  class="cc-cart-suggest cc-cart-suggest--{{ section.settings.show_when }} cc-grid-section cc-grid-section--{{ section.settings.tone }}"
+  aria-labelledby="cc-cart-suggest-title-{{ section.id }}"
+>
+  <div class="page-width">
+    <div class="cc-grid-section__head">
+      {%- render 'cc-ornament', style: 'divider' -%}
+      <h2 id="cc-cart-suggest-title-{{ section.id }}" class="cc-grid-section__title cc-title">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <ul class="cc-grid cc-grid--3" role="list">
+      {%- for rec in pool -%}
+        {%- if shown < limit -%}
+          {%- unless section.settings.show_when == 'filled' and in_cart contains rec.id -%}
+            <li class="cc-grid__item">{%- render 'cc-product-card', product: rec, action: section.settings.action -%}</li>
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <p class="cc-grid-section__more">
+        <a class="cc-btn cc-btn--solid cc-btn--small" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Cart book row",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "select", "id": "show_when", "label": "Show when", "default": "filled", "options": [
+      { "value": "filled", "label": "Cart has items" },
+      { "value": "empty", "label": "Cart is empty" }
+    ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty for all products." },
+    { "type": "range", "id": "limit", "label": "Books shown", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "select", "id": "action", "label": "Under the title", "default": "price", "options": [
+      { "value": "price", "label": "Price" },
+      { "value": "view", "label": "Price + View book" },
+      { "value": "status", "label": "Coming soon / status" }
+    ] },
+    { "type": "select", "id": "tone", "label": "Background", "default": "dark", "options": [
+      { "value": "lighter", "label": "Lighter" },
+      { "value": "dark", "label": "Dark" },
+      { "value": "darker", "label": "Darker" }
+    ] },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "CC – Cart book row" }]
+}
+{% endschema %}
