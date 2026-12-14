@@ -66,7 +66,8 @@
 {% paginate search.results by 24 %}
   <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
     <div class="template-search__header page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      <h1 class="h2 center">
+      {%- comment -%} cc: the page title can come from a banner section above (Show title off) {%- endcomment -%}
+      <h1 class="h2 center{% unless section.settings.show_title %} visually-hidden{% endunless %}">
         {%- if search.performed -%}
           {{- 'templates.search.title' | t -}}
         {%- else -%}
@@ -270,51 +271,25 @@
                   >
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
-                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
-                        {% render 'card-product',
-                          card_product: item,
-                          media_aspect_ratio: section.settings.image_ratio,
-                          image_shape: section.settings.image_shape,
-                          show_secondary_image: section.settings.show_secondary_image,
-                          show_vendor: section.settings.show_vendor,
-                          show_rating: section.settings.show_rating,
-                          lazy_load: lazy_load,
-                          skip_styles: skip_card_product_styles,
-                          product_view_context: 'search'
-                        %}
-                        {%- assign skip_card_product_styles = true -%}
-                      {%- when 'article' -%}
-                        {% render 'article-card',
-                          article: item,
-                          show_image: true,
-                          show_date: section.settings.article_show_date,
-                          show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper underline-links-hover">
-                          <div
-                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
-                            style="--ratio-percent: 100%;"
-                          >
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="badge color-{{ settings.color_schemes | first }}">
-                                  {{- 'templates.search.page' | t -}}
-                                </span>
-                              </div>
-                            </div>
+                        {%- comment -%} cc: same book card as the Shop page {%- endcomment -%}
+                        {%- render 'cc-product-card', product: item, action: 'price' -%}
+                      {%- when 'article' or 'page' -%}
+                        {%- comment -%} cc: articles and pages as text cards in the book-card frame {%- endcomment -%}
+                        <article class="cc-card cc-search-card">
+                          <div class="cc-card__body">
+                            <span class="cc-badge">
+                              {%- if item.object_type == 'article' -%}{{ 'books.search_article' | t }}{%- else -%}{{ 'templates.search.page' | t }}{%- endif -%}
+                            </span>
+                            <h3 class="cc-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+                            {%- if item.object_type == 'article' and section.settings.article_show_date -%}
+                              <p class="cc-search-card__meta">{{ item.published_at | time_tag: format: 'date' }}</p>
+                            {%- endif -%}
+                            {%- assign cc_excerpt = item.excerpt_or_content | default: item.content | strip_html | truncatewords: 20 -%}
+                            {%- if cc_excerpt != blank -%}
+                              <p class="cc-search-card__text">{{ cc_excerpt }}</p>
+                            {%- endif -%}
                           </div>
-                        </div>
+                        </article>
                     {%- endcase -%}
                   </li>
                 {%- endfor -%}
@@ -339,6 +314,13 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "info": "Turn off when a page banner above already shows the title.",
+      "default": true
+    },
     {
       "type": "range",
       "id": "columns_desktop",

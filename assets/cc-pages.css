@@ -1192,3 +1192,93 @@ cart-drawer .cart__login-paragraph { color: var(--cc-silver); }
 cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
 /* "View cart" outline plaque button under the drawer's checkout button */
 .cc-cart-drawer__view { margin-top: 1rem; }
+
+/* ---------- Search: field (header modal + search page), predictive results, results page ---------- */
+/* search field: thin frame, ivory text, candle on focus (Dawn draws its border with ::after shadows) */
+.search .field::before,
+.search .field::after { display: none; }
+.search .field__input {
+  height: 5rem;
+  padding-left: 1.6rem;
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-body);
+  color: var(--cc-ivory);
+  background: var(--cc-black);
+  border: 1px solid var(--cc-line-strong);
+  box-shadow: none;
+  transition: border-color var(--cc-hover);
+}
+.search .field__input:focus,
+.search .field__input:focus-visible { border-color: var(--cc-candle); outline: none; box-shadow: none; }
+.search .field__label { left: 1.6rem; color: var(--cc-silver); letter-spacing: var(--cc-track); }
+.search .field__button { color: var(--cc-silver); }
+.search .field__button:hover { color: var(--cc-candle); }
+.search .reset__button:not(:focus-visible)::after { display: none; }
+
+/* header search bar that drops under the header */
+.search-modal { background: var(--cc-black); border-bottom: 1px solid var(--cc-line-strong); }
+.search-modal__close-button { color: var(--cc-silver); }
+.search-modal__close-button:hover { color: var(--cc-candle); }
+
+/* predictive results panel */
+.predictive-search {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-line-strong);
+  border-top: 0;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+.predictive-search__heading {
+  font-family: var(--cc-font-heading);
+  font-size: var(--cc-fs-small);
+  letter-spacing: var(--cc-track-wide);
+  text-transform: uppercase;
+  color: var(--cc-silver);
+  border-bottom: 1px solid var(--cc-line);
+}
+.predictive-search__item { color: var(--cc-ivory); }
+.predictive-search__item:hover,
+.predictive-search__item[aria-selected='true'] { background: rgba(213, 177, 123, 0.08); }
+.predictive-search__item-heading { font-size: 1.5rem; font-family: var(--cc-font-heading); letter-spacing: var(--cc-track); text-transform: uppercase; color: var(--cc-ivory); }
+.predictive-search__item:hover .predictive-search__item-heading,
+.predictive-search__item[aria-selected='true'] .predictive-search__item-heading { color: var(--cc-candle); }
+.predictive-search__item .price { color: var(--cc-silver); }
+.predictive-search__image { filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5)); }
+.predictive-search__list-item mark { color: var(--cc-candle); background: none; font-weight: inherit; }
+.predictive-search__item--term { color: var(--cc-candle); border-top: 1px solid var(--cc-line); }
+.predictive-search__item--term:hover { color: var(--cc-ivory); }
+
+/* search page */
+.template-search__header .template-search__search { max-width: 64rem; margin: 0 auto; }
+/* filter + sort bar */
+.template-search .facet-filters__label,
+.template-search .facets__heading,
+.template-search .product-count__text { font-family: var(--cc-font); font-size: var(--cc-fs-small); letter-spacing: var(--cc-track-wide); text-transform: uppercase; color: var(--cc-silver); }
+.template-search .facets__summary { color: var(--cc-ivory); }
+.template-search .facets__summary:hover { color: var(--cc-candle); }
+.template-search .facets__display,
+.template-search .facets__disclosure-vertical { background: var(--cc-surface); border: 1px solid var(--cc-line-strong); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); }
+.template-search .facet-filters__sort { color: var(--cc-ivory); background: transparent; }
+.template-search .active-facets__button-inner { color: var(--cc-ivory); border: 1px solid var(--cc-line-strong); box-shadow: none; }
+.template-search .active-facets__button:hover .active-facets__button-inner { border-color: var(--cc-candle); color: var(--cc-candle); }
+/* results grid: same width, gap and columns as the Shop book grid */
+.template-search .template-search__results .product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  max-width: 112rem;
+  margin: 0 auto;
+}
+@media screen and (min-width: 750px) {
+  .template-search .template-search__results .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; }
+}
+.template-search .template-search__results .product-grid > .grid__item { width: auto; max-width: none; }
+.template-search .facets-container,
+.template-search .facets-vertical-sort { max-width: 112rem; margin-left: auto; margin-right: auto; }
+/* article / page results: text card in the book-card frame */
+.cc-search-card .cc-card__body { justify-content: center; min-height: 22rem; padding: 3.2rem 2.4rem; text-align: center; }
+.cc-search-card__meta { margin: 0; font-size: var(--cc-fs-small); color: var(--cc-silver); }
+.cc-search-card__text { margin: 0.4rem 0 0; font-size: var(--cc-fs-body-sm); line-height: 1.45; color: var(--cc-silver); }
+/* empty / no results */
+.template-search--empty .template-search__header p,
+.template-search .collection--empty .title { color: var(--cc-silver); font-size: var(--cc-fs-body); }
+.template-search .collection--empty .title a { color: var(--cc-candle); }

@@ -1,9 +1,19 @@
 {
   "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "title": "Search",
+        "tagline": "Find your next corrupted chapter.",
+        "show_breadcrumbs": true,
+        "overlay": 40,
+        "image": "shopify://shop_images/cc-banner-image-coming-soon.webp"
+      }
+    },
     "main": {
       "type": "main-search",
       "settings": {
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": false,
@@ -16,11 +26,13 @@
         "article_show_author": false,
         "columns_mobile": "2",
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "show_title": false
       }
     }
   },
   "order": [
+    "banner",
     "main"
   ]
 }
