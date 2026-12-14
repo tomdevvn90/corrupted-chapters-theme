@@ -1414,3 +1414,18 @@ cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
 @media screen and (min-width: 750px) {
   cart-items .cart-item > td { border-bottom: 1px solid var(--cc-line); }
 }
+
+/* Cart page vertical rhythm, same as the other sections (desktop 5.6rem top / 6.4rem bottom,
+   phones 4.8rem / 5.6rem). Items + totals read as one block: 4rem (phones 3.2rem) between them. */
+cart-items:not(.is-empty) { padding-top: 5.6rem !important; padding-bottom: 0 !important; }
+cart-items.is-empty { padding-top: 5.6rem; padding-bottom: 6.4rem; }
+cart-items .cart__items { padding-bottom: 0; }
+cart-items .cart__contents { margin-bottom: 0; }
+#main-cart-footer .cart__footer { padding-top: 4rem !important; padding-bottom: 6.4rem !important; }
+#main-cart-footer .cart__footer > :first-child { margin-top: 0; }
+@media screen and (max-width: 749px) {
+  cart-items:not(.is-empty) { padding-top: 4.8rem !important; }
+  cart-items.is-empty { padding-top: 4.8rem; padding-bottom: 5.6rem; }
+  #main-cart-footer .cart__footer { padding-top: 3.2rem !important; padding-bottom: 5.6rem !important; }
+  #main-cart-footer .cart__blocks { margin-top: 3.2rem; }
+}
