@@ -356,7 +356,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.4rem;
-  max-width: 104rem;
+  max-width: 112rem; /* matches .cc-grid width */
   margin: 0 auto;
 }
 @media screen and (min-width: 750px) {
