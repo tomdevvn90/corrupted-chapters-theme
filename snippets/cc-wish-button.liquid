@@ -1,0 +1,16 @@
+{%- comment -%}
+  Corrupted Chapters – wishlist heart (toggle). assets/cc-wishlist.js saves the book in the
+  visitor's browser and keeps aria-pressed in sync; the label stays the same, the pressed state
+  tells screen readers whether the book is saved.
+
+  Accepts:
+  - product {Object}: the book (required)
+  - class {String}: extra classes for placement (e.g. 'cc-product__wish' or 'cc-card__wish')
+
+  Usage:
+  {% render 'cc-wish-button', product: product, class: 'cc-card__wish' %}
+{%- endcomment -%}
+<button type="button" class="cc-wish {{ class }}" data-cc-wish="{{ product.handle }}" aria-pressed="false">
+  <span class="visually-hidden">{{ 'books.wishlist_save' | t }}: {{ product.title | escape }}</span>
+  <svg class="cc-wish__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.6l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</button>
