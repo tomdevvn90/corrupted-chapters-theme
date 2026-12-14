@@ -1183,7 +1183,7 @@ cart-drawer .totals__total { font-family: var(--cc-font-heading); font-size: var
 cart-drawer .totals__total-value { font-family: var(--cc-font-heading); font-size: var(--cc-fs-h5); color: var(--cc-ivory); white-space: nowrap; }
 cart-drawer .tax-note { color: var(--cc-silver); font-size: var(--cc-fs-small); }
 cart-drawer .tax-note a { color: var(--cc-candle); }
-cart-drawer .cart__ctas { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 1.6rem; } /* Dawn lays the CTAs out in a row */
+cart-drawer .cart__ctas { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 1.6rem; } /* Dawn lays the CTAs out in a row; stack Check out + View cart */
 cart-drawer .cart__checkout-button[disabled] { opacity: 0.5; pointer-events: none; }
 /* empty drawer */
 cart-drawer .cart__empty-text { font-family: var(--cc-font-heading); font-weight: 400; letter-spacing: var(--cc-track); text-transform: uppercase; color: var(--cc-ivory); }
