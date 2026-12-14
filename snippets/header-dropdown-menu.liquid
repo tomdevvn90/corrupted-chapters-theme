@@ -14,9 +14,11 @@
         {%- if link.links != blank -%}
           <header-menu>
             <details id="Details-HeaderMenu-{{ forloop.index }}">
+              {%- comment -%} cc: data-cc-href lets a mouse click on the top-level title open the parent link's page (set in Navigation); hover still opens the dropdown {%- endcomment -%}
               <summary
                 id="HeaderMenu-{{ link.handle }}"
                 class="header__menu-item list-menu__item link focus-inset"
+                {%- if link.url != blank and link.url != '#' %} data-cc-href="{{ link.url }}"{% endif %}
               >
                 <span
                   {%- if link.child_active %}

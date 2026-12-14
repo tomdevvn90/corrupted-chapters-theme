@@ -44,6 +44,13 @@
 
     // A click right after a hover-open would otherwise toggle the menu shut again.
     summary.addEventListener('click', (event) => {
+      // Mouse click on a title whose menu item has its own link (data-cc-href, e.g. SHOP ->
+      // /collections/shop): go to that page. Keyboard (event.detail === 0) and touch keep toggling.
+      if (canHover.matches && event.detail > 0 && summary.dataset.ccHref) {
+        event.preventDefault();
+        window.location.href = summary.dataset.ccHref;
+        return;
+      }
       if (openedByHover && details.open) {
         event.preventDefault();
         openedByHover = false;
