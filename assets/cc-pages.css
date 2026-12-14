@@ -1455,3 +1455,42 @@ cart-drawer-items .cart-item__image {
   object-fit: contain;
   object-position: 50% 0;
 }
+
+/* ---------- Mobile filter drawer (Search / collections): same look as the desktop filter bar ---------- */
+.mobile-facets .mobile-facets__main.gradient { background: var(--cc-surface); }
+/* filter rows: ruled, Cinzel caps like the site's labels */
+.mobile-facets .mobile-facets__details { border-bottom: 1px solid var(--cc-line); }
+.mobile-facets .mobile-facets__summary { padding: 0 2.4rem; min-height: 5.6rem; display: flex; align-items: center; }
+.mobile-facets .mobile-facets__summary > div:not(.mobile-facets__sort) { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.mobile-facets .mobile-facets__summary span:not(.svg-wrapper),
+.mobile-facets .mobile-facets__close-button,
+.mobile-facets .mobile-facets__sort label {
+  font-family: var(--cc-font-heading);
+  font-size: 1.4rem;
+  letter-spacing: var(--cc-track);
+  text-transform: uppercase;
+}
+/* submenu header (back arrow + filter name) */
+.mobile-facets .mobile-facets__close-button { color: var(--cc-ivory); padding: 1.6rem 2.4rem; width: 100%; border-bottom: 1px solid var(--cc-line); text-decoration: none; }
+.mobile-facets .mobile-facets__close-button:hover { color: var(--cc-candle); }
+/* options: roomier rows, checkboxes ruled like the fields, ticked in candle */
+.mobile-facets .mobile-facets__item { padding: 0; }
+.mobile-facets .mobile-facets__label { padding: 1.2rem 2.4rem; font-size: var(--cc-fs-body-sm); }
+.mobile-facets .mobile-facets__label:hover { color: var(--cc-candle); }
+.mobile-facets .mobile-facets__label > svg { border-color: var(--cc-line-strong); background: transparent; }
+.mobile-facets .mobile-facets__checkbox:checked + .mobile-facets__highlight + svg,
+.mobile-facets .mobile-facets__label .icon-checkmark { color: var(--cc-candle); }
+.mobile-facets .mobile-facets__highlight { background: transparent; }
+/* price inputs inside the submenu */
+.mobile-facets .mobile-facets__submenu .facets__price { padding: 2rem 2.4rem; }
+/* sort: label on top, select framed like the desktop sort */
+.mobile-facets .mobile-facets__sort { text-align: left; display: flex; flex-direction: column; align-items: stretch; gap: 1rem; width: 100%; padding: 2rem 0; }
+.mobile-facets .mobile-facets__sort label { color: var(--cc-ivory); }
+.mobile-facets .mobile-facets__sort .select { width: 100%; border: 1px solid var(--cc-line-strong); transition: border-color var(--cc-hover); }
+.mobile-facets .mobile-facets__sort .select:focus-within { border-color: var(--cc-candle); }
+.mobile-facets .mobile-facets__sort .select::before,
+.mobile-facets .mobile-facets__sort .select::after { display: none; }
+.mobile-facets .mobile-facets__sort .select__select { width: 100%; margin: 0; height: 4.4rem; padding: 0 3.6rem 0 1.4rem; font-size: var(--cc-fs-body-sm); box-shadow: none; outline: none; }
+.mobile-facets .mobile-facets__sort .select__select option { background: var(--cc-surface); color: var(--cc-ivory); }
+.mobile-facets .mobile-facets__sort .select .svg-wrapper { right: 1.4rem; }
+.mobile-facets .mobile-facets__footer { background: var(--cc-surface); border-top: 1px solid var(--cc-line); }
