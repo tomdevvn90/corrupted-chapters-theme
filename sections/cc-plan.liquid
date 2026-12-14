@@ -45,7 +45,7 @@
   /* Subscriptions page – runs once however many plan rows the page has.
      1. Menu links such as /pages/subscriptions#horror show only that plan (the other plan rows are hidden);
         the page without a plan hash shows every plan; #waitlist keeps whatever is showing.
-     2. A plan's Subscribe button ticks its genre in the waitlist form (interest-<anchor>) before jumping there. */
+     2. A plan's Subscribe button ticks only its genre in the waitlist form (interest-<anchor>), unticking the others, before jumping there. */
   (function () {
     if (window.__ccPlanInit) return;
     window.__ccPlanInit = true;
@@ -75,8 +75,11 @@
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-cc-pick]');
       if (!btn) return;
-      var box = document.querySelector('[data-cc-interest][value="' + btn.getAttribute('data-cc-pick') + '"]');
-      if (box) box.checked = true;
+      var pick = btn.getAttribute('data-cc-pick');
+      // Tick only this plan's genre: clear any genre picked by an earlier Subscribe click.
+      document.querySelectorAll('[data-cc-interest]').forEach(function (box) {
+        box.checked = box.value === pick;
+      });
     });
   })();
 </script>
