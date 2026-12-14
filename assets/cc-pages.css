@@ -854,7 +854,7 @@
 /* Mobile: a lone last card in a 2-column grid sits centred (Upcoming releases strip, per mobile mockup).
    Skipped on filterable grids, where hidden cards would make the "last" card wrong. */
 @media screen and (max-width: 749px) {
-  .cc-grid-section:not(:has(.cc-filter)):not(.cc-related) .cc-grid:not(.cc-grid--4) > .cc-grid__item:last-child:nth-child(odd) {
+  .cc-grid-section:not(:has(.cc-filter)):not(.cc-related):not(.cc-cart-suggest) .cc-grid:not(.cc-grid--4) > .cc-grid__item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 0.8rem);
@@ -1085,3 +1085,7 @@ cart-items .cart-item__quantity-wrapper { align-items: center; }
 cart-items,
 #main-cart-footer { --cc-line: rgba(184, 184, 184, 0.35); }
 cart-items .cart__items { border-bottom: 1px solid var(--cc-line); }
+/* cart book rows: one card per row on phones (same as the Wishlist grid) */
+@media screen and (max-width: 749px) {
+  .cc-cart-suggest .cc-grid { grid-template-columns: minmax(0, 1fr); }
+}
