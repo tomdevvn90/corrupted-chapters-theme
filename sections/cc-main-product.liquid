@@ -19,13 +19,10 @@
   if product.tags contains 'pre-order' or product.tags contains 'Pre-order'
     assign is_preorder = true
   endif
+  # Gallery = the product's own images (Products → Media). Placeholder shots are real media
+  # files the client deletes or replaces in admin; nothing is generated here.
   assign images = product.media | where: 'media_type', 'image'
-  # Until real interior shots arrive, pad the gallery with "image coming soon" slides
-  assign placeholder_count = 0
-  if images.size > 0 and section.settings.placeholder_images > images.size
-    assign placeholder_count = section.settings.placeholder_images | minus: images.size
-  endif
-  assign gallery_size = images.size | plus: placeholder_count
+  assign gallery_size = images.size
 -%}
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
@@ -48,18 +45,11 @@
                 {%- endif -%}
               </div>
             {%- endfor -%}
-          {%- else -%}
-            <div class="cc-product__slide"><span class="cc-book__placeholder">{{ product.title | escape }}</span></div>
-          {%- endif -%}
-          {%- if placeholder_count > 0 -%}
-            {%- for i in (1..placeholder_count) -%}
-              <div class="cc-product__slide" data-index="{{ images.size | plus: forloop.index0 }}" hidden>
-                <div class="cc-product__ph">
-                  {%- render 'cc-submark', class: 'cc-product__ph-mark' -%}
-                  <span class="cc-product__ph-text">Image coming soon</span>
-                </div>
-              </div>
-            {%- endfor -%}
+          {%- elsif settings.cc_product_placeholder != blank -%}
+            {%- comment -%} No images yet: the placeholder picked in Theme settings → Product placeholder {%- endcomment -%}
+            <div class="cc-product__slide">
+              {{ settings.cc_product_placeholder | image_url: width: 1600 | image_tag: class: 'cc-product__zoomable', loading: 'eager', sizes: '(min-width: 990px) 440px, 90vw', widths: '400, 600, 900, 1200, 1600', alt: product.title }}
+            </div>
           {%- endif -%}
           {%- if gallery_size > 1 -%}
             <button type="button" class="cc-product__nav cc-product__nav--prev" data-cc-prev aria-label="Previous image"><svg viewBox="0 0 14 26" aria-hidden="true" focusable="false"><path d="M12 1 2 13l10 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
@@ -79,17 +69,6 @@
                 </button>
               </li>
             {%- endfor -%}
-            {%- if placeholder_count > 0 -%}
-              {%- for i in (1..placeholder_count) -%}
-                {%- assign ph_index = images.size | plus: forloop.index0 -%}
-                <li>
-                  <button type="button" class="cc-product__thumb cc-product__thumb--ph" data-index="{{ ph_index }}" aria-pressed="false">
-                    <span class="visually-hidden">Show image {{ ph_index | plus: 1 }} of {{ gallery_size }} (coming soon)</span>
-                    {%- render 'cc-submark', class: 'cc-product__ph-mark' -%}
-                  </button>
-                </li>
-              {%- endfor -%}
-            {%- endif -%}
           </ul>
           <button type="button" class="cc-product__thumbs-nav cc-product__thumbs-nav--next" data-cc-thumbs-next aria-label="Scroll thumbnails right" hidden><svg viewBox="0 0 14 26" aria-hidden="true" focusable="false"><path d="M2 1l10 12L2 25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>
           </div>
@@ -106,7 +85,7 @@
               <s class="cc-product__compare"><span class="visually-hidden">Regular price</span> {{ variant.compare_at_price | money }}</s>
             {%- endif -%}
           {%- else -%}
-            Coming soon
+            {{ 'books.coming_soon' | t }}
           {%- endif -%}
         </p>
         {%- assign book_format = product.metafields.custom.format.value -%}
@@ -121,7 +100,7 @@
           </p>
         {%- endif -%}
         {%- if product.metafields.custom.author != blank -%}
-          <p class="cc-product__author cc-italic">Written by {{ product.metafields.custom.author | escape }}</p>
+          <p class="cc-product__author cc-italic">{{ 'books.written_by' | t: author: product.metafields.custom.author }}</p>
         {%- endif -%}
         <div class="cc-product__blurb">
           {%- if product.metafields.custom.tagline != blank -%}
@@ -164,8 +143,8 @@
 
               <button type="submit" name="add" class="cc-product__add" {% unless product.available %}disabled aria-disabled="true"{% endunless %}>
                 <span>
-                  {%- if product.available == false -%}Coming soon
-                  {%- elsif is_preorder -%}Pre-order
+                  {%- if product.available == false -%}{{ 'books.coming_soon' | t }}
+                  {%- elsif is_preorder -%}{{ 'books.pre_order' | t }}
                   {%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
                 </span>
                 {%- render 'loading-spinner' -%}
@@ -185,13 +164,13 @@
         <div class="cc-accordion">
           {%- if product.description != blank -%}
             <details class="cc-accordion__item">
-              <summary class="cc-accordion__summary">Description</summary>
+              <summary class="cc-accordion__summary">{{ 'books.description' | t }}</summary>
               <div class="cc-accordion__body"><div class="cc-accordion__inner rte">{{ product.description }}</div></div>
             </details>
           {%- endif -%}
           {%- if product.metafields.custom.edition_details != blank -%}
             <details class="cc-accordion__item">
-              <summary class="cc-accordion__summary">Edition details</summary>
+              <summary class="cc-accordion__summary">{{ 'books.edition_details' | t }}</summary>
               <div class="cc-accordion__body"><div class="cc-accordion__inner rte">{{ product.metafields.custom.edition_details | metafield_tag }}</div></div>
             </details>
           {%- endif -%}
@@ -382,7 +361,6 @@
   "settings": [
     { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "default": "Shop" },
     { "type": "url", "id": "parent_link", "label": "Breadcrumb parent link" },
-    { "type": "range", "id": "placeholder_images", "label": "Gallery size with placeholders", "min": 0, "max": 12, "step": 1, "default": 0, "info": "Books with fewer images get 'Image coming soon' slides up to this number. 0 turns it off." },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true, "info": "Layout only until a wishlist app is installed." },
     { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Shipping & returns" },
     { "type": "richtext", "id": "shipping_text", "label": "Shipping & returns text", "default": "<p>Orders ship from Australia. Pre-orders ship together once the edition is released. See our Shipping Policy for delivery times and returns.</p>" }

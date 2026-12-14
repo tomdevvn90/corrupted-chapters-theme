@@ -40,7 +40,7 @@
             <div class="cc-filter__group" role="group" aria-label="{{ section.settings.filter_label | escape }}">
               <p class="cc-filter__label" aria-hidden="true">{{ section.settings.filter_label | escape }}</p>
               <div class="cc-filter__buttons">
-                <button type="button" class="cc-filter__btn" data-genre="all" aria-pressed="true">All genres</button>
+                <button type="button" class="cc-filter__btn" data-genre="all" aria-pressed="true">{{ 'books.all_genres' | t }}</button>
                 {%- for g in genres -%}
                   {%- if g != blank -%}
                     <button type="button" class="cc-filter__btn" data-genre="{{ g | handleize }}" aria-pressed="false">{{ g | escape }}</button>
@@ -48,7 +48,7 @@
                 {%- endfor -%}
               </div>
             </div>
-            <p class="cc-filter__count" aria-live="polite"><span data-cc-count>{{ source.products.size }}</span> {% if source.products.size == 1 %}book{% else %}books{% endif %}</p>
+            <p class="cc-filter__count" aria-live="polite" data-one="{{ 'books.book_singular' | t | escape }}" data-other="{{ 'books.book_plural' | t | escape }}"><span data-cc-count>{{ source.products.size }}</span> {% if source.products.size == 1 %}{{ 'books.book_singular' | t }}{% else %}{{ 'books.book_plural' | t }}{% endif %}</p>
           </div>
         {%- endif -%}
 
@@ -95,7 +95,7 @@
             item.hidden = !match;
             if (match) shown++;
           });
-          if (countLabel) countLabel.innerHTML = '<span data-cc-count>' + shown + '</span> ' + (shown === 1 ? 'book' : 'books');
+          if (countLabel) countLabel.innerHTML = '<span data-cc-count>' + shown + '</span> ' + (shown === 1 ? countLabel.dataset.one : countLabel.dataset.other);
         });
       });
     })();

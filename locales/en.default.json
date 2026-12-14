@@ -278,7 +278,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -532,5 +531,16 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "books": {
+    "home": "Home",
+    "coming_soon": "Coming soon",
+    "pre_order": "Pre-order",
+    "written_by": "Written by {{ author }}",
+    "description": "Description",
+    "edition_details": "Edition details",
+    "all_genres": "All genres",
+    "book_singular": "book",
+    "book_plural": "books"
   }
 }

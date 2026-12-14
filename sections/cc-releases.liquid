@@ -9,8 +9,6 @@
     <div class="cc-media-cover cc-only-desktop">
       {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '1100, 1500, 2000, 3000', alt: '' }}
     </div>
-  {%- else -%}
-    <div class="cc-media-cover cc-only-desktop">{% render 'cc-bg-default', name: 'releases' %}</div>
   {%- endif -%}
   {%- comment -%} Portrait artwork for phones; the desktop image is hidden below 750px when this is set {%- endcomment -%}
   {%- if section.settings.image_mobile != blank -%}
@@ -37,11 +35,11 @@
         {%- for product in collection.products limit: section.settings.limit -%}
           <li class="cc-book">
             <a href="{{ product.url }}" class="cc-book__link">
-              <div class="cc-book__cover{% if product.featured_image %} cc-book__cover--art{% endif %}">
+              <div class="cc-book__cover cc-book__cover--art">
                 {%- if product.featured_media -%}
                   {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 500, 800', alt: product.featured_media.alt | default: product.title | escape }}
-                {%- else -%}
-                  <div class="cc-book__placeholder"><span>{{ product.title | escape }}</span></div>
+                {%- elsif settings.cc_product_placeholder != blank -%}
+                  {{ settings.cc_product_placeholder | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 500, 800', alt: product.title | escape }}
                 {%- endif -%}
               </div>
               <p class="cc-book__title cc-title">{{ product.title | escape }}</p>
@@ -55,11 +53,11 @@
         {%- for block in section.blocks -%}
           <li class="cc-book" {{ block.shopify_attributes }}>
             <a href="{{ block.settings.link | default: '#' }}" class="cc-book__link">
-              <div class="cc-book__cover{% if block.settings.image != blank %} cc-book__cover--art{% endif %}">
+              <div class="cc-book__cover cc-book__cover--art">
                 {%- if block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 500, 800', alt: block.settings.title | escape }}
-                {%- else -%}
-                  <div class="cc-book__placeholder"><span>{{ block.settings.title | escape }}</span></div>
+                {%- elsif settings.cc_product_placeholder != blank -%}
+                  {{ settings.cc_product_placeholder | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 500, 800', alt: block.settings.title | escape }}
                 {%- endif -%}
               </div>
               <p class="cc-book__title cc-title">{{ block.settings.title | escape }}</p>

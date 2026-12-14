@@ -1466,5 +1466,20 @@
         "label": "t:settings_schema.customer_accounts.settings.customer_account_menu.label"
       }
     ]
+  },
+  {
+    "name": "Placeholder images",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown for a book that has no images yet (product cards, Upcoming releases and the product page). Product pages with some images only show that book's own Media; add or remove placeholder shots there."
+      },
+      {
+        "type": "image_picker",
+        "id": "cc_product_placeholder",
+        "label": "Book placeholder image",
+        "info": "Portrait 2:3, e.g. cc-product-image-coming-soon.webp from Content → Files."
+      }
+    ]
   }
 ]

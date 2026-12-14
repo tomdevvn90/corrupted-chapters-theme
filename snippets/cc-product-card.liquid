@@ -32,8 +32,8 @@
   <a class="cc-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if product.featured_media -%}
       {{ product.featured_media | image_url: width: 700 | image_tag: loading: img_loading, sizes: '(min-width: 990px) 280px, 45vw', widths: '300, 450, 700', alt: '' }}
-    {%- else -%}
-      <span class="cc-book__placeholder cc-card__placeholder">{{ product.title | escape }}</span>
+    {%- elsif settings.cc_product_placeholder != blank -%}
+      {{ settings.cc_product_placeholder | image_url: width: 700 | image_tag: loading: img_loading, sizes: '(min-width: 990px) 280px, 45vw', widths: '300, 450, 700', alt: '' }}
     {%- endif -%}
   </a>
   <div class="cc-card__body">
@@ -43,11 +43,11 @@
     {%- case action -%}
       {%- when 'status' -%}
         {%- if product.available and is_preorder -%}
-          <p class="cc-card__status">Pre-order</p>
+          <p class="cc-card__status">{{ 'books.pre_order' | t }}</p>
         {%- elsif product.available -%}
           <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
         {%- else -%}
-          <p class="cc-card__status">Coming soon</p>
+          <p class="cc-card__status">{{ 'books.coming_soon' | t }}</p>
         {%- endif -%}
 
       {%- when 'preorder' -%}
@@ -60,12 +60,12 @@
           {%- form 'product', product, class: 'cc-card__form' -%}
             <input type="hidden" name="id" value="{{ variant.id }}">
             <button type="submit" class="cc-btn cc-btn--solid cc-btn--small">
-              {%- if is_preorder -%}Pre-order{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+              {%- if is_preorder -%}{{ 'books.pre_order' | t }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
               <span class="visually-hidden">: {{ product.title | escape }}</span>
             </button>
           {%- endform -%}
         {%- else -%}
-          <p class="cc-card__status">Coming soon</p>
+          <p class="cc-card__status">{{ 'books.coming_soon' | t }}</p>
         {%- endif -%}
 
       {%- when 'price' -%}
@@ -75,7 +75,7 @@
         {%- if product.available -%}
           <p class="cc-card__price">{{ cart.currency.iso_code }} {{ product.price | money }}</p>
         {%- else -%}
-          <p class="cc-card__status">Coming soon</p>
+          <p class="cc-card__status">{{ 'books.coming_soon' | t }}</p>
         {%- endif -%}
         <p class="cc-card__more" aria-hidden="true">View book</p>
     {%- endcase -%}
