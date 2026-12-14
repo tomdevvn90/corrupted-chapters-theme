@@ -1386,3 +1386,12 @@ cart-drawer .cart__login-paragraph a { color: var(--cc-candle); }
 .template-search .facets__form .facet-filters { align-self: center; }
 .template-search .facets-container { margin-bottom: 2.4rem; }
 .template-search .facet-filters__field .select .svg-wrapper { right: 1.4rem; }
+/* sort select: no Dawn focus ring/shadow; focus shows as the candle frame, same as the open filter buttons */
+.template-search .facet-filters__sort:focus,
+.template-search .facet-filters__sort:focus-visible { outline: none; box-shadow: none; }
+.template-search .facet-filters__field .select:focus-within { border-color: var(--cc-candle); box-shadow: none; outline: none; }
+.template-search .facet-filters__field .select:focus-within .facet-filters__sort,
+.template-search .facet-filters__field .select:focus-within .svg-wrapper { color: var(--cc-candle); }
+.template-search .facets__summary:focus,
+.template-search .facets__summary:focus-visible { outline: none; box-shadow: none; }
+.template-search .facets__summary:focus-visible { color: var(--cc-candle); border-color: var(--cc-candle); }
