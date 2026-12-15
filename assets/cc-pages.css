@@ -1572,3 +1572,92 @@ shopify-account::part(dialog) {
   border: 1px solid var(--cc-line-strong);
   box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.6);
 }
+
+/* ---------- About Us page (cc-about-story) ----------
+   Mobile first: artwork as a picture above the copy, vision frame stacked.
+   From 990px the artwork becomes the story's backdrop with the copy over its dark right half. */
+.cc-about { text-align: left; padding-bottom: 5.6rem; }
+.cc-about__story { position: relative; }
+.cc-about__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.cc-about__media img { width: 100%; height: 100%; object-fit: cover; object-position: 15% 50%; display: block; }
+/* soft fade from the artwork into the copy below it */
+.cc-about__media::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 35%;
+  background: linear-gradient(to bottom, rgba(8, 8, 8, 0), var(--cc-black));
+  pointer-events: none;
+}
+.cc-about__story-inner { position: relative; margin-top: -2.4rem; padding-top: 0; padding-bottom: 3.2rem; }
+.cc-about__heading { font-size: var(--cc-fs-h3); line-height: 1.12; }
+.cc-about .cc-divider { margin: 1.2rem auto 1.8rem; }
+.cc-about__text,
+.cc-about__vision-text { font-size: var(--cc-fs-body); line-height: 1.45; }
+.cc-about__text p,
+.cc-about__vision-text p { margin: 0 0 1.2rem; }
+.cc-about__text p:last-child,
+.cc-about__vision-text p:last-child { margin-bottom: 0; }
+
+/* Our vision: double rule (border + inset ::before) with a flourish in each corner */
+.cc-about__frame {
+  position: relative;
+  display: grid;
+  gap: 1.6rem;
+  justify-items: center;
+  padding: 4rem 2.4rem 3.6rem;
+  border: 1px solid var(--cc-line-strong);
+}
+.cc-about__frame::before {
+  content: ''; position: absolute; inset: 5px;
+  border: 1px solid rgba(184, 184, 184, 0.25);
+  pointer-events: none;
+}
+.cc-about__corner {
+  position: absolute; width: 4.4rem; height: 4.4rem;
+  color: var(--cc-silver);
+  background: var(--cc-black);
+}
+.cc-about__corner--1 { top: -1px; left: -1px; }
+.cc-about__corner--2 { top: -1px; right: -1px; transform: scaleX(-1); }
+.cc-about__corner--3 { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.cc-about__corner--4 { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+.cc-about__vision-heading { font-size: var(--cc-fs-h2); line-height: 1.1; text-align: center; }
+/* short horizontal rule with a centred star on mobile; turns vertical beside the title on desktop */
+.cc-about__vision-rule {
+  position: relative; display: block; width: 14rem; height: 1px;
+  background: var(--cc-silver);
+}
+.cc-about__vision-rule::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 0.8rem; height: 0.8rem; background: var(--cc-silver);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Closing line: italic between two rules */
+.cc-about__tagline {
+  display: flex; align-items: center; justify-content: center; gap: 1.6rem;
+  margin: 3.6rem auto 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.2; text-align: center;
+}
+.cc-about__tagline-rule { flex: 0 1 12rem; height: 1px; background: var(--cc-line-strong); }
+.cc-section:has(.cc-about) + .cc-section .cc-collective { border-top: 1px solid var(--cc-line-strong); }
+
+@media screen and (max-width: 749px) {
+  .cc-about__tagline-rule { flex-basis: 2.4rem; }
+}
+
+@media screen and (min-width: 990px) {
+  .cc-about { padding-bottom: 6.4rem; }
+  .cc-about__media { position: absolute; inset: 0; aspect-ratio: auto; z-index: 0; }
+  .cc-about__media img { object-position: 0 50%; }
+  .cc-about__media::after { height: 30%; }
+  .cc-about__story-inner { margin-top: 0; padding-top: 4.8rem; padding-bottom: 4.8rem; }
+  .cc-about__content { width: 52%; margin-left: auto; }
+  .cc-about .cc-divider { margin-left: 0; }
+
+  .cc-about__vision { position: relative; margin-top: 0.8rem; }
+  .cc-about__frame {
+    grid-template-columns: minmax(18rem, 26%) auto 1fr;
+    align-items: center; justify-items: stretch;
+    gap: 0 4rem; padding: 3.2rem 5.6rem;
+  }
+  .cc-about__vision-rule { width: 1px; height: 100%; min-height: 9rem; }
+}

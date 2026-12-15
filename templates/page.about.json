@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "title": "About us",
+        "show_breadcrumbs": true,
+        "overlay": 40,
+        "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
+        "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp"
+      }
+    },
+    "story": {
+      "type": "cc-about-story",
+      "settings": {
+        "image": "shopify://shop_images/cc-bg-about-story.webp",
+        "heading": "The story behind\nCorrupted Chapters",
+        "text": "<p>Corrupted Chapters was born from my love of dark romance, horror, and beautifully crafted special edition books.</p><p>As an Australian collector, I found myself captivated by the stunning editions offered overseas, particularly their exclusive NSFW artwork, intricate designs, and beautifully detailed hardcovers. Unfortunately, the excessive international shipping costs often made collecting these editions an expensive luxury.</p><p>I also noticed something missing closer to home: horror special editions. While dark romance was becoming increasingly popular, Australian horror collectors had very limited options. I wanted to help change that.</p><p>So, I took a leap of faith, and Corrupted Chapters was born.</p>",
+        "vision_heading": "Our\nvision",
+        "vision_text": "<p>Our vision is to create bold, unapologetic special editions that celebrate the darker side of literature. From morally grey characters and forbidden desires to twisted tales and terrifying nightmares, we believe every story deserves artwork and designs as unforgettable as the words within.</p><p>We're passionate about collaborating with talented authors and artists to create collectible editions that push creative boundaries, while making them more accessible to Australian readers. Because some stories deserve more than just a place on your bookshelf.</p>",
+        "tagline": "They deserve to be beautifully corrupted."
+      }
+    },
+    "waitlist": {
+      "type": "cc-collective",
+      "blocks": {
+        "i1": { "type": "interest", "settings": { "label": "Horror" } },
+        "i2": { "type": "interest", "settings": { "label": "Dark Romance" } }
+      },
+      "block_order": ["i1", "i2"],
+      "settings": {
+        "plain": true,
+        "overlay": 0,
+        "heading_kicker": "",
+        "heading": "Join the waitlist",
+        "text": "<p>Be the first to know about new releases, special editions and exclusive updates.</p>",
+        "placeholder": "Enter your email address",
+        "button_label": "Join the waitlist",
+        "interests_label": "I'm most interested in:",
+        "success": "You're on the list. Watch your inbox.",
+        "base_tag": "newsletter",
+        "anchor": "join",
+        "mobile_offset": 0
+      }
+    }
+  },
+  "order": ["banner", "story", "waitlist"]
+}

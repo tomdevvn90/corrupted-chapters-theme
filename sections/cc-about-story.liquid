@@ -1,0 +1,93 @@
+{%- comment -%}
+  Corrupted Chapters – About Us story (Kate's "Gothic About Page" mockup).
+  Three parts in one section so they share the dark backdrop:
+    1. Story: artwork on the left (books, lily, candle), heading + copy on the right.
+       On mobile the artwork sits above the copy as its own picture.
+    2. Our vision: a double-ruled frame with corner flourishes, title left, copy right (stacked on mobile).
+    3. Closing tagline between two rules.
+  All copy and the artwork are edited in the theme editor; nothing is hard-coded.
+{%- endcomment -%}
+<section
+  id="cc-about-{{ section.id }}"
+  class="cc-about cc-dark"
+  aria-labelledby="cc-about-heading-{{ section.id }}"
+>
+  <div class="cc-about__story">
+    {%- if section.settings.image != blank -%}
+      <div class="cc-about__media">
+        {%- if section.settings.image_mobile != blank -%}
+          {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: class: 'cc-about__img cc-only-mobile', loading: 'lazy', sizes: '100vw', widths: '600, 900, 1200', alt: section.settings.image_mobile.alt | default: '' }}
+          {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'cc-about__img cc-only-desktop', loading: 'lazy', sizes: '100vw', widths: '1100, 1500, 2000, 2400', alt: section.settings.image.alt | default: '' }}
+        {%- else -%}
+          {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'cc-about__img', loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', alt: section.settings.image.alt | default: '' }}
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="cc-about__media cc-placeholder-bg cc-placeholder-bg--books" aria-hidden="true"></div>
+    {%- endif -%}
+
+    <div class="cc-about__story-inner page-width">
+      <div class="cc-about__content">
+        {%- if section.settings.heading != blank -%}
+          <h2 id="cc-about-heading-{{ section.id }}" class="cc-about__heading cc-title">{{ section.settings.heading | escape | newline_to_br }}</h2>
+          {%- render 'cc-ornament', style: 'divider' -%}
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="cc-about__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.vision_heading != blank or section.settings.vision_text != blank -%}
+    <div class="cc-about__vision page-width">
+      <div class="cc-about__frame">
+        {%- comment -%} Four identical flourishes, mirrored into each corner with CSS. {%- endcomment -%}
+        {%- for corner in (1..4) -%}
+          <svg class="cc-about__corner cc-about__corner--{{ forloop.index }}" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path d="M1 39V12C1 6 6 1 12 1h27" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M6 39V15c0-5 4-9 9-9h24" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <path d="M11 11c4-1 7 1 7 4s-3 4-5 3c-2-1-1-3 0-3" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M18 9l1.4 2.6L22 13l-2.6 1.4L18 17l-1.4-2.6L14 13l2.6-1.4z" fill="currentColor"/>
+          </svg>
+        {%- endfor -%}
+
+        {%- if section.settings.vision_heading != blank -%}
+          <h2 class="cc-about__vision-heading cc-title">{{ section.settings.vision_heading | escape | newline_to_br }}</h2>
+          <span class="cc-about__vision-rule" aria-hidden="true"></span>
+        {%- endif -%}
+        {%- if section.settings.vision_text != blank -%}
+          <div class="cc-about__vision-text">{{ section.settings.vision_text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.tagline != blank -%}
+    <p class="cc-about__tagline cc-italic page-width">
+      <span class="cc-about__tagline-rule" aria-hidden="true"></span>
+      <span class="cc-about__tagline-text">{{ section.settings.tagline | escape }}</span>
+      <span class="cc-about__tagline-rule" aria-hidden="true"></span>
+    </p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "CC – About story",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Artwork", "info": "Wide image with the subject on the left and dark space on the right for the copy (about 2170 × 725 px)." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Artwork (mobile)", "info": "Optional. Without it, mobile shows the left part of the artwork above the copy." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "The story behind\nCorrupted Chapters" },
+    { "type": "richtext", "id": "text", "label": "Story text" },
+    { "type": "header", "content": "Our vision" },
+    { "type": "textarea", "id": "vision_heading", "label": "Heading", "default": "Our\nvision" },
+    { "type": "richtext", "id": "vision_text", "label": "Text" },
+    { "type": "header", "content": "Closing line" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "They deserve to be beautifully corrupted." }
+  ],
+  "presets": [{ "name": "CC – About story" }]
+}
+{% endschema %}
