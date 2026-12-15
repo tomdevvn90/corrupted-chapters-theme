@@ -1596,40 +1596,46 @@ shopify-account::part(dialog) {
 .cc-about__text p:last-child,
 .cc-about__vision-text p:last-child { margin-bottom: 0; }
 
-/* Our vision: double rule (border + inset ::before) with a flourish in each corner */
+/* Our vision: warm ivory double rule (border + inset ::before, 4px apart) with a flourish in each corner */
+.cc-about { --cc-about-rule: rgba(222, 211, 194, 0.85); }
 .cc-about__frame {
   position: relative;
   display: grid;
   gap: 1.6rem;
   justify-items: center;
-  padding: 4rem 2.4rem 3.6rem;
-  border: 1px solid var(--cc-line-strong);
-}
-.cc-about__frame::before {
-  content: ''; position: absolute; inset: 5px;
-  border: 1px solid rgba(184, 184, 184, 0.25);
-  pointer-events: none;
-}
-.cc-about__corner {
-  position: absolute; width: 4.4rem; height: 4.4rem;
-  color: var(--cc-silver);
+  padding: 4.4rem 2.8rem 4rem;
+  border: 1px solid var(--cc-about-rule);
   background: var(--cc-black);
 }
+.cc-about__frame::before {
+  content: ''; position: absolute; inset: 4px;
+  border: 1px solid var(--cc-about-rule);
+  pointer-events: none;
+}
+/* fixed px size so the svg rules line up with the CSS rules */
+.cc-about__corner {
+  position: absolute; z-index: 1; width: 64px; height: 64px;
+  color: var(--cc-about-rule);
+  overflow: visible;
+}
+.cc-about__corner-mask { fill: var(--cc-black); }
 .cc-about__corner--1 { top: -1px; left: -1px; }
 .cc-about__corner--2 { top: -1px; right: -1px; transform: scaleX(-1); }
 .cc-about__corner--3 { bottom: -1px; left: -1px; transform: scaleY(-1); }
 .cc-about__corner--4 { bottom: -1px; right: -1px; transform: scale(-1, -1); }
 .cc-about__vision-heading { font-size: var(--cc-fs-h2); line-height: 1.1; text-align: center; }
-/* short horizontal rule with a centred star on mobile; turns vertical beside the title on desktop */
+/* Divider: hairline fading out at both ends with a concave four-point star in the middle.
+   Horizontal under the title on mobile; vertical beside it on desktop. */
 .cc-about__vision-rule {
-  position: relative; display: block; width: 14rem; height: 1px;
-  background: var(--cc-silver);
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 16rem; height: 2rem;
+  color: var(--cc-ivory);
 }
-.cc-about__vision-rule::after {
-  content: ''; position: absolute; top: 50%; left: 50%;
-  width: 0.8rem; height: 0.8rem; background: var(--cc-silver);
-  transform: translate(-50%, -50%) rotate(45deg);
+.cc-about__vision-rule::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: linear-gradient(to right, transparent, var(--cc-about-rule) 25%, var(--cc-about-rule) 75%, transparent);
 }
+.cc-about__vision-star { position: relative; width: 1.6rem; height: 2rem; transform: rotate(90deg); }
 
 /* Closing line: italic between two rules */
 .cc-about__tagline {
@@ -1657,11 +1663,15 @@ shopify-account::part(dialog) {
   .cc-about .cc-divider { margin-left: 0; }
 
   .cc-about__vision { position: relative; margin-top: 0.8rem; }
-  .cc-about__frame { background: rgba(8, 8, 8, 0.88); }
   .cc-about__frame {
     grid-template-columns: minmax(18rem, 26%) auto 1fr;
     align-items: center; justify-items: stretch;
     gap: 0 4rem; padding: 3.2rem 5.6rem;
   }
-  .cc-about__vision-rule { width: 1px; height: 100%; min-height: 9rem; }
+  .cc-about__vision-rule { width: 2rem; height: 100%; min-height: 11rem; }
+  .cc-about__vision-rule::before {
+    left: 50%; right: auto; top: 0; bottom: 0; width: 1px; height: auto;
+    background: linear-gradient(to bottom, transparent, var(--cc-about-rule) 18%, var(--cc-about-rule) 82%, transparent);
+  }
+  .cc-about__vision-star { transform: none; }
 }
