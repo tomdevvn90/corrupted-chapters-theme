@@ -168,7 +168,7 @@
         "text": "<p>A home for dark romance, horror, and beautifully crafted special edition books—for readers who are drawn to the intense, the twisted, and the extraordinary.</p>",
         "italic": true,
         "button_label": "About us",
-        "button_link": "/pages/about",
+        "button_link": "shopify://pages/about-us",
         "image": "shopify://shop_images/cc-bg-story-v3.webp",
         "image_desktop_only": false,
         "mobile_offset": 300,
