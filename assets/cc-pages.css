@@ -1646,14 +1646,18 @@ shopify-account::part(dialog) {
 
 @media screen and (min-width: 990px) {
   .cc-about { padding-bottom: 6.4rem; }
-  .cc-about__media { position: absolute; inset: 0; aspect-ratio: auto; z-index: 0; }
-  .cc-about__media img { object-position: 0 50%; }
-  .cc-about__media::after { height: 30%; }
-  .cc-about__story-inner { margin-top: 0; padding-top: 4.8rem; padding-bottom: 4.8rem; }
-  .cc-about__content { width: 52%; margin-left: auto; }
+  /* As in the mockup: the artwork runs full width from the top of the section at its own ratio,
+     behind the story and on under the vision frame, instead of being cropped to the story block. */
+  .cc-about__story { position: static; }
+  .cc-about__media { position: absolute; inset: 0 0 auto; aspect-ratio: 2170 / 725; z-index: 0; }
+  .cc-about__media img { object-position: 0 0; }
+  .cc-about__media::after { height: 25%; }
+  .cc-about__story-inner { margin-top: 0; padding-top: 2.8rem; padding-bottom: 3.2rem; }
+  .cc-about__content { width: 56%; margin-left: auto; }
   .cc-about .cc-divider { margin-left: 0; }
 
   .cc-about__vision { position: relative; margin-top: 0.8rem; }
+  .cc-about__frame { background: rgba(8, 8, 8, 0.88); }
   .cc-about__frame {
     grid-template-columns: minmax(18rem, 26%) auto 1fr;
     align-items: center; justify-items: stretch;
