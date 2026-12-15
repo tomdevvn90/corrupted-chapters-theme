@@ -1701,3 +1701,64 @@ shopify-account::part(dialog) {
   }
   .cc-about__vision-star { transform: none; }
 }
+
+/* ---------- Shopify policy pages (/policies/*) ----------
+   Content comes from Settings > Policies, so the markup is Shopify's own: style it to match the inner pages.
+   The title gets the site's heading divider (same svg as snippets/cc-ornament, drawn as a background). */
+.shopify-policy__container {
+  max-width: 82rem;
+  padding: 6.4rem 2rem 8rem;
+  color: var(--cc-ivory);
+}
+.shopify-policy__title { text-align: center; margin-bottom: 4rem; }
+.shopify-policy__title h1 {
+  font-family: var(--cc-font-heading);
+  font-size: var(--cc-fs-h1);
+  font-weight: 400;
+  letter-spacing: var(--cc-track);
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: inherit;
+  margin: 0;
+}
+.shopify-policy__title::after {
+  content: '';
+  display: block;
+  width: 200px; height: 18px;
+  margin: 1.6rem auto 0;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 20'%3E%3Cpath d='M0 10h94M126 10h94' stroke='rgb(222,211,194)' stroke-width='1'/%3E%3Cpath d='M110 1Q112.8 7.4 119 10 112.8 12.6 110 19 107.2 12.6 101 10 107.2 7.4 110 1z' fill='rgb(222,211,194)'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
+}
+.shopify-policy__body .rte { font-size: var(--cc-fs-body); line-height: 1.6; color: var(--cc-ivory); }
+.shopify-policy__body .rte p { margin: 0 0 1.2rem; }
+.shopify-policy__body .rte h2,
+.shopify-policy__body .rte h3 {
+  font-family: var(--cc-font-heading);
+  font-size: var(--cc-fs-h4);
+  font-weight: 400;
+  letter-spacing: var(--cc-track);
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: inherit;
+  margin: 4rem 0 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cc-line-strong);
+}
+.shopify-policy__body .rte ul { list-style: none; margin: 0 0 1.6rem; padding: 0; }
+.shopify-policy__body .rte li { position: relative; padding-left: 2.2rem; margin-bottom: 0.4rem; }
+/* small diamond bullet in the ornament colour */
+.shopify-policy__body .rte li::before {
+  content: ''; position: absolute; left: 0.4rem; top: 0.75em;
+  width: 0.6rem; height: 0.6rem;
+  background: var(--cc-ornament);
+  transform: rotate(45deg);
+}
+.shopify-policy__body .rte a { color: inherit; text-underline-offset: 0.2em; word-break: break-word; }
+.shopify-policy__body .rte a:hover { color: var(--cc-candle); }
+@media screen and (max-width: 749px) {
+  .shopify-policy__container { padding: 4rem 2rem 5.6rem; }
+  .shopify-policy__title { margin-bottom: 2.8rem; }
+  .shopify-policy__body .rte h2,
+  .shopify-policy__body .rte h3 { margin-top: 3.2rem; }
+}
