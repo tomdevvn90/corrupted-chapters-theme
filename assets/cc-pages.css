@@ -1639,15 +1639,22 @@ shopify-account::part(dialog) {
 
 /* Closing line: italic between two rules */
 .cc-about__tagline {
-  display: flex; align-items: center; justify-content: center; gap: 1.6rem;
+  display: flex; align-items: center; justify-content: center; gap: clamp(1.6rem, 3vw, 4rem);
   margin: 3.6rem auto 0;
   font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.2; text-align: center;
 }
-.cc-about__tagline-rule { flex: 0 1 12rem; height: 1px; background: var(--cc-line-strong); }
+/* Each rule tapers and fades towards the outside, brightest with a rounded tip next to the words */
+.cc-about__tagline-rule {
+  flex: 0 1 12rem; height: 2px;
+  background: linear-gradient(to right, rgba(222, 211, 194, 0), rgba(236, 228, 214, 0.95));
+  clip-path: polygon(0 45%, calc(100% - 1px) 0, 100% 50%, calc(100% - 1px) 100%, 0 55%);
+}
+.cc-about__tagline-rule:last-child { transform: scaleX(-1); }
 .cc-section:has(.cc-about) + .cc-section .cc-collective { border-top: 1px solid var(--cc-line-strong); }
 
 @media screen and (max-width: 749px) {
-  .cc-about__tagline-rule { flex-basis: 2.4rem; }
+  /* too little room beside the wrapped line on phones: the rules would shrink to stubs */
+  .cc-about__tagline-rule { display: none; }
 }
 
 @media screen and (min-width: 990px) {
