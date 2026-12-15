@@ -14,6 +14,7 @@
   --cc-ivory: #e3e3e4;
   --cc-light-stone: #cccccc;
   --cc-paper: #c9bfbc;
+  --cc-ornament: rgb(222, 211, 194); /* warm ivory of the mockup's heading dividers and frames */
   /* Headings: Cinzel 400 uppercase. Body, nav, buttons, italics: EB Garamond. */
   --cc-font-heading: 'Cinzel', Georgia, 'Times New Roman', serif;
   --cc-font: 'EB Garamond', Georgia, 'Times New Roman', serif;
@@ -188,13 +189,17 @@ summary,
   .cc-media-cover img.cc-only-desktop { display: block; }
 }
 
+/* One heading divider for the whole site (mockup): same width everywhere, warm ivory,
+   lines fading out towards both ends so only the star and the lines beside it read strongly. */
 .cc-divider {
   display: block;
   width: 200px;
   max-width: 60%;
   height: 18px;
   margin: 1.4rem auto;
-  color: var(--cc-silver);
+  color: var(--cc-ornament);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
 }
 
 .cc-flourish {
@@ -596,7 +601,7 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-feature .cc-media-cover img { object-position: 62% 50%; }
 }
 .cc-arch__title { font-size: var(--cc-fs-h2); }
-.cc-arch .cc-divider { margin: 1rem auto 1.2rem; width: 140px; }
+.cc-arch .cc-divider { margin: 1rem auto 1.2rem; }
 .cc-arch__text {
   max-width: 32rem;
   font-size: var(--cc-fs-body);
