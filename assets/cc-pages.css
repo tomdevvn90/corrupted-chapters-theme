@@ -1858,7 +1858,7 @@ shopify-account::part(dialog) {
   appearance: none;
   transition: border-color var(--cc-hover);
 }
-.cc-subform__input::placeholder { color: var(--cc-ivory); opacity: 0.6; }
+.cc-subform__input::placeholder { color: var(--cc-ivory); opacity: 0.6; font-size: var(--cc-fs-body-sm); } /* a step below the typed text (15/16px) */
 .cc-subform__input:hover { border-color: var(--cc-candle); }
 .cc-subform__input:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: -1px; border-color: var(--cc-candle); }
 .cc-subform__input--area { min-height: 11rem; resize: vertical; }
