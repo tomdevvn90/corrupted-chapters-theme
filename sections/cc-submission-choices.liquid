@@ -1,0 +1,79 @@
+{%- comment -%}
+  Corrupted Chapters – Submission Forms landing: heading, intro and one arch-topped card per submission type
+  (Artists, Authors, Suggest an Author). Each card is a block, so titles, copy, button labels and links are
+  edited in the theme editor.
+{%- endcomment -%}
+<section class="cc-subchoices cc-dark" aria-labelledby="cc-subchoices-title-{{ section.id }}">
+  <div class="cc-subchoices__inner page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 id="cc-subchoices-title-{{ section.id }}" class="cc-subchoices__heading cc-title">{{ section.settings.heading | escape }}</h2>
+      {%- render 'cc-ornament', style: 'divider' -%}
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="cc-subchoices__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="cc-subchoices__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="cc-subchoices__card" {{ block.shopify_attributes }}>
+            {%- comment -%}
+              Ogee arch drawn as a fixed-height strip; the stroke stays 1px however wide the card is stretched.
+            {%- endcomment -%}
+            <svg class="cc-subchoices__arch" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M0.5 56V46C42 46 82 34 100 1 118 34 158 46 199.5 46V56" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="cc-subchoices__body">
+              <h3 class="cc-subchoices__title cc-italic">{{ block.settings.title | escape }}</h3>
+              {%- render 'cc-ornament', style: 'divider' -%}
+              {%- if block.settings.text != blank -%}
+                <p class="cc-subchoices__desc">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <a class="cc-btn cc-btn--solid cc-subchoices__btn" href="{{ block.settings.link | default: '#' }}">
+                  <span>{{ block.settings.button_label | escape }}</span>
+                  <svg class="cc-subchoices__btn-arrow" aria-hidden="true" focusable="false" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h16M12 1l5 5-5 5"/></svg>
+                </a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Submission choices",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your submission" },
+    { "type": "richtext", "id": "text", "label": "Intro", "default": "<p>Interested in collaborating with us or have a recommendation?<br>Select a submission type below to get started.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Artists" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "For artists interested in collaborating with Corrupted Chapters." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit as an artist" },
+        { "type": "url", "id": "link", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "CC – Submission choices",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Artists" } },
+        { "type": "card", "settings": { "title": "Authors", "text": "For authors interested in having their work considered for a special edition.", "button_label": "Submit as an author" } },
+        { "type": "card", "settings": { "title": "Suggest an Author", "text": "Recommend authors or books you would love to see featured.", "button_label": "Make a suggestion" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

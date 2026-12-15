@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "title": "Suggest an Author",
+        "tagline": "Recommend an author or book you'd love to see featured by Corrupted Chapters.",
+        "show_breadcrumbs": true,
+        "overlay": 40,
+        "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
+        "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp",
+        "parent_label": "Submission Forms",
+        "parent_link": "/pages/submission-forms"
+      }
+    },
+    "form": {
+      "type": "cc-submission-form",
+      "settings": {
+        "submission_type": "Author suggestion",
+        "heading": "Make a suggestion",
+        "text": "<p>Know an author or book that would be a great fit for a Corrupted Chapters special edition? Let us know below!</p>",
+        "button_label": "Submit",
+        "success": "Thank you. Your submission has been received and we'll be in touch."
+      },
+      "blocks": {
+        "f1": {
+          "type": "text",
+          "settings": {
+            "label": "Your name",
+            "placeholder": "Enter your name",
+            "required": true,
+            "hint": "",
+            "autocomplete": "name"
+          }
+        },
+        "f2": {
+          "type": "email",
+          "settings": {
+            "label": "Email address",
+            "placeholder": "Enter your email address",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f3": {
+          "type": "text",
+          "settings": {
+            "label": "Suggested author",
+            "placeholder": "Enter the author's name",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f4": {
+          "type": "text",
+          "settings": {
+            "label": "Suggested book",
+            "placeholder": "Enter the book title",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f5": {
+          "type": "textarea",
+          "settings": {
+            "label": "Why should we feature them?",
+            "placeholder": "Tell us what makes this author or book a great fit for Corrupted Chapters.",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f6": {
+          "type": "textarea",
+          "settings": {
+            "label": "Additional comments",
+            "placeholder": "Share any other details, such as edition ideas, similar titles, or why it would appeal to our readers.",
+            "required": false,
+            "hint": ""
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "form"
+  ]
+}

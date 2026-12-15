@@ -1,0 +1,205 @@
+{%- comment -%}
+  Corrupted Chapters – submission form (Artists, Authors, Suggest an Author).
+  Built on Shopify's contact form, so entries arrive at the store's contact email with no app.
+  Every field is a block (text, email, link, long text, dropdown): questions can be added, removed,
+  reordered or made optional in the theme editor once the client confirms them.
+  A hidden "Submission type" line tells the inbox which form an entry came from.
+  Note: Shopify's contact form cannot take file uploads, so portfolios / manuscripts are shared as a link.
+{%- endcomment -%}
+{%- assign cc_form_id = 'cc-subform-' | append: section.id -%}
+<section class="cc-subform cc-dark" aria-labelledby="cc-subform-title-{{ section.id }}">
+  <div class="cc-subform__inner page-width">
+    <div class="cc-subform__frame">
+      {%- if section.settings.heading != blank -%}
+        <h2 id="cc-subform-title-{{ section.id }}" class="cc-subform__heading cc-title">{{ section.settings.heading | escape }}</h2>
+        {%- render 'cc-ornament', style: 'divider' -%}
+      {%- else -%}
+        <h2 id="cc-subform-title-{{ section.id }}" class="visually-hidden">{{ section.settings.submission_type | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="cc-subform__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- form 'contact', id: cc_form_id, class: 'cc-subform__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="cc-form-message cc-subform__message" tabindex="-1" autofocus>{{ section.settings.success | escape }}</p>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="cc-form-message cc-form-message--error cc-subform__message" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <input type="hidden" name="contact[Submission type]" value="{{ section.settings.submission_type | escape }}">
+
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign field_id = 'cc-field-' | append: block.id
+              assign hint_id = field_id | append: '-hint'
+              assign label = block.settings.label | strip
+              if block.type == 'email'
+                assign field_name = 'contact[email]'
+              else
+                assign field_name = 'contact[' | append: label | append: ']'
+              endif
+            -%}
+            <div class="cc-subform__field" {{ block.shopify_attributes }}>
+              <label class="cc-subform__label" for="{{ field_id }}">
+                {{- label | escape -}}
+                {%- if block.settings.required %} <span aria-hidden="true">*</span>{% endif -%}
+              </label>
+
+              {%- case block.type -%}
+                {%- when 'textarea' -%}
+                  <textarea
+                    id="{{ field_id }}"
+                    class="cc-subform__input cc-subform__input--area"
+                    name="{{ field_name | escape }}"
+                    rows="4"
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    {% if block.settings.required %}required{% endif %}
+                    {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                  ></textarea>
+                {%- when 'select' -%}
+                  {%- assign options = block.settings.options | newline_to_br | split: '<br />' -%}
+                  <div class="cc-subform__select">
+                    <select
+                      id="{{ field_id }}"
+                      class="cc-subform__input"
+                      name="{{ field_name | escape }}"
+                      {% if block.settings.required %}required{% endif %}
+                      {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                    >
+                      <option value="">{{ block.settings.placeholder | default: 'Select an option' | escape }}</option>
+                      {%- for option in options -%}
+                        {%- assign opt = option | strip -%}
+                        {%- if opt != blank -%}<option value="{{ opt | escape }}">{{ opt | escape }}</option>{%- endif -%}
+                      {%- endfor -%}
+                    </select>
+                    <svg class="cc-subform__chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                  </div>
+                {%- else -%}
+                  {%- liquid
+                    case block.type
+                      when 'email'
+                        assign input_type = 'email'
+                        assign autocomplete = 'email'
+                      when 'url'
+                        assign input_type = 'url'
+                        assign autocomplete = 'url'
+                      else
+                        assign input_type = 'text'
+                        assign autocomplete = block.settings.autocomplete
+                    endcase
+                  -%}
+                  <input
+                    id="{{ field_id }}"
+                    class="cc-subform__input"
+                    type="{{ input_type }}"
+                    name="{{ field_name | escape }}"
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    {% if autocomplete != blank %}autocomplete="{{ autocomplete }}"{% endif %}
+                    {% if block.type == 'email' %}autocapitalize="off" spellcheck="false" value="{{ form.email }}"{% endif %}
+                    {% if block.settings.required %}required{% endif %}
+                    {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                  >
+              {%- endcase -%}
+
+              {%- if block.settings.hint != blank -%}
+                <p id="{{ hint_id }}" class="cc-subform__hint">{{ block.settings.hint | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+
+          <div class="cc-subform__actions">
+            <button type="submit" class="cc-btn cc-btn--solid cc-subform__submit">{{ section.settings.button_label | escape }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CC – Submission form",
+  "tag": "div",
+  "class": "cc-section",
+  "settings": [
+    { "type": "text", "id": "submission_type", "label": "Submission type", "default": "Artist", "info": "Shown at the top of each email so you can tell the forms apart, e.g. Artist, Author, Author suggestion." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tell us about your work" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thank you. Your submission has been received and we'll be in touch." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Short text",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Full name" },
+        { "type": "text", "id": "placeholder", "label": "Placeholder" },
+        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": true },
+        {
+          "type": "select", "id": "autocomplete", "label": "Browser autofill",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "name", "label": "Name" }
+          ],
+          "default": ""
+        }
+      ]
+    },
+    {
+      "type": "email",
+      "name": "Email",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Email address" },
+        { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Enter your email address" },
+        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": true }
+      ]
+    },
+    {
+      "type": "url",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Website" },
+        { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "https://" },
+        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false }
+      ]
+    },
+    {
+      "type": "textarea",
+      "name": "Long text",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Message" },
+        { "type": "text", "id": "placeholder", "label": "Placeholder" },
+        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": true }
+      ]
+    },
+    {
+      "type": "select",
+      "name": "Dropdown",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Genre" },
+        { "type": "text", "id": "placeholder", "label": "First (empty) option", "default": "Select an option" },
+        { "type": "textarea", "id": "options", "label": "Options", "info": "One option per line.", "default": "Dark Romance\nHorror" },
+        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CC – Submission form",
+      "blocks": [
+        { "type": "text", "settings": { "label": "Full name", "placeholder": "Enter your full name", "autocomplete": "name" } },
+        { "type": "email" },
+        { "type": "textarea", "settings": { "label": "Message" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

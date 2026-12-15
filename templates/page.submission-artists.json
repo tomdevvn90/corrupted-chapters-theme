@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "title": "Artists Submission Form",
+        "tagline": "Interested in collaborating with Corrupted Chapters?",
+        "show_breadcrumbs": true,
+        "overlay": 40,
+        "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
+        "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp",
+        "parent_label": "Submission Forms",
+        "parent_link": "/pages/submission-forms"
+      }
+    },
+    "form": {
+      "type": "cc-submission-form",
+      "settings": {
+        "submission_type": "Artist",
+        "heading": "Tell us about your work",
+        "text": "<p>We're always looking to work with talented artists to create bold and immersive special editions. If you're an artist interested in collaborating with Corrupted Chapters, please complete the form below.</p>",
+        "button_label": "Submit",
+        "success": "Thank you. Your submission has been received and we'll be in touch."
+      },
+      "blocks": {
+        "f1": {
+          "type": "text",
+          "settings": {
+            "label": "Full name",
+            "placeholder": "Enter your full name",
+            "required": true,
+            "hint": "",
+            "autocomplete": "name"
+          }
+        },
+        "f2": {
+          "type": "email",
+          "settings": {
+            "label": "Email address",
+            "placeholder": "Enter your email address",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f3": {
+          "type": "url",
+          "settings": {
+            "label": "Portfolio or website URL",
+            "placeholder": "e.g. https://yourportfolio.com",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f4": {
+          "type": "text",
+          "settings": {
+            "label": "Social media links",
+            "placeholder": "e.g. Instagram, X (Twitter), TikTok (separated by commas)",
+            "required": false,
+            "hint": ""
+          }
+        },
+        "f5": {
+          "type": "textarea",
+          "settings": {
+            "label": "Tell us about yourself",
+            "placeholder": "Share a brief introduction, your artistic style, experience and anything else you'd like us to know.",
+            "required": true,
+            "hint": ""
+          }
+        },
+        "f6": {
+          "type": "url",
+          "settings": {
+            "label": "Link to your portfolio files",
+            "placeholder": "Paste a Google Drive or Dropbox link",
+            "required": true,
+            "hint": "Share a link to your files (PDF, JPG or PNG)."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "form"
+  ]
+}

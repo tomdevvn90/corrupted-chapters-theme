@@ -1762,3 +1762,154 @@ shopify-account::part(dialog) {
   .shopify-policy__body .rte h2,
   .shopify-policy__body .rte h3 { margin-top: 3.2rem; }
 }
+
+/* ======================================================================
+   Submission Forms – landing cards (cc-submission-choices) and the
+   Artists / Authors / Suggest an Author forms (cc-submission-form)
+   ====================================================================== */
+.cc-subchoices,
+.cc-subform { padding: 5.6rem 0 8rem; }
+.cc-subchoices__heading,
+.cc-subform__heading { font-size: var(--cc-fs-h2); }
+.cc-subchoices__text,
+.cc-subform__text {
+  max-width: 62rem;
+  margin: 0 auto;
+  font-size: var(--cc-fs-body);
+  line-height: var(--cc-lh-body);
+}
+.cc-subchoices__text p,
+.cc-subform__text p { margin: 0; }
+
+/* Landing: arch-topped cards with a thin warm-ivory rule (mockup) */
+.cc-subchoices__list {
+  display: grid;
+  gap: 3.2rem;
+  max-width: 44rem;
+  margin: 4.4rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+.cc-subchoices__card {
+  display: flex;
+  flex-direction: column;
+  color: var(--cc-ornament);
+}
+.cc-subchoices__arch { display: block; width: 100%; height: 5.6rem; }
+.cc-subchoices__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2.4rem 3.6rem;
+  border: 1px solid currentColor;
+  border-top: 0;
+  color: var(--cc-ivory);
+  border-color: var(--cc-ornament);
+}
+.cc-subchoices__title {
+  margin: -0.4rem 0 0;
+  font-size: var(--cc-fs-h3);
+  line-height: 1.15;
+  /* mockup: title-case EB Garamond italic, not the uppercase Cinzel Dawn applies to headings */
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--cc-ivory);
+}
+.cc-subchoices__card .cc-divider { width: 180px; margin: 1.2rem auto 1.6rem; }
+.cc-subchoices__desc {
+  max-width: 26rem;
+  margin: 0 0 2.8rem;
+  font-size: var(--cc-fs-body);
+  line-height: var(--cc-lh-body);
+}
+.cc-subchoices__btn { margin-top: auto; gap: 1.2rem; min-width: 0; padding-left: 2.8rem; padding-right: 2.8rem; }
+.cc-subchoices__btn-arrow { flex: none; width: 1.8rem; height: 1.2rem; transition: transform var(--cc-hover); }
+.cc-subchoices__btn:hover .cc-subchoices__btn-arrow { transform: translateX(3px); }
+
+@media screen and (min-width: 990px) {
+  .cc-subchoices { padding: 6.4rem 0 9.6rem; }
+  .cc-subchoices__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.2rem;
+    max-width: 124rem;
+  }
+}
+
+/* Forms: one framed panel with concave notched corners (single warm-ivory rule) */
+.cc-subform__frame {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.2rem 0.4rem 3.6rem;
+  border: 16px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M12,1H36A11,11 0 0 0 47,12V36A11,11 0 0 0 36,47H12A11,11 0 0 0 1,36V12A11,11 0 0 0 12,1Z' fill='%230b0b0b' fill-opacity='0.85' stroke='%23ded3c2' stroke-width='1.2'/%3E%3C/svg%3E") 16 fill / 16px stretch;
+}
+.cc-subform__form {
+  max-width: 58rem;
+  margin: 3.2rem auto 0;
+  text-align: left;
+}
+.cc-subform__field + .cc-subform__field { margin-top: 2rem; }
+.cc-subform__label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-body);
+  font-weight: 500;
+  color: var(--cc-ivory);
+}
+.cc-subform__input {
+  display: block;
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--cc-ornament);
+  border-radius: 0;
+  background: rgba(8, 8, 8, 0.6);
+  color: var(--cc-ivory);
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-body);
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--cc-hover);
+}
+.cc-subform__input::placeholder { color: var(--cc-ivory); opacity: 0.6; }
+.cc-subform__input:hover { border-color: var(--cc-candle); }
+.cc-subform__input:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: -1px; border-color: var(--cc-candle); }
+.cc-subform__input--area { min-height: 11rem; resize: vertical; }
+.cc-subform__select { position: relative; }
+.cc-subform__select .cc-subform__input { padding-right: 4.4rem; cursor: pointer; }
+.cc-subform__select option { background: var(--cc-black); color: var(--cc-ivory); }
+.cc-subform__chevron {
+  position: absolute;
+  top: 50%;
+  right: 1.6rem;
+  width: 1.2rem;
+  height: 0.8rem;
+  transform: translateY(-50%);
+  color: var(--cc-ivory);
+  pointer-events: none;
+}
+.cc-subform__hint {
+  margin: 0.6rem 0 0;
+  font-size: var(--cc-fs-body-sm);
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--cc-silver);
+}
+.cc-subform__message { margin: 0 0 2rem; text-align: center; }
+.cc-subform__message ul { margin: 0.6rem 0 0; padding-left: 2rem; text-align: left; }
+.cc-subform__actions { margin-top: 3.2rem; text-align: center; }
+.cc-subform__submit { width: 100%; max-width: 36rem; }
+
+@media screen and (min-width: 750px) {
+  .cc-subform { padding: 6.4rem 0 9.6rem; }
+  .cc-subform__frame { padding: 4.8rem 4.4rem 5.2rem; }
+}
+/* Narrow desktop: three cards share ~29rem each, so the plaque buttons tighten to stay on one line */
+.cc-subchoices__btn { white-space: nowrap; }
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .cc-subchoices__body { padding-left: 1.6rem; padding-right: 1.6rem; }
+  .cc-subchoices__btn { padding-left: 1.8rem; padding-right: 1.8rem; font-size: 1.4rem; gap: 0.8rem; }
+}

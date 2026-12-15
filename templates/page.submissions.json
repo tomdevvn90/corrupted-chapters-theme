@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "banner": {
+      "type": "cc-page-banner",
+      "settings": {
+        "title": "Submission Forms",
+        "tagline": "Work with Corrupted Chapters.",
+        "show_breadcrumbs": true,
+        "overlay": 40,
+        "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
+        "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp"
+      }
+    },
+    "choices": {
+      "type": "cc-submission-choices",
+      "settings": {
+        "heading": "Choose your submission",
+        "text": "<p>Interested in collaborating with us or have a recommendation?<br>Select a submission type below to get started.</p>"
+      },
+      "blocks": {
+        "artists": {
+          "type": "card",
+          "settings": {
+            "title": "Artists",
+            "text": "For artists interested in collaborating with Corrupted Chapters.",
+            "button_label": "Submit as an artist",
+            "link": "/pages/artists"
+          }
+        },
+        "authors": {
+          "type": "card",
+          "settings": {
+            "title": "Authors",
+            "text": "For authors interested in having their work considered for a special edition.",
+            "button_label": "Submit as an author",
+            "link": "/pages/authors"
+          }
+        },
+        "suggest": {
+          "type": "card",
+          "settings": {
+            "title": "Suggest an Author",
+            "text": "Recommend authors or books you would love to see featured.",
+            "button_label": "Make a suggestion",
+            "link": "/pages/suggest-an-author"
+          }
+        }
+      },
+      "block_order": [
+        "artists",
+        "authors",
+        "suggest"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "choices"
+  ]
+}
