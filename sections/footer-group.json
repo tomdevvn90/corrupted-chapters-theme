@@ -15,7 +15,8 @@
         "contact": {
           "type": "column",
           "settings": {
-            "title": "Contact us",
+            "title": "About the store",
+            "text": "<p><a href=\"/pages/about-us\" title=\"About Us\">About Us</a></p>",
             "show_email": true,
             "show_phone": true
           }

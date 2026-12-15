@@ -910,8 +910,8 @@ details[open] > .header__menu-item { text-decoration: none; }
   .cc-feature--light .cc-feature__text.cc-italic { font-style: normal; }
 
   /* Footer: email row + social above the rule, copyright below it */
-  .cc-footer__email-line { display: none; }
-  .cc-footer__email-row { display: block; order: -2; margin: 0; font-size: var(--cc-fs-body-sm); }
+  /* Kate: email sits in the "About the store" column on mobile too, so the separate email row stays hidden */
+  .cc-footer__email-row { display: none; order: -2; margin: 0; font-size: var(--cc-fs-body-sm); }
   .cc-footer__email-row a { display: inline-flex; align-items: center; gap: 1rem; }
   .cc-footer__copyright {
     align-self: stretch;
@@ -1152,6 +1152,10 @@ details[open] > .header__menu-item { text-decoration: none; }
 
 /* ---------- Footer per Kate's panoramic mockup (2026-12-14): logo | Legal | Contact us in equal thirds ---------- */
 .cc-footer__phone-line { margin: 0; }
+/* Contact lines in the footer column: small envelope / phone icon before the text */
+.cc-footer__contact,
+.cc-footer__col-body a.cc-footer__contact { display: inline-flex; align-items: center; gap: 0.8rem; }
+.cc-footer__contact-icon { flex: 0 0 auto; width: 1.6rem; height: 1.6rem; }
 .cc-footer__phone:hover { color: var(--cc-candle); }
 @media screen and (min-width: 750px) {
   .cc-footer__columns { grid-template-columns: repeat(var(--cc-footer-cols, 3), 1fr); }

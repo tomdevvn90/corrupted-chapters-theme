@@ -1672,10 +1672,18 @@ shopify-account::part(dialog) {
   .cc-about { padding-bottom: 6.4rem; }
   /* As in the mockup: the artwork runs full width from the top of the section at its own ratio,
      behind the story and on under the vision frame, instead of being cropped to the story block. */
-  .cc-about__story { position: static; }
-  .cc-about__media { position: absolute; inset: 0 0 auto; aspect-ratio: 2170 / 725; z-index: 0; }
+  /* Kate: the books sit level with the middle of the copy. The point of the artwork where the books
+     are (29% down) is pinned to the vertical centre of the story block; top and bottom edges fade out
+     so the artwork never shows a hard edge, wherever it ends. */
+  .cc-about__story { position: relative; }
+  .cc-about__media {
+    position: absolute; top: 50%; left: 0; right: 0; aspect-ratio: 2170 / 725; z-index: 0;
+    transform: translateY(-29%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent);
+  }
   .cc-about__media img { object-position: 0 0; }
-  .cc-about__media::after { height: 25%; }
+  .cc-about__media::after { display: none; }
   .cc-about__story-inner { margin-top: 0; padding-top: 6.4rem; padding-bottom: 5.6rem; }
   .cc-about__content { width: 56%; margin-left: auto; }
   .cc-about .cc-divider { margin-left: 0; }
