@@ -1652,6 +1652,17 @@ shopify-account::part(dialog) {
 .cc-about__tagline-rule:last-child { transform: scaleX(-1); }
 .cc-section:has(.cc-about) + .cc-section .cc-collective { border-top: 1px solid var(--cc-line-strong); }
 
+/* Tablet keeps the stacked layout, but shows the whole wide artwork (no tall crop and long dark fade)
+   and aligns the divider with the left-aligned heading. */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  /* crop off the empty dark floor under the books */
+  .cc-about__media { aspect-ratio: 2170 / 500; }
+  .cc-about__media img { object-position: 0 0; }
+  .cc-about__media::after { height: 30%; }
+  .cc-about__story-inner { margin-top: 0; padding-top: 2.4rem; }
+  .cc-about .cc-divider { margin-left: 0; }
+}
+
 @media screen and (max-width: 749px) {
   /* too little room beside the wrapped line on phones: the rules would shrink to stubs */
   .cc-about__tagline-rule { display: none; }
