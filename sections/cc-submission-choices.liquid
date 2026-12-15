@@ -1,6 +1,6 @@
 {%- comment -%}
   Corrupted Chapters – Submission Forms landing: heading, intro and one arch-topped card per submission type
-  (Artists, Authors, Suggest an Author). Each card is a block, so titles, copy, button labels and links are
+  (Artists, Authors, Suggest an Author), framed like the Subscriptions arch cards. Each card is a block, so titles, copy, button labels and links are
   edited in the theme editor.
 {%- endcomment -%}
 <section class="cc-subchoices cc-dark" aria-labelledby="cc-subchoices-title-{{ section.id }}">
@@ -16,26 +16,20 @@
     {%- if section.blocks.size > 0 -%}
       <ul class="cc-subchoices__list" role="list">
         {%- for block in section.blocks -%}
-          <li class="cc-subchoices__card" {{ block.shopify_attributes }}>
-            {%- comment -%}
-              Ogee arch drawn as a fixed-height strip; the stroke stays 1px however wide the card is stretched.
-            {%- endcomment -%}
-            <svg class="cc-subchoices__arch" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M0.5 56V46C42 46 82 34 100 1 118 34 158 46 199.5 46V56" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <div class="cc-subchoices__body">
-              <h3 class="cc-subchoices__title cc-italic">{{ block.settings.title | escape }}</h3>
-              {%- render 'cc-ornament', style: 'divider' -%}
-              {%- if block.settings.text != blank -%}
-                <p class="cc-subchoices__desc">{{ block.settings.text | escape }}</p>
-              {%- endif -%}
-              {%- if block.settings.button_label != blank -%}
-                <a class="cc-btn cc-btn--solid cc-subchoices__btn" href="{{ block.settings.link | default: '#' }}">
-                  <span>{{ block.settings.button_label | escape }}</span>
-                  <svg class="cc-subchoices__btn-arrow" aria-hidden="true" focusable="false" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h16M12 1l5 5-5 5"/></svg>
-                </a>
-              {%- endif -%}
-            </div>
+          <li class="cc-subchoices__card cc-arch-card" {{ block.shopify_attributes }}>
+            {%- comment -%} Same double-rule gothic arch frame as the Subscriptions / Shop arch cards {%- endcomment -%}
+            <span class="cc-arch-card__frame" aria-hidden="true"></span>
+            <h3 class="cc-subchoices__title cc-italic">{{ block.settings.title | escape }}</h3>
+            {%- render 'cc-ornament', style: 'divider' -%}
+            {%- if block.settings.text != blank -%}
+              <p class="cc-subchoices__desc">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <a class="cc-btn cc-btn--solid cc-subchoices__btn" href="{{ block.settings.link | default: '#' }}">
+                <span>{{ block.settings.button_label | escape }}</span>
+                <svg class="cc-subchoices__btn-arrow" aria-hidden="true" focusable="false" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h16M12 1l5 5-5 5"/></svg>
+              </a>
+            {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
