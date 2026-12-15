@@ -154,7 +154,7 @@
 .cc-page-banner__inner { width: 100%; padding-top: 4rem; padding-bottom: 4rem; }
 .cc-page-banner__title {
   margin-top: 1.6rem;
-  font-size: clamp(3.6rem, 8vw, 7rem);
+  font-size: var(--cc-fs-h1); /* site type scale: 34px mobile → 50px desktop, matches the mockup */
   line-height: 1;
 }
 .cc-page-banner .cc-divider { margin: 1.6rem auto; }
