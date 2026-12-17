@@ -2083,3 +2083,7 @@ shopify-account::part(dialog) {
   .cc-subform--steps .cc-subform__layout { column-gap: 3.2rem; }
   .cc-subform--steps .cc-subform__nav { width: 100%; margin: 0; }
 }
+/* Welcome letter copy uses more of the wide frame (was 68rem) so the box reads less empty */
+.cc-subform--steps .cc-subform__welcome-text { max-width: 86rem; }
+/* Long letter paragraphs fill the width evenly ("balance" narrowed some of them) and avoid lone last words */
+.cc-subform__welcome-text p { text-wrap: pretty; }
