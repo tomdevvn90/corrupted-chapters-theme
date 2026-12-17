@@ -2087,3 +2087,34 @@ shopify-account::part(dialog) {
 .cc-subform--steps .cc-subform__welcome-text { max-width: 86rem; }
 /* Long letter paragraphs fill the width evenly ("balance" narrowed some of them) and avoid lone last words */
 .cc-subform__welcome-text p { text-wrap: pretty; }
+/* Welcome letter "Read more" (phones only): first paragraph shows, the rest opens on demand */
+.cc-subform__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: var(--cc-ornament);
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-body-sm);
+  font-weight: 600;
+  letter-spacing: var(--cc-track-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cc-subform__more:hover { color: var(--cc-candle); }
+.cc-subform__more:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: 3px; }
+.cc-subform__more[hidden] { display: none; }
+.cc-subform__more-icon { width: 1.2rem; height: 0.8rem; transition: transform var(--cc-hover); }
+.cc-subform__more[aria-expanded='true'] .cc-subform__more-icon { transform: rotate(180deg); }
+@media screen and (max-width: 749px) {
+  .cc-subform__welcome-text.is-collapsible:not(.is-expanded) p:not(:first-child) { display: none; }
+}
+@media screen and (min-width: 750px) {
+  .cc-subform__more { display: none !important; } /* the full letter always shows on tablet / desktop */
+}
+
+/* Inner-page banner taglines: balanced breaks (no "You'll / fit right in.") */
+.cc-page-banner__tagline { text-wrap: balance; }

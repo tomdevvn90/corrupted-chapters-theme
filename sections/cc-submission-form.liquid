@@ -28,7 +28,12 @@
           {%- render 'cc-ornament', style: 'divider' -%}
         {%- endif -%}
         {%- if section.settings.welcome_text != blank -%}
-          <div class="cc-subform__welcome-text">{{ section.settings.welcome_text }}</div>
+          <div id="cc-welcome-text-{{ section.id }}" class="cc-subform__welcome-text" data-cc-welcome>{{ section.settings.welcome_text }}</div>
+          {%- comment -%} Phones: the letter folds to its first paragraph; this toggles the rest (hidden without JS) {%- endcomment -%}
+          <button type="button" class="cc-subform__more" data-cc-more aria-expanded="false" aria-controls="cc-welcome-text-{{ section.id }}" hidden>
+            <span data-cc-more-label>Read more</span>
+            <svg class="cc-subform__more-icon" aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
         {%- endif -%}
         {%- if section.settings.welcome_closing != blank -%}
           <p class="cc-subform__closing cc-italic">{{ section.settings.welcome_closing | escape | newline_to_br }}</p>
@@ -302,6 +307,22 @@
 </section>
 
 <script>
+  /* Welcome letter: on phones show only the first paragraph with a Read more / Read less toggle */
+  (function () {
+    var letter = document.querySelector('#cc-subform-section-{{ section.id }} [data-cc-welcome]');
+    var toggle = document.querySelector('#cc-subform-section-{{ section.id }} [data-cc-more]');
+    if (!letter || !toggle || letter.querySelectorAll('p').length < 2) return;
+    var label = toggle.querySelector('[data-cc-more-label]');
+    letter.classList.add('is-collapsible');
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      letter.classList.toggle('is-expanded', open);
+      label.textContent = open ? 'Read less' : 'Read more';
+    });
+  })();
+
   (function () {
     var form = document.getElementById({{ cc_form_id | json }});
     if (!form || !form.querySelector('[data-cc-submit]')) return;
