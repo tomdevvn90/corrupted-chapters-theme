@@ -2075,3 +2075,11 @@ shopify-account::part(dialog) {
 @media screen and (min-width: 750px) {
   .cc-subform__success { padding: 4rem 5.6rem 4.4rem; }
 }
+/* Multi-step: step list + panel together span exactly the welcome letter's width,
+   with one 3.2rem gutter between all three boxes (vertical and horizontal) */
+.cc-subform--steps .cc-subform__welcome { margin-bottom: 3.2rem; }
+.cc-subform--steps .cc-subform__panel { width: 100%; max-width: none; margin: 0; }
+@media screen and (min-width: 990px) {
+  .cc-subform--steps .cc-subform__layout { column-gap: 3.2rem; }
+  .cc-subform--steps .cc-subform__nav { width: 100%; margin: 0; }
+}
