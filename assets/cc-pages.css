@@ -2061,3 +2061,17 @@ shopify-account::part(dialog) {
 }
 .cc-subform__other[hidden] { display: none; } /* the input's display:block would otherwise beat [hidden] */
 .cc-subform__layout { scroll-margin-top: 12rem; } /* clears the sticky header when Next scrolls back up */
+/* Intro / thank-you copy: balanced line breaks so lines end at natural phrases instead of leaving
+   one long line over a short one (browsers fall back to "pretty" for paragraphs over ~6 lines) */
+.cc-subchoices__text,
+.cc-subchoices__text p,
+.cc-subform__text p,
+.cc-subform__welcome-text p,
+.cc-subform__closing { text-wrap: balance; }
+/* Thank-you panel takes the same width and padding as the welcome letter above it */
+.cc-subform__success,
+.cc-subform--steps .cc-subform__success { max-width: 90rem; margin: 0 auto; }
+.cc-subform--steps .cc-subform__success { max-width: 112rem; }
+@media screen and (min-width: 750px) {
+  .cc-subform__success { padding: 4rem 5.6rem 4.4rem; }
+}

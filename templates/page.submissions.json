@@ -15,7 +15,7 @@
       "type": "cc-submission-choices",
       "settings": {
         "heading": "Choose your submission",
-        "text": "<p>Interested in collaborating with us or have a recommendation?<br>Select a submission type below to get started.</p>"
+        "text": "<p>Interested in collaborating with\u00a0us or have a recommendation?<br>Select a submission type below to get started.</p>"
       },
       "blocks": {
         "artists": {
