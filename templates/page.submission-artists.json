@@ -3,89 +3,481 @@
     "banner": {
       "type": "cc-page-banner",
       "settings": {
-        "title": "Artists Submission Form",
-        "tagline": "Interested in collaborating with Corrupted Chapters?",
+        "title": "Artist Expression of Interest",
+        "tagline": "A little twisted? A little unconventional? You'll fit right in.",
         "show_breadcrumbs": true,
         "overlay": 40,
         "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
         "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp",
         "parent_label": "Submission Forms",
-        "parent_link": "/pages/submission-forms"
+        "parent_link": "/pages/submission-forms",
+        "current_label": "Artists"
       }
     },
     "form": {
       "type": "cc-submission-form",
       "settings": {
         "submission_type": "Artist",
-        "heading": "Tell us about your work",
-        "text": "<p>We're always looking to work with talented artists to create bold and immersive special editions. If you're an artist interested in collaborating with Corrupted Chapters, please complete the form below.</p>",
-        "button_label": "Submit",
-        "success": "Thank you. Your submission has been received and we'll be in touch."
+        "welcome_heading": "Welcome to Corrupted Chapters!",
+        "welcome_text": "<p>We're an Australian special edition book company dedicated exclusively to Dark Romance and Horror. We have a love for all things dark, disturbing and beautifully twisted, and we're looking for talented artists who share that same passion.</p><p>We believe the artwork of a special edition should be just as unforgettable as the story itself. From morally questionable characters and haunting scenes to intricate gothic designs and artwork that might make you question your own sanity, we want to create editions that stand out for all the right (and perhaps slightly wrong) reasons.</p><p>Whether you're an established artist within the bookish community or someone looking to get their foot in the door, we'd love to see what you have to offer. You don't need an extensive history of working with publishers to catch our attention.</p><p>Given the nature of our books, some commissions may involve NSFW content, gore, violence and other confronting themes. Whilst we certainly aren't afraid of pushing creative boundaries, we will always respect yours. You will never be expected to create something you're uncomfortable with.</p><p>This form allows us to get to know you, your artwork, your availability and the types of projects you'd love to be involved in. Completing it does not guarantee a commission, but we will keep your details on file for future opportunities.</p><p>We're incredibly excited to build relationships with artists who aren't afraid to embrace their darker creative side and help us bring some incredible stories to life.</p>",
+        "welcome_closing": "Let's create something worth obsessing over.\nWelcome to your corruption.",
+        "signature_name": "Ashley",
+        "signature_role": "Founder of Corrupted Chapters",
+        "nav_title": "Artist Expression of Interest",
+        "heading": "",
+        "text": "",
+        "back_label": "Back",
+        "next_label": "Next step",
+        "button_label": "Join the Corruption",
+        "success_heading": "Well, there's no turning back now...",
+        "success_text": "<p>Thank you for expressing your interest in working with Corrupted Chapters!</p><p>We really appreciate you taking the time to introduce yourself and share your artwork with us.</p><p>We'll keep your details on file and reach out when we have a project that we feel would be a good fit for you.</p><p>We're looking forward to discovering some incredible talent and hopefully creating something beautifully twisted together.</p><p>Until then, stay corrupted.</p>",
+        "success_signature": true,
+        "success": "Thank you. Your application has been received."
       },
       "blocks": {
-        "f1": {
+        "b01": {
+          "type": "step",
+          "settings": {
+            "title": "Let's Get to Know You",
+            "text": ""
+          }
+        },
+        "b02": {
           "type": "text",
           "settings": {
-            "label": "Full name",
+            "label": "What is your full name?",
             "placeholder": "Enter your full name",
             "required": true,
             "hint": "",
             "autocomplete": "name"
           }
         },
-        "f2": {
+        "b03": {
+          "type": "text",
+          "settings": {
+            "label": "What is your artist or business name?",
+            "placeholder": "Enter your artist or business name",
+            "required": false,
+            "hint": "",
+            "autocomplete": ""
+          }
+        },
+        "b04": {
           "type": "email",
           "settings": {
-            "label": "Email address",
+            "label": "What is your email address?",
             "placeholder": "Enter your email address",
             "required": true,
             "hint": ""
           }
         },
-        "f3": {
-          "type": "url",
-          "settings": {
-            "label": "Portfolio or website URL",
-            "placeholder": "e.g. https://yourportfolio.com",
-            "required": true,
-            "hint": ""
-          }
-        },
-        "f4": {
+        "b05": {
           "type": "text",
           "settings": {
-            "label": "Social media links",
-            "placeholder": "e.g. Instagram, X (Twitter), TikTok (separated by commas)",
-            "required": false,
-            "hint": ""
+            "label": "Which country are you based in?",
+            "placeholder": "Enter your country",
+            "required": true,
+            "hint": "",
+            "autocomplete": "country-name"
           }
         },
-        "f5": {
+        "b06": {
           "type": "textarea",
           "settings": {
-            "label": "Tell us about yourself",
-            "placeholder": "Share a brief introduction, your artistic style, experience and anything else you'd like us to know.",
-            "required": true,
-            "hint": ""
+            "label": "Where can we find you on social media?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Please provide your handles or links to any relevant platforms where you share your artwork, including Instagram, Facebook and TikTok."
           }
         },
-        "f6": {
+        "b07": {
           "type": "url",
           "settings": {
-            "label": "Link to your portfolio files",
+            "label": "Do you have a portfolio or website?",
+            "placeholder": "https://yourportfolio.com",
+            "required": false,
+            "hint": "Please provide a link where we can explore your work."
+          }
+        },
+        "b08": {
+          "type": "url",
+          "settings": {
+            "label": "Would you like to share any additional examples of your artwork?",
             "placeholder": "Paste a Google Drive or Dropbox link",
-            "required": true,
-            "hint": "Share a link to your files (PDF, JPG or PNG)."
+            "required": false,
+            "hint": "Optional. Share a link to a folder of images or PDF files."
+          }
+        },
+        "b09": {
+          "type": "step",
+          "settings": {
+            "title": "Your Creative Side",
+            "text": ""
+          }
+        },
+        "b10": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "Which genres would you be interested in working on?",
+            "hint": "Select all that apply.",
+            "options": "Dark Romance\nExtreme Dark Romance\nHorror\nExtreme Horror\nPsychological Horror\nGothic Horror\nSupernatural and Paranormal Horror\nSplatterpunk\nErotic Horror\nAll of the above",
+            "required": false
+          }
+        },
+        "b11": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "How would you describe your artistic style?",
+            "hint": "Select all that apply.",
+            "options": "Realistic\nSemi-realistic\nGothic\nDark and atmospheric\nTraditional illustration\nDigital painting\nLine art\nBlack and white illustration\nGraphic design\nIntricate and ornamental designs\nHorror and macabre\nOther – please specify",
+            "required": false
+          }
+        },
+        "b12": {
+          "type": "textarea",
+          "settings": {
+            "label": "Have you previously worked with authors, publishers or special edition book companies?",
+            "placeholder": "",
+            "required": false,
+            "hint": "If so, we'd love to hear about some of the projects you've been involved in.\nIf you haven't, don't let that stop you from applying. Everyone starts somewhere, and we're always happy to discover new talent."
+          }
+        },
+        "b13": {
+          "type": "step",
+          "settings": {
+            "title": "How Dark Are You Willing to Go?",
+            "text": "<p>It's no secret that Dark Romance and Horror can take us into some rather questionable territory.</p><p>We want to understand what you're comfortable creating so we can approach you with commissions that suit both your artistic style and personal boundaries.</p>"
+          }
+        },
+        "b14": {
+          "type": "radio",
+          "settings": {
+            "label": "What level of NSFW artwork are you comfortable illustrating?",
+            "hint": "Select one.",
+            "options": "SFW only – no explicit content\nMild spice – suggestive imagery and partial nudity\nModerate spice – intimate scenes and nudity\nExplicit spice – detailed adult intimate scenes\nHappy to discuss depending on the project",
+            "required": false
+          }
+        },
+        "b15": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "Which darker themes are you comfortable illustrating?",
+            "hint": "Select all that apply.",
+            "options": "Blood and injury\nGore and graphic horror\nViolence\nWeapons\nBody horror\nDeath and decay\nDisturbing or unsettling imagery\nDemonic entities\nReligious and occult symbolism\nSupernatural creatures\nPsychological horror\nDark romantic themes\nNone of the above\nHappy to discuss depending on the project",
+            "required": false
+          }
+        },
+        "b16": {
+          "type": "textarea",
+          "settings": {
+            "label": "Where do you draw the line?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Are there any particular themes, scenarios or types of imagery you are uncomfortable illustrating?\nThere is absolutely no judgement here. We would much rather understand your boundaries beforehand than put you in an uncomfortable position later."
+          }
+        },
+        "b17": {
+          "type": "step",
+          "settings": {
+            "title": "Bringing Our Editions to Life",
+            "text": ""
+          }
+        },
+        "b18": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "Which elements of our special editions would you be interested in working on?",
+            "hint": "Select all that apply.",
+            "options": "Main dust jackets\nReversible dust jackets\nIllustrated hardcover designs\nFoiled hardcover designs\nSprayed and digitally printed edges\nIllustrated endpapers\nCharacter portraits\nFull character and scene illustrations\nNSFW artwork\nInterior book illustrations\nChapter opening pages\nChapter headers\nText and scene dividers\nTypography and lettering\nDecorative and ornamental borders\nCollectible art prints\nBookmarks\nPromotional artwork\nOther – please specify",
+            "required": false
+          }
+        },
+        "b19": {
+          "type": "note",
+          "settings": {
+            "text": "<p>We love the little details that make a special edition impossible to resist. Our editions may incorporate metallic foiling, embossing, debossing, spot UV, digitally printed edges and other specialty finishes.</p><p>Depending on the commission, you may be asked to keep these features in mind when creating your artwork.</p>"
+          }
+        },
+        "b20": {
+          "type": "radio",
+          "settings": {
+            "label": "Do you have previous experience creating artwork for printed books or special editions?",
+            "hint": "",
+            "options": "Yes\nNo\nSome experience, but happy to learn",
+            "required": false
+          }
+        },
+        "b21": {
+          "type": "textarea",
+          "settings": {
+            "label": "What type of artwork do you enjoy creating the most?",
+            "placeholder": "",
+            "required": false,
+            "hint": "We'd love to know what gets you excited creatively. Is it character artwork, disturbing horror scenes, intricate gothic designs or something entirely different?"
+          }
+        },
+        "b22": {
+          "type": "step",
+          "settings": {
+            "title": "The Business Side of Things",
+            "text": ""
+          }
+        },
+        "b23": {
+          "type": "textarea",
+          "settings": {
+            "label": "What are your current commission prices?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Please provide a general price guide for the different types of artwork you offer. We understand that pricing can vary depending on the complexity of each piece.\nPlease specify your currency (AUD, USD, GBP, EUR, NZD, etc.) and whether commercial licensing is included in your pricing."
+          }
+        },
+        "b24": {
+          "type": "radio",
+          "settings": {
+            "label": "Do you offer package pricing when multiple pieces of artwork are commissioned for the same book?",
+            "hint": "",
+            "options": "Yes\nNo\nDepending on the project",
+            "required": false
+          }
+        },
+        "b25": {
+          "type": "text",
+          "settings": {
+            "label": "What is your current availability?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Please let us know the earliest date you would be available to take on a new commission.",
+            "autocomplete": ""
+          }
+        },
+        "b26": {
+          "type": "textarea",
+          "settings": {
+            "label": "What is your average turnaround time?",
+            "placeholder": "",
+            "required": false,
+            "hint": "If your turnaround time varies depending on the type or complexity of the artwork, please feel free to provide a few examples."
+          }
+        },
+        "b27": {
+          "type": "text",
+          "settings": {
+            "label": "How many revisions are included in your standard commission pricing?",
+            "placeholder": "",
+            "required": false,
+            "hint": "",
+            "autocomplete": ""
+          }
+        },
+        "b28": {
+          "type": "text",
+          "settings": {
+            "label": "What are your preferred payment terms?",
+            "placeholder": "",
+            "required": false,
+            "hint": "For example, an upfront deposit, instalments, full payment upfront or payment upon completion.",
+            "autocomplete": ""
+          }
+        },
+        "b29": {
+          "type": "step",
+          "settings": {
+            "title": "Commercial Rights and Licensing",
+            "text": "<p>As your artwork may be featured in commercially sold special edition books, promotional materials and associated merchandise, we would like to understand your licensing arrangements before approaching you for a commission.</p>"
+          }
+        },
+        "b30": {
+          "type": "radio",
+          "settings": {
+            "label": "Do you offer commercial licensing for your artwork?",
+            "hint": "",
+            "options": "Yes\nNo\nDepending on the project",
+            "required": false
+          }
+        },
+        "b31": {
+          "type": "radio",
+          "settings": {
+            "label": "Are you open to discussing exclusive licensing arrangements for commissioned artwork?",
+            "hint": "",
+            "options": "Yes\nNo\nHappy to discuss",
+            "required": false
+          }
+        },
+        "b32": {
+          "type": "textarea",
+          "settings": {
+            "label": "Are there any additional fees or restrictions associated with your commercial licensing?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Please include any restrictions relating to print quantities, reprints, promotional use, merchandise or licensing duration."
+          }
+        },
+        "b33": {
+          "type": "note",
+          "settings": {
+            "text": "<p>All commercial rights, licensing fees, exclusivity requirements and intended uses will be discussed and agreed upon before a commission goes ahead.</p>"
+          }
+        },
+        "b34": {
+          "type": "step",
+          "settings": {
+            "title": "Behind the Artwork",
+            "text": ""
+          }
+        },
+        "b35": {
+          "type": "text",
+          "settings": {
+            "label": "What software do you use to create your artwork?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Please list any relevant programs you work with.",
+            "autocomplete": ""
+          }
+        },
+        "b36": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "Which file formats are you able to provide?",
+            "hint": "Select all that apply.",
+            "options": "PSD – Adobe Photoshop\nAI – Adobe Illustrator\nPNG\nJPEG\nTIFF\nPDF\nSVG\nOther – please specify",
+            "required": false
+          }
+        },
+        "b37": {
+          "type": "radio",
+          "settings": {
+            "label": "Are you comfortable providing layered or editable artwork files where required for print production?",
+            "hint": "",
+            "options": "Yes\nNo\nDepending on the commission",
+            "required": false
+          }
+        },
+        "b38": {
+          "type": "radio",
+          "settings": {
+            "label": "Are you able to provide high-resolution, print-ready artwork at 300 DPI or higher where applicable?",
+            "hint": "",
+            "options": "Yes\nNo\nWith some technical guidance",
+            "required": false
+          }
+        },
+        "b39": {
+          "type": "radio",
+          "settings": {
+            "label": "Are you comfortable with minor adjustments being made to your artwork for printing purposes?",
+            "hint": "This may include resizing, cropping, adjusting the placement of certain elements, colour conversion or preparing artwork for foiling and other specialty finishes.\nWe respect the work that goes into every piece and will always discuss significant creative changes with you beforehand.",
+            "options": "Yes\nNo\nOnly with prior approval",
+            "required": false
+          }
+        },
+        "b40": {
+          "type": "step",
+          "settings": {
+            "title": "Real Artists. Real Artwork.",
+            "text": "<p>At Corrupted Chapters, we want our editions to showcase the incredible talent of real artists.</p><p>We appreciate the hours spent sketching, perfecting the smallest details and bringing fictional worlds to life. It's something we value greatly, and we want the artists behind our editions to receive the recognition they deserve.</p><p>Whilst we love fictional monsters, AI-generated artwork is one thing we won't be welcoming into our special editions.</p>"
+          }
+        },
+        "b41": {
+          "type": "consent",
+          "settings": {
+            "label": "Please confirm the following",
+            "hint": "",
+            "options": "I confirm that the artwork presented in my portfolio is my own work or that any collaborative contributions have been disclosed.\nI confirm that I do not use generative AI at any stage of my commissioned illustration process, including AI-generated references, backgrounds or individual design elements.\nI confirm that any third-party assets used in my commissioned artwork are appropriately licensed and disclosed.\nI understand that commissioned artwork must comply with the originality and licensing requirements agreed upon with Corrupted Chapters.",
+            "required": true
+          }
+        },
+        "b42": {
+          "type": "step",
+          "settings": {
+            "title": "Can You Keep a Secret?",
+            "text": "<p>As much as we love sharing what we're working on, some things are better kept behind closed doors until reveal day.</p><p>Our upcoming releases, author collaborations and commissioned artwork may be confidential until officially announced.</p>"
+          }
+        },
+        "b43": {
+          "type": "radio",
+          "settings": {
+            "label": "Are you comfortable signing a confidentiality agreement and keeping commissioned artwork private until an agreed reveal date?",
+            "hint": "",
+            "options": "Yes\nNo\nHappy to discuss",
+            "required": false
+          }
+        },
+        "b44": {
+          "type": "step",
+          "settings": {
+            "title": "Before You Join the Corruption",
+            "text": ""
+          }
+        },
+        "b45": {
+          "type": "textarea",
+          "settings": {
+            "label": "Is there anything else you would like us to know?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Perhaps there's an author you've always wanted to work with, a particularly twisted book you'd love to illustrate or a creative project you've been dying to get your hands on.\nWhatever it may be, we'd love to hear about it."
+          }
+        },
+        "b46": {
+          "type": "consent",
+          "settings": {
+            "label": "Please confirm the following before submitting your application",
+            "hint": "",
+            "options": "I understand that completing this form does not guarantee a future commission or contract.\nI consent to Corrupted Chapters retaining my application and contacting me regarding future collaborations.\nI confirm that the information I have provided is accurate to the best of my knowledge.",
+            "required": true
           }
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4",
-        "f5",
-        "f6"
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23",
+        "b24",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37",
+        "b38",
+        "b39",
+        "b40",
+        "b41",
+        "b42",
+        "b43",
+        "b44",
+        "b45",
+        "b46"
       ]
     }
   },

@@ -1,148 +1,493 @@
 {%- comment -%}
   Corrupted Chapters – submission form (Artists, Authors, Suggest an Author).
-  Built on Shopify's contact form, so entries arrive at the store's contact email with no app.
-  Every field is a block (text, email, link, long text, dropdown): questions can be added, removed,
-  reordered or made optional in the theme editor once the client confirms them.
-  A hidden "Submission type" line tells the inbox which form an entry came from.
-  Note: Shopify's contact form cannot take file uploads, so portfolios / manuscripts are shared as a link.
+
+  Built on Shopify's contact form, so every entry is emailed to the store's contact address with no app.
+  Every question is a block (short text, email, link, long text, dropdown, tick-boxes, single choice,
+  confirmation boxes, note), so the client's questions are edited in the theme editor.
+
+  Multi-step mode: add "Step" blocks. Each Step starts a new page of questions; the blocks after it
+  belong to that step. A side list of steps (desktop) and a "Step x of y" progress bar show where the
+  visitor is, and Next validates the current step before moving on. Without Step blocks the form is a
+  single page (Suggest an Author). Without JavaScript every step shows at once and still submits.
+
+  Tick-box answers are joined into one line per question before sending, so each question reads as
+  one line in the email. Shopify's contact form cannot take file uploads, so files are shared as links.
 {%- endcomment -%}
-{%- assign cc_form_id = 'cc-subform-' | append: section.id -%}
-<section class="cc-subform cc-dark" aria-labelledby="cc-subform-title-{{ section.id }}">
+{%- liquid
+  assign cc_form_id = 'cc-subform-' | append: section.id
+  assign steps = section.blocks | where: 'type', 'step'
+  assign step_total = steps.size
+  assign step_index = 0
+-%}
+<section id="cc-subform-section-{{ section.id }}" class="cc-subform cc-dark{% if step_total > 0 %} cc-subform--steps{% endif %}">
   <div class="cc-subform__inner page-width">
-    <div class="cc-subform__frame">
-      {%- if section.settings.heading != blank -%}
-        <h2 id="cc-subform-title-{{ section.id }}" class="cc-subform__heading cc-title">{{ section.settings.heading | escape }}</h2>
-        {%- render 'cc-ornament', style: 'divider' -%}
-      {%- else -%}
-        <h2 id="cc-subform-title-{{ section.id }}" class="visually-hidden">{{ section.settings.submission_type | escape }}</h2>
-      {%- endif -%}
-      {%- if section.settings.text != blank -%}
-        <div class="cc-subform__text">{{ section.settings.text }}</div>
-      {%- endif -%}
-
-      {%- form 'contact', id: cc_form_id, class: 'cc-subform__form' -%}
-        {%- if form.posted_successfully? -%}
-          <p class="cc-form-message cc-subform__message" tabindex="-1" autofocus>{{ section.settings.success | escape }}</p>
-        {%- else -%}
-          {%- if form.errors -%}
-            <div class="cc-form-message cc-form-message--error cc-subform__message" role="alert">{{ form.errors | default_errors }}</div>
-          {%- endif -%}
-          <input type="hidden" name="contact[Submission type]" value="{{ section.settings.submission_type | escape }}">
-
-          {%- for block in section.blocks -%}
-            {%- liquid
-              assign field_id = 'cc-field-' | append: block.id
-              assign hint_id = field_id | append: '-hint'
-              assign label = block.settings.label | strip
-              if block.type == 'email'
-                assign field_name = 'contact[email]'
-              else
-                assign field_name = 'contact[' | append: label | append: ']'
-              endif
-            -%}
-            <div class="cc-subform__field" {{ block.shopify_attributes }}>
-              <label class="cc-subform__label" for="{{ field_id }}">
-                {{- label | escape -}}
-                {%- if block.settings.required %} <span aria-hidden="true">*</span>{% endif -%}
-              </label>
-
-              {%- case block.type -%}
-                {%- when 'textarea' -%}
-                  <textarea
-                    id="{{ field_id }}"
-                    class="cc-subform__input cc-subform__input--area"
-                    name="{{ field_name | escape }}"
-                    rows="4"
-                    placeholder="{{ block.settings.placeholder | escape }}"
-                    {% if block.settings.required %}required{% endif %}
-                    {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
-                  ></textarea>
-                {%- when 'select' -%}
-                  {%- assign options = block.settings.options | newline_to_br | split: '<br />' -%}
-                  <div class="cc-subform__select">
-                    <select
-                      id="{{ field_id }}"
-                      class="cc-subform__input"
-                      name="{{ field_name | escape }}"
-                      {% if block.settings.required %}required{% endif %}
-                      {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
-                    >
-                      <option value="">{{ block.settings.placeholder | default: 'Select an option' | escape }}</option>
-                      {%- for option in options -%}
-                        {%- assign opt = option | strip -%}
-                        {%- if opt != blank -%}<option value="{{ opt | escape }}">{{ opt | escape }}</option>{%- endif -%}
-                      {%- endfor -%}
-                    </select>
-                    <svg class="cc-subform__chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
-                  </div>
-                {%- else -%}
-                  {%- liquid
-                    case block.type
-                      when 'email'
-                        assign input_type = 'email'
-                        assign autocomplete = 'email'
-                      when 'url'
-                        assign input_type = 'url'
-                        assign autocomplete = 'url'
-                      else
-                        assign input_type = 'text'
-                        assign autocomplete = block.settings.autocomplete
-                    endcase
-                  -%}
-                  <input
-                    id="{{ field_id }}"
-                    class="cc-subform__input"
-                    type="{{ input_type }}"
-                    name="{{ field_name | escape }}"
-                    placeholder="{{ block.settings.placeholder | escape }}"
-                    {% if autocomplete != blank %}autocomplete="{{ autocomplete }}"{% endif %}
-                    {% if block.type == 'email' %}autocapitalize="off" spellcheck="false" value="{{ form.email }}"{% endif %}
-                    {% if block.settings.required %}required{% endif %}
-                    {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
-                  >
-              {%- endcase -%}
-
-              {%- if block.settings.hint != blank -%}
-                <p id="{{ hint_id }}" class="cc-subform__hint">{{ block.settings.hint | escape }}</p>
-              {%- endif -%}
-            </div>
-          {%- endfor -%}
-
-          <div class="cc-subform__actions">
-            <button type="submit" class="cc-btn cc-btn--solid cc-subform__submit">{{ section.settings.button_label | escape }}</button>
-          </div>
+    {%- if section.settings.welcome_heading != blank or section.settings.welcome_text != blank -%}
+      <div class="cc-subform__frame cc-subform__welcome">
+        {%- if section.settings.welcome_heading != blank -%}
+          <h2 class="cc-subform__welcome-heading cc-italic">{{ section.settings.welcome_heading | escape }}</h2>
+          {%- render 'cc-ornament', style: 'divider' -%}
         {%- endif -%}
-      {%- endform -%}
-    </div>
+        {%- if section.settings.welcome_text != blank -%}
+          <div class="cc-subform__welcome-text">{{ section.settings.welcome_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.welcome_closing != blank -%}
+          <p class="cc-subform__closing cc-italic">{{ section.settings.welcome_closing | escape | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if section.settings.signature_name != blank -%}
+          <p class="cc-subform__signature cc-italic">
+            <span class="cc-subform__signature-name">{{ section.settings.signature_name | escape }}</span>
+            {%- if section.settings.signature_role != blank -%}<span class="cc-subform__signature-role">{{ section.settings.signature_role | escape }}</span>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- form 'contact', id: cc_form_id, class: 'cc-subform__form' -%}
+      {%- if form.posted_successfully? -%}
+        {%- comment -%} Thank-you panel replaces the form after a successful send {%- endcomment -%}
+        <div class="cc-subform__frame cc-subform__success" tabindex="-1" autofocus>
+          {%- if section.settings.success_heading != blank -%}
+            <h2 class="cc-subform__heading cc-title">{{ section.settings.success_heading | escape }}</h2>
+            {%- render 'cc-ornament', style: 'divider' -%}
+          {%- endif -%}
+          {%- if section.settings.success_text != blank -%}
+            <div class="cc-subform__text">{{ section.settings.success_text }}</div>
+          {%- else -%}
+            <p class="cc-form-message">{{ section.settings.success | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.success_signature and section.settings.signature_name != blank -%}
+            <p class="cc-subform__signature cc-italic">
+              <span class="cc-subform__signature-name">{{ section.settings.signature_name | escape }}</span>
+              {%- if section.settings.signature_role != blank -%}<span class="cc-subform__signature-role">{{ section.settings.signature_role | escape }}</span>{%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="cc-subform__layout">
+          {%- if step_total > 0 -%}
+            {%- comment -%} Desktop step list; steps not reached yet stay disabled until Next validates them {%- endcomment -%}
+            <nav class="cc-subform__frame cc-subform__nav" aria-label="{{ section.settings.nav_title | default: 'Form steps' | escape }}">
+              {%- if section.settings.nav_title != blank -%}
+                <p class="cc-subform__nav-title cc-title">{{ section.settings.nav_title | escape }}</p>
+                {%- render 'cc-ornament', style: 'divider' -%}
+              {%- endif -%}
+              <ol class="cc-subform__steps" role="list">
+                {%- for step in steps -%}
+                  <li class="cc-subform__steps-item">
+                    <button type="button" class="cc-subform__steps-btn" data-cc-goto="{{ forloop.index0 }}" {% if forloop.first %}aria-current="step"{% else %}disabled{% endif %}>
+                      <span class="cc-subform__steps-num" aria-hidden="true">{{ forloop.index }}</span>
+                      <span class="cc-subform__steps-label"><span class="visually-hidden">Step {{ forloop.index }}: </span>{{ step.settings.title | escape }}</span>
+                    </button>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </nav>
+          {%- endif -%}
+
+          <div class="cc-subform__frame cc-subform__panel">
+            {%- if step_total > 0 -%}
+              <div class="cc-subform__progress-wrap" data-cc-progress-wrap hidden>
+                <p class="cc-subform__count" aria-live="polite">Step <span data-cc-step-num>1</span> of {{ step_total }}</p>
+                <div class="cc-subform__progress" aria-hidden="true"><span class="cc-subform__progress-bar" data-cc-progress style="width: {{ 100.0 | divided_by: step_total }}%"></span></div>
+              </div>
+            {%- else -%}
+              {%- if section.settings.heading != blank -%}
+                <h2 class="cc-subform__heading cc-title">{{ section.settings.heading | escape }}</h2>
+                {%- render 'cc-ornament', style: 'divider' -%}
+              {%- endif -%}
+              {%- if section.settings.text != blank -%}
+                <div class="cc-subform__text">{{ section.settings.text }}</div>
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <div class="cc-form-message cc-form-message--error cc-subform__message" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <input type="hidden" name="contact[Submission type]" value="{{ section.settings.submission_type | escape }}">
+
+            <div class="cc-subform__fields">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign field_id = 'cc-field-' | append: block.id
+                  assign hint_id = field_id | append: '-hint'
+                  assign label = block.settings.label | strip
+                  assign field_name = 'contact[' | append: label | append: ']'
+                  if block.type == 'email'
+                    assign field_name = 'contact[email]'
+                  endif
+                -%}
+                {%- case block.type -%}
+                  {%- when 'step' -%}
+                    {%- comment -%} Close the previous step and open this one {%- endcomment -%}
+                    {%- if step_index > 0 -%}</div>{%- endif -%}
+                    {%- assign step_index = step_index | plus: 1 -%}
+                    <div class="cc-subform__step" data-cc-step role="group" aria-labelledby="{{ field_id }}" {{ block.shopify_attributes }}>
+                      <h2 id="{{ field_id }}" class="cc-subform__heading cc-title" tabindex="-1">{{ block.settings.title | escape }}</h2>
+                      {%- render 'cc-ornament', style: 'divider' -%}
+                      {%- if block.settings.text != blank -%}
+                        <div class="cc-subform__text cc-subform__step-text">{{ block.settings.text }}</div>
+                      {%- endif -%}
+
+                  {%- when 'note' -%}
+                    <div class="cc-subform__note" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+                  {%- when 'checkboxes', 'consent' -%}
+                    {%- liquid
+                      assign options = block.settings.options | newline_to_br | split: '<br />'
+                      assign option_count = 0
+                      assign has_other = false
+                      for option in options
+                        assign opt = option | strip
+                        if opt != blank
+                          assign option_count = option_count | plus: 1
+                          assign opt_first = opt | slice: 0, 5 | downcase
+                          if opt_first == 'other'
+                            assign has_other = true
+                          endif
+                        endif
+                      endfor
+                    -%}
+                    <fieldset
+                      class="cc-subform__field cc-subform__group{% if block.type == 'consent' %} cc-subform__group--consent{% endif %}"
+                      data-cc-group
+                      {% if block.type == 'checkboxes' and block.settings.required %}data-cc-required{% endif %}
+                      {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                      {{ block.shopify_attributes }}
+                    >
+                      <legend class="cc-subform__label">
+                        {{- label | escape -}}
+                        {%- if block.settings.required %} <span aria-hidden="true">*</span>{% endif -%}
+                      </legend>
+                      {%- if block.settings.hint != blank -%}
+                        <p id="{{ hint_id }}" class="cc-subform__hint">{{ block.settings.hint | escape | newline_to_br }}</p>
+                      {%- endif -%}
+                      <div class="cc-subform__options{% if option_count > 6 %} cc-subform__options--cols{% endif %}">
+                        {%- for option in options -%}
+                          {%- assign opt = option | strip -%}
+                          {%- if opt != blank -%}
+                            {%- assign opt_first = opt | slice: 0, 5 | downcase -%}
+                            <label class="cc-check cc-subform__option">
+                              <input
+                                type="checkbox"
+                                value="{{ opt | escape }}"
+                                data-cc-opt
+                                {% if block.type == 'checkboxes' and opt_first == 'other' %}data-cc-has-other{% endif %}
+                                {% if block.type == 'consent' and block.settings.required %}required{% endif %}
+                              >
+                              <span class="cc-check__box" aria-hidden="true"></span>
+                              <span class="cc-subform__option-label">{{ opt | escape }}</span>
+                            </label>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                      {%- if block.type == 'checkboxes' and has_other -%}
+                        <input type="text" class="cc-subform__input cc-subform__other" data-cc-other aria-label="{{ label | escape }}: please specify" placeholder="Please specify" hidden>
+                      {%- endif -%}
+                      <input type="hidden" name="{{ field_name | escape }}" data-cc-value>
+                    </fieldset>
+
+                  {%- when 'radio' -%}
+                    {%- assign options = block.settings.options | newline_to_br | split: '<br />' -%}
+                    <fieldset class="cc-subform__field cc-subform__group" {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %} {{ block.shopify_attributes }}>
+                      <legend class="cc-subform__label">
+                        {{- label | escape -}}
+                        {%- if block.settings.required %} <span aria-hidden="true">*</span>{% endif -%}
+                      </legend>
+                      {%- if block.settings.hint != blank -%}
+                        <p id="{{ hint_id }}" class="cc-subform__hint">{{ block.settings.hint | escape | newline_to_br }}</p>
+                      {%- endif -%}
+                      <div class="cc-subform__options">
+                        {%- for option in options -%}
+                          {%- assign opt = option | strip -%}
+                          {%- if opt != blank -%}
+                            <label class="cc-check cc-subform__option cc-subform__option--radio">
+                              <input type="radio" name="{{ field_name | escape }}" value="{{ opt | escape }}" {% if block.settings.required %}required{% endif %}>
+                              <span class="cc-check__box" aria-hidden="true"></span>
+                              <span class="cc-subform__option-label">{{ opt | escape }}</span>
+                            </label>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+
+                  {%- else -%}
+                    <div class="cc-subform__field" {{ block.shopify_attributes }}>
+                      <label class="cc-subform__label" for="{{ field_id }}">
+                        {{- label | escape -}}
+                        {%- if block.settings.required %} <span aria-hidden="true">*</span>{% endif -%}
+                      </label>
+                      {%- if block.settings.hint != blank -%}
+                        <p id="{{ hint_id }}" class="cc-subform__hint cc-subform__hint--above">{{ block.settings.hint | escape | newline_to_br }}</p>
+                      {%- endif -%}
+
+                      {%- case block.type -%}
+                        {%- when 'textarea' -%}
+                          <textarea
+                            id="{{ field_id }}"
+                            class="cc-subform__input cc-subform__input--area"
+                            name="{{ field_name | escape }}"
+                            rows="4"
+                            placeholder="{{ block.settings.placeholder | escape }}"
+                            {% if block.settings.required %}required{% endif %}
+                            {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                          ></textarea>
+                        {%- when 'select' -%}
+                          {%- assign options = block.settings.options | newline_to_br | split: '<br />' -%}
+                          <div class="cc-subform__select">
+                            <select
+                              id="{{ field_id }}"
+                              class="cc-subform__input"
+                              name="{{ field_name | escape }}"
+                              {% if block.settings.required %}required{% endif %}
+                              {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                            >
+                              <option value="">{{ block.settings.placeholder | default: 'Select an option' | escape }}</option>
+                              {%- for option in options -%}
+                                {%- assign opt = option | strip -%}
+                                {%- if opt != blank -%}<option value="{{ opt | escape }}">{{ opt | escape }}</option>{%- endif -%}
+                              {%- endfor -%}
+                            </select>
+                            <svg class="cc-subform__chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                          </div>
+                        {%- else -%}
+                          {%- liquid
+                            case block.type
+                              when 'email'
+                                assign input_type = 'email'
+                                assign autocomplete = 'email'
+                              when 'url'
+                                assign input_type = 'url'
+                                assign autocomplete = 'url'
+                              else
+                                assign input_type = 'text'
+                                assign autocomplete = block.settings.autocomplete
+                            endcase
+                          -%}
+                          <input
+                            id="{{ field_id }}"
+                            class="cc-subform__input"
+                            type="{{ input_type }}"
+                            name="{{ field_name | escape }}"
+                            placeholder="{{ block.settings.placeholder | escape }}"
+                            {% if autocomplete != blank %}autocomplete="{{ autocomplete }}"{% endif %}
+                            {% if block.type == 'email' %}autocapitalize="off" spellcheck="false" value="{{ form.email }}"{% endif %}
+                            {% if block.settings.required %}required{% endif %}
+                            {% if block.settings.hint != blank %}aria-describedby="{{ hint_id }}"{% endif %}
+                          >
+                      {%- endcase -%}
+                    </div>
+                {%- endcase -%}
+              {%- endfor -%}
+              {%- if step_index > 0 -%}</div>{%- endif -%}
+            </div>
+
+            <div class="cc-subform__actions">
+              {%- if step_total > 0 -%}
+                <button type="button" class="cc-btn cc-btn--outline cc-subform__back" data-cc-back hidden>
+                  <svg class="cc-subform__arrow cc-subform__arrow--back" aria-hidden="true" focusable="false" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6H1M6 1L1 6l5 5"/></svg>
+                  <span>{{ section.settings.back_label | escape }}</span>
+                </button>
+                <button type="button" class="cc-btn cc-btn--solid cc-subform__next" data-cc-next hidden>
+                  <span>{{ section.settings.next_label | escape }}</span>
+                  <svg class="cc-subform__arrow" aria-hidden="true" focusable="false" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h16M12 1l5 5-5 5"/></svg>
+                </button>
+              {%- endif -%}
+              <button type="submit" class="cc-btn cc-btn--solid cc-subform__submit" data-cc-submit>{{ section.settings.button_label | escape }}</button>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
   </div>
 </section>
+
+<script>
+  (function () {
+    var form = document.getElementById({{ cc_form_id | json }});
+    if (!form || !form.querySelector('[data-cc-submit]')) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---- Tick-box groups: "Other" reveals its text box; answers join into one hidden field ---- */
+    var groups = Array.prototype.slice.call(form.querySelectorAll('[data-cc-group]'));
+
+    /** Shows the "please specify" box while an "Other" option is ticked, and requires it then. */
+    function syncOther(group) {
+      var otherBox = group.querySelector('[data-cc-has-other]');
+      var otherInput = group.querySelector('[data-cc-other]');
+      if (!otherBox || !otherInput) return;
+      otherInput.hidden = !otherBox.checked;
+      otherInput.required = otherBox.checked;
+    }
+
+    /** Writes the ticked options of a group (with any "Other" detail) into its hidden contact field. */
+    function collect(group) {
+      var target = group.querySelector('[data-cc-value]');
+      if (!target) return;
+      var otherInput = group.querySelector('[data-cc-other]');
+      var values = [];
+      group.querySelectorAll('[data-cc-opt]:checked').forEach(function (box) {
+        if (box.hasAttribute('data-cc-has-other') && otherInput && otherInput.value.trim()) {
+          values.push(box.value + ': ' + otherInput.value.trim());
+        } else {
+          values.push(box.value);
+        }
+      });
+      target.value = values.join(', ');
+    }
+
+    groups.forEach(function (group) {
+      syncOther(group);
+      group.addEventListener('change', function () {
+        syncOther(group);
+        var first = group.querySelector('[data-cc-opt]');
+        if (first) first.setCustomValidity('');
+      });
+    });
+
+    /** Checks every control in a container; reports the first problem and returns false. */
+    function validate(container) {
+      var required = container.querySelectorAll('[data-cc-group][data-cc-required]');
+      for (var g = 0; g < required.length; g++) {
+        var first = required[g].querySelector('[data-cc-opt]');
+        if (first && !required[g].querySelector('[data-cc-opt]:checked')) {
+          first.setCustomValidity('Please select at least one option.');
+          first.reportValidity();
+          return false;
+        }
+      }
+      var controls = container.querySelectorAll('input, select, textarea');
+      for (var i = 0; i < controls.length; i++) {
+        if (controls[i].type === 'hidden' || controls[i].hidden) continue;
+        if (!controls[i].checkValidity()) {
+          controls[i].reportValidity();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /* ---- Steps ---- */
+    var steps = Array.prototype.slice.call(form.querySelectorAll('[data-cc-step]'));
+    var current = 0;
+    var furthest = 0;
+    var back = form.querySelector('[data-cc-back]');
+    var next = form.querySelector('[data-cc-next]');
+    var submit = form.querySelector('[data-cc-submit]');
+    var navButtons = Array.prototype.slice.call(form.querySelectorAll('[data-cc-goto]'));
+    var progressWrap = form.querySelector('[data-cc-progress-wrap]');
+    var progress = form.querySelector('[data-cc-progress]');
+    var stepNum = form.querySelector('[data-cc-step-num]');
+
+    /** Shows one step, updates the progress bar, step list and buttons; optionally moves focus to it. */
+    function show(index, moveFocus) {
+      current = index;
+      furthest = Math.max(furthest, index);
+      steps.forEach(function (step, i) { step.hidden = i !== index; });
+      if (stepNum) stepNum.textContent = index + 1;
+      if (progress) progress.style.width = ((index + 1) / steps.length) * 100 + '%';
+      navButtons.forEach(function (btn, i) {
+        if (i === index) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+        btn.disabled = i > furthest;
+        btn.classList.toggle('is-done', i < furthest || (i <= furthest && i !== index));
+      });
+      back.hidden = index === 0;
+      next.hidden = index === steps.length - 1;
+      submit.hidden = index !== steps.length - 1;
+      if (moveFocus) {
+        var panel = form.querySelector('.cc-subform__layout');
+        if (panel && panel.getBoundingClientRect().top < 120) panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        var heading = steps[index].querySelector('.cc-subform__heading');
+        if (heading) heading.focus({ preventScroll: true });
+      }
+    }
+
+    if (steps.length > 1) {
+      form.noValidate = true; /* hidden steps would block native validation; validate() handles it */
+      progressWrap.hidden = false;
+      next.addEventListener('click', function () {
+        if (validate(steps[current])) show(current + 1, true);
+      });
+      back.addEventListener('click', function () { show(current - 1, true); });
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = Number(btn.getAttribute('data-cc-goto'));
+          if (target > current && !validate(steps[current])) return;
+          show(target, true);
+        });
+      });
+      show(0, false);
+    }
+
+    /* ---- Send: fill the joined answers; with steps, re-check every step and jump to the first gap ---- */
+    form.addEventListener('submit', function (event) {
+      groups.forEach(collect);
+      if (steps.length > 1) {
+        for (var i = 0; i < steps.length; i++) {
+          steps[i].hidden = false;
+          var ok = validate(steps[i]);
+          steps[i].hidden = i !== current;
+          if (!ok) {
+            event.preventDefault();
+            show(i, false);
+            validate(steps[i]);
+            return;
+          }
+        }
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {
   "name": "CC – Submission form",
   "tag": "div",
   "class": "cc-section",
+  "max_blocks": 50,
   "settings": [
     { "type": "text", "id": "submission_type", "label": "Submission type", "default": "Artist", "info": "Shown at the top of each email so you can tell the forms apart, e.g. Artist, Author, Author suggestion." },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Tell us about your work" },
-    { "type": "richtext", "id": "text", "label": "Intro" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit" },
-    { "type": "text", "id": "success", "label": "Success message", "default": "Thank you. Your submission has been received and we'll be in touch." }
+    { "type": "header", "content": "Welcome letter" },
+    { "type": "text", "id": "welcome_heading", "label": "Heading" },
+    { "type": "richtext", "id": "welcome_text", "label": "Letter" },
+    { "type": "textarea", "id": "welcome_closing", "label": "Closing line", "info": "Shown in italics, e.g. Welcome to your corruption." },
+    { "type": "text", "id": "signature_name", "label": "Signature name" },
+    { "type": "text", "id": "signature_role", "label": "Signature role" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "nav_title", "label": "Step list title", "info": "Multi-step forms only (shown above the list of steps on desktop)." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tell us about your work", "info": "Single-page forms only. Multi-step forms use each Step's title." },
+    { "type": "richtext", "id": "text", "label": "Intro", "info": "Single-page forms only." },
+    { "type": "text", "id": "back_label", "label": "Back button label", "default": "Back" },
+    { "type": "text", "id": "next_label", "label": "Next button label", "default": "Next step" },
+    { "type": "text", "id": "button_label", "label": "Submit button label", "default": "Submit" },
+    { "type": "header", "content": "After sending" },
+    { "type": "text", "id": "success_heading", "label": "Thank-you heading" },
+    { "type": "richtext", "id": "success_text", "label": "Thank-you message" },
+    { "type": "checkbox", "id": "success_signature", "label": "Sign the thank-you message", "default": false },
+    { "type": "text", "id": "success", "label": "Short thank-you message", "default": "Thank you. Your submission has been received and we'll be in touch.", "info": "Used when the thank-you message above is empty." }
   ],
   "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Let's get to know you" },
+        { "type": "richtext", "id": "text", "label": "Intro" }
+      ]
+    },
     {
       "type": "text",
       "name": "Short text",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Full name" },
+        { "type": "text", "id": "label", "label": "Question", "default": "Full name" },
         { "type": "text", "id": "placeholder", "label": "Placeholder" },
-        { "type": "text", "id": "hint", "label": "Help text" },
-        { "type": "checkbox", "id": "required", "label": "Required", "default": true },
+        { "type": "textarea", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false },
         {
           "type": "select", "id": "autocomplete", "label": "Browser autofill",
           "options": [
             { "value": "", "label": "None" },
-            { "value": "name", "label": "Name" }
+            { "value": "name", "label": "Name" },
+            { "value": "country-name", "label": "Country" }
           ],
           "default": ""
         }
@@ -153,9 +498,9 @@
       "name": "Email",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Email address" },
+        { "type": "text", "id": "label", "label": "Question", "default": "Email address" },
         { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Enter your email address" },
-        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "textarea", "id": "hint", "label": "Help text" },
         { "type": "checkbox", "id": "required", "label": "Required", "default": true }
       ]
     },
@@ -163,9 +508,9 @@
       "type": "url",
       "name": "Link",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Website" },
+        { "type": "text", "id": "label", "label": "Question", "default": "Website" },
         { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "https://" },
-        { "type": "text", "id": "hint", "label": "Help text" },
+        { "type": "textarea", "id": "hint", "label": "Help text" },
         { "type": "checkbox", "id": "required", "label": "Required", "default": false }
       ]
     },
@@ -173,21 +518,58 @@
       "type": "textarea",
       "name": "Long text",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Message" },
+        { "type": "text", "id": "label", "label": "Question", "default": "Message" },
         { "type": "text", "id": "placeholder", "label": "Placeholder" },
-        { "type": "text", "id": "hint", "label": "Help text" },
-        { "type": "checkbox", "id": "required", "label": "Required", "default": true }
+        { "type": "textarea", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false }
       ]
     },
     {
       "type": "select",
       "name": "Dropdown",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Genre" },
+        { "type": "text", "id": "label", "label": "Question", "default": "Genre" },
         { "type": "text", "id": "placeholder", "label": "First (empty) option", "default": "Select an option" },
         { "type": "textarea", "id": "options", "label": "Options", "info": "One option per line.", "default": "Dark Romance\nHorror" },
-        { "type": "text", "id": "hint", "label": "Help text" },
-        { "type": "checkbox", "id": "required", "label": "Required", "default": true }
+        { "type": "textarea", "id": "hint", "label": "Help text" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false }
+      ]
+    },
+    {
+      "type": "checkboxes",
+      "name": "Tick boxes (select all)",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Question", "default": "Which genres would you be interested in working on?" },
+        { "type": "textarea", "id": "hint", "label": "Help text", "default": "Select all that apply." },
+        { "type": "textarea", "id": "options", "label": "Options", "info": "One option per line. An option starting with \"Other\" shows a \"Please specify\" box when ticked.", "default": "Dark Romance\nHorror" },
+        { "type": "checkbox", "id": "required", "label": "Required (at least one)", "default": false }
+      ]
+    },
+    {
+      "type": "radio",
+      "name": "Single choice",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Question", "default": "Do you offer commercial licensing for your artwork?" },
+        { "type": "textarea", "id": "hint", "label": "Help text" },
+        { "type": "textarea", "id": "options", "label": "Options", "info": "One option per line.", "default": "Yes\nNo" },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false }
+      ]
+    },
+    {
+      "type": "consent",
+      "name": "Confirmation boxes",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Heading", "default": "Please confirm the following" },
+        { "type": "textarea", "id": "hint", "label": "Help text" },
+        { "type": "textarea", "id": "options", "label": "Statements", "info": "One statement per line. Each gets its own tick box.", "default": "I confirm that the information I have provided is accurate to the best of my knowledge." },
+        { "type": "checkbox", "id": "required", "label": "Every box must be ticked", "default": true }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "Note",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>All commercial rights will be discussed and agreed upon before a commission goes ahead.</p>" }
       ]
     }
   ],
@@ -195,9 +577,9 @@
     {
       "name": "CC – Submission form",
       "blocks": [
-        { "type": "text", "settings": { "label": "Full name", "placeholder": "Enter your full name", "autocomplete": "name" } },
+        { "type": "text", "settings": { "label": "Full name", "placeholder": "Enter your full name", "autocomplete": "name", "required": true } },
         { "type": "email" },
-        { "type": "textarea", "settings": { "label": "Message" } }
+        { "type": "textarea", "settings": { "label": "Message", "required": true } }
       ]
     }
   ]

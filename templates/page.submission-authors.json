@@ -3,100 +3,287 @@
     "banner": {
       "type": "cc-page-banner",
       "settings": {
-        "title": "Authors Submission Form",
-        "tagline": "Have your work considered for a special edition.",
+        "title": "Author Submissions",
+        "tagline": "Written something dark, disturbing or deliciously twisted? You've come to the right place.",
         "show_breadcrumbs": true,
         "overlay": 40,
         "image": "shopify://shop_images/cc-banner-gothic-archway.webp",
         "image_mobile": "shopify://shop_images/cc-banner-gothic-archway-mobile.webp",
         "parent_label": "Submission Forms",
-        "parent_link": "/pages/submission-forms"
+        "parent_link": "/pages/submission-forms",
+        "current_label": "Authors"
       }
     },
     "form": {
       "type": "cc-submission-form",
       "settings": {
         "submission_type": "Author",
-        "heading": "Tell us about your book",
-        "text": "<p>We're always looking for bold, compelling stories to bring to life as special editions. If you're an author interested in working with Corrupted Chapters, please complete the form below.</p>",
-        "button_label": "Submit",
-        "success": "Thank you. Your submission has been received and we'll be in touch."
+        "welcome_heading": "Welcome to Corrupted Chapters!",
+        "welcome_text": "<p>We are an Australian special edition book company dedicated exclusively to Dark Romance and Horror. We're passionate about bringing the darker side of literature to life through beautifully designed, collectible special editions.</p><p>We would love to connect with both established and emerging authors from around the world, whether you're independently or traditionally published.</p><p>You don't need to be a bestselling author or have a huge following to catch our attention. We're just as excited about discovering hidden gems as we are about working with established favourites.</p><p>We consider books for both our Dark Romance and Horror subscription boxes, alongside our exclusive pre-order special editions.</p><p>Please keep in mind that we have limited spaces available each year, and submitting your book does not guarantee a collaboration. However, we will keep your details on file for future consideration.</p>",
+        "welcome_closing": "So, show us what your wonderfully twisted mind has created. We're rather difficult to shock.\nWelcome to your corruption.",
+        "signature_name": "Ashley",
+        "signature_role": "Founder of Corrupted Chapters",
+        "nav_title": "Author Submissions",
+        "heading": "",
+        "text": "",
+        "back_label": "Back",
+        "next_label": "Next step",
+        "button_label": "Corrupt My Chapters",
+        "success_heading": "Your book is officially on our radar.",
+        "success_text": "<p>Thank you for submitting your book to Corrupted Chapters!</p><p>We really appreciate you trusting us with your work and look forward to discovering the story you've created.</p><p>Should your book be a good fit for one of our upcoming releases, we'll be in touch.</p><p>Who knows? Your book might just become our next obsession.</p><p>Until then, stay corrupted.</p>",
+        "success_signature": true,
+        "success": "Thank you. Your submission has been received."
       },
       "blocks": {
-        "f1": {
+        "b01": {
+          "type": "step",
+          "settings": {
+            "title": "The Author",
+            "text": ""
+          }
+        },
+        "b02": {
           "type": "text",
           "settings": {
-            "label": "Full name",
+            "label": "What is your full name?",
             "placeholder": "Enter your full name",
             "required": true,
             "hint": "",
             "autocomplete": "name"
           }
         },
-        "f2": {
+        "b03": {
+          "type": "text",
+          "settings": {
+            "label": "What is your author name or pen name?",
+            "placeholder": "Enter your author or pen name",
+            "required": true,
+            "hint": "",
+            "autocomplete": ""
+          }
+        },
+        "b04": {
           "type": "email",
           "settings": {
-            "label": "Email address",
+            "label": "What is your email address?",
             "placeholder": "Enter your email address",
             "required": true,
             "hint": ""
           }
         },
-        "f3": {
+        "b05": {
           "type": "text",
           "settings": {
-            "label": "Book title",
+            "label": "Which country are you based in?",
+            "placeholder": "Enter your country",
+            "required": false,
+            "hint": "",
+            "autocomplete": "country-name"
+          }
+        },
+        "b06": {
+          "type": "textarea",
+          "settings": {
+            "label": "What are your social media handles?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Please include any relevant platforms, such as Instagram, Facebook or TikTok."
+          }
+        },
+        "b07": {
+          "type": "radio",
+          "settings": {
+            "label": "How are you currently published?",
+            "hint": "",
+            "options": "Independently published\nTraditionally published\nHybrid author\nNot yet published",
+            "required": false
+          }
+        },
+        "b08": {
+          "type": "step",
+          "settings": {
+            "title": "The Book",
+            "text": ""
+          }
+        },
+        "b09": {
+          "type": "text",
+          "settings": {
+            "label": "What is the title of your book?",
             "placeholder": "Enter the title of your book",
             "required": true,
-            "hint": ""
+            "hint": "",
+            "autocomplete": ""
           }
         },
-        "f4": {
-          "type": "select",
+        "b10": {
+          "type": "text",
           "settings": {
-            "label": "Genre",
-            "placeholder": "Select a genre",
-            "options": "Dark Romance\nHorror\nOther",
-            "required": true,
-            "hint": ""
+            "label": "Is your book a standalone or part of a series?",
+            "placeholder": "",
+            "required": false,
+            "hint": "If part of a series, please include the series name and reading order.",
+            "autocomplete": ""
           }
         },
-        "f5": {
+        "b11": {
+          "type": "text",
+          "settings": {
+            "label": "What is your book's publication date or anticipated release date?",
+            "placeholder": "",
+            "required": false,
+            "hint": "",
+            "autocomplete": ""
+          }
+        },
+        "b12": {
+          "type": "text",
+          "settings": {
+            "label": "What is the approximate page count of your book?",
+            "placeholder": "",
+            "required": false,
+            "hint": "",
+            "autocomplete": ""
+          }
+        },
+        "b13": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "Which genre best describes your book?",
+            "hint": "Select all that apply.",
+            "options": "Dark Romance\nExtreme Dark Romance\nHorror\nExtreme Horror\nPsychological Horror\nGothic Horror\nParanormal and Supernatural Horror\nSplatterpunk\nErotic Horror\nOther Dark Romance or Horror subgenre – please specify",
+            "required": false
+          }
+        },
+        "b14": {
+          "type": "step",
+          "settings": {
+            "title": "How Corrupted Is Your Book?",
+            "text": ""
+          }
+        },
+        "b15": {
+          "type": "radio",
+          "settings": {
+            "label": "What is the spice level of your book?",
+            "hint": "",
+            "options": "0 – No spice\n1 – Mild sexual tension\n2 – Mild spice or closed-door scenes\n3 – Moderate spice\n4 – High spice\n5 – Extremely spicy\nNot applicable",
+            "required": false
+          }
+        },
+        "b16": {
+          "type": "radio",
+          "settings": {
+            "label": "What is the horror or darkness level of your book?",
+            "hint": "",
+            "options": "1 – Mildly unsettling\n2 – Dark and disturbing\n3 – Moderately graphic\n4 – Very dark and graphic\n5 – Extreme horror\nNot applicable",
+            "required": false
+          }
+        },
+        "b17": {
           "type": "textarea",
           "settings": {
-            "label": "Short synopsis",
-            "placeholder": "Provide a brief synopsis of your book (up to 500 words)",
+            "label": "What tropes are featured in your book?",
+            "placeholder": "",
             "required": true,
-            "hint": ""
+            "hint": "Please list all relevant trigger and content warnings."
           }
         },
-        "f6": {
+        "b18": {
+          "type": "step",
+          "settings": {
+            "title": "Special Edition Opportunities",
+            "text": ""
+          }
+        },
+        "b19": {
+          "type": "checkboxes",
+          "settings": {
+            "label": "Which of our releases would you be interested in?",
+            "hint": "Select all that apply.",
+            "options": "Dark Romance subscription box\nHorror subscription box\nExclusive pre-order special edition\nHappy to be considered for any suitable release",
+            "required": false
+          }
+        },
+        "b20": {
+          "type": "radio",
+          "settings": {
+            "label": "Are the relevant special edition publishing rights currently available?",
+            "hint": "",
+            "options": "Yes\nNo\nSubject to publisher or agent approval\nUnsure",
+            "required": false
+          }
+        },
+        "b21": {
+          "type": "radio",
+          "settings": {
+            "label": "Would you be comfortable with NSFW or graphic horror artwork being included in your edition, where appropriate?",
+            "hint": "",
+            "options": "Yes\nNo\nSubject to artwork approval\nHappy to discuss",
+            "required": false
+          }
+        },
+        "b22": {
+          "type": "radio",
+          "settings": {
+            "label": "Would you be open to providing a digital signature?",
+            "hint": "",
+            "options": "Yes\nNo\nHappy to discuss",
+            "required": false
+          }
+        },
+        "b23": {
+          "type": "step",
+          "settings": {
+            "title": "Before You Join the Corruption",
+            "text": ""
+          }
+        },
+        "b24": {
           "type": "textarea",
           "settings": {
-            "label": "Author bio",
-            "placeholder": "Tell us a bit about yourself as an author (up to 300 words)",
-            "required": true,
-            "hint": ""
+            "label": "Is there anything else you'd like us to know?",
+            "placeholder": "",
+            "required": false,
+            "hint": "Perhaps you have a particular vision for your special edition or something about your book that you think we'd love."
           }
         },
-        "f7": {
-          "type": "url",
+        "b25": {
+          "type": "consent",
           "settings": {
-            "label": "Link to your manuscript or sample",
-            "placeholder": "Paste a Google Drive or Dropbox link",
-            "required": true,
-            "hint": "Share a link to your file (PDF, DOC or DOCX)."
+            "label": "Please confirm the following",
+            "hint": "",
+            "options": "I confirm that I am the author or authorised representative of the submitted book.\nI understand that submitting this form does not guarantee a collaboration or grant any publishing rights to Corrupted Chapters.\nI consent to Corrupted Chapters retaining my submission and contacting me regarding future opportunities.",
+            "required": true
           }
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4",
-        "f5",
-        "f6",
-        "f7"
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23",
+        "b24",
+        "b25"
       ]
     }
   },

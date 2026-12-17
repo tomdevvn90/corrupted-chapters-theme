@@ -1897,3 +1897,167 @@ shopify-account::part(dialog) {
   .cc-subchoices__card { padding-left: 1.6rem; padding-right: 1.6rem; }
   .cc-subchoices__btn { padding-left: 1.8rem; padding-right: 1.8rem; font-size: 1.4rem; gap: 0.8rem; }
 }
+
+/* ---------- Submission forms: welcome letter, multi-step layout, choice groups ---------- */
+/* Welcome letter (Ashley) in the same notched frame as the form */
+.cc-subform__welcome { max-width: 90rem; margin: 0 auto 3.2rem; text-align: center; }
+.cc-subform__welcome-heading {
+  margin: 0;
+  font-size: var(--cc-fs-h3);
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--cc-ivory);
+}
+.cc-subform__welcome-text {
+  max-width: 68rem;
+  margin: 0 auto;
+  font-size: var(--cc-fs-body);
+  line-height: var(--cc-lh-body);
+}
+.cc-subform__welcome-text p { margin: 0 0 1.2rem; }
+.cc-subform__closing { margin: 1.6rem 0 0; font-size: var(--cc-fs-lead); line-height: 1.4; }
+.cc-subform__signature { display: flex; flex-direction: column; align-items: center; margin: 1.6rem 0 0; }
+.cc-subform__signature-name { font-size: var(--cc-fs-h4); line-height: 1.2; }
+.cc-subform__signature-role { font-size: var(--cc-fs-body-sm); color: var(--cc-silver); }
+
+/* Multi-step: step list beside the panel from 990px; progress bar on top of the panel */
+.cc-subform--steps .cc-subform__frame { max-width: none; }
+.cc-subform--steps .cc-subform__layout { max-width: 112rem; margin: 0 auto; }
+.cc-subform--steps .cc-subform__welcome { max-width: 112rem; }
+.cc-subform--steps .cc-subform__form { max-width: none; margin: 0; }
+.cc-subform--steps .cc-subform__fields { max-width: 64rem; margin: 0 auto; text-align: left; }
+.cc-subform__nav { display: none; }
+.cc-subform__nav-title { font-size: var(--cc-fs-h5); line-height: 1.35; text-align: center; }
+.cc-subform__nav .cc-divider { width: 160px; margin: 1.2rem auto 2rem; }
+.cc-subform__steps { position: relative; margin: 0; padding: 0; list-style: none; }
+/* thin line joining the step numbers */
+.cc-subform__steps::before {
+  content: '';
+  position: absolute;
+  top: 2.4rem;
+  bottom: 2.4rem;
+  left: 2.5rem;
+  width: 1px;
+  background: rgba(222, 211, 194, 0.35);
+}
+.cc-subform__steps-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--cc-ivory);
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-body-sm);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.cc-subform__steps-btn:hover:not(:disabled) { color: var(--cc-candle); }
+.cc-subform__steps-btn:focus-visible { outline: 2px solid var(--cc-candle); outline-offset: -2px; }
+.cc-subform__steps-btn:disabled { cursor: default; color: rgba(227, 227, 228, 0.6); }
+.cc-subform__steps-btn[aria-current='step'] { background: rgba(255, 255, 255, 0.06); }
+.cc-subform__steps-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 1px solid var(--cc-ornament);
+  border-radius: 50%;
+  background: var(--cc-black);
+  font-size: 1.5rem;
+}
+.cc-subform__steps-btn[aria-current='step'] .cc-subform__steps-num { background: var(--cc-ornament); color: var(--cc-black); }
+.cc-subform__steps-btn.is-done .cc-subform__steps-num { border-color: var(--cc-candle); color: var(--cc-candle); }
+
+.cc-subform__count {
+  margin: 0 0 1rem;
+  font-family: var(--cc-font);
+  font-size: var(--cc-fs-small);
+  font-weight: 600;
+  letter-spacing: var(--cc-track-wide);
+  text-transform: uppercase;
+  text-align: center;
+}
+.cc-subform__progress {
+  max-width: 54rem;
+  height: 0.9rem;
+  margin: 0 auto 3.2rem;
+  padding: 1px;
+  border: 1px solid rgba(222, 211, 194, 0.6);
+  border-radius: 1rem;
+}
+.cc-subform__progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: 1rem;
+  background: var(--cc-ornament);
+  transition: width var(--cc-hover);
+}
+.cc-subform__step .cc-subform__heading { text-align: center; outline: none; }
+.cc-subform__step .cc-divider { margin-bottom: 2rem; }
+.cc-subform__step-text { margin-bottom: 2.8rem; }
+.cc-subform__step-text p + p { margin-top: 1rem; }
+.cc-subform__step > .cc-subform__heading + .cc-divider + .cc-subform__field { margin-top: 0; }
+.cc-subform__step .cc-subform__field { margin-top: 2.4rem; }
+
+/* Choice groups: tick boxes / single choice / confirmations */
+.cc-subform__group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cc-subform__group .cc-subform__label { padding: 0; }
+.cc-subform__group .cc-subform__hint { margin: 0 0 1.2rem; }
+.cc-subform__hint--above { margin: -0.2rem 0 1rem; }
+.cc-subform__options { display: grid; gap: 1rem 2.4rem; }
+.cc-subform__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  font-size: var(--cc-fs-body);
+  line-height: 1.35;
+}
+.cc-subform__option .cc-check__box { flex: none; margin-top: 0.25em; border-color: var(--cc-ornament); }
+.cc-subform__option--radio .cc-check__box { border-radius: 50%; }
+.cc-subform__option:hover .cc-check__box { border-color: var(--cc-candle); }
+.cc-subform__group--consent .cc-subform__option { font-size: var(--cc-fs-body-sm); }
+.cc-subform__other { margin-top: 1.2rem; }
+.cc-subform__note {
+  margin-top: 2.4rem;
+  padding: 1.4rem 1.8rem;
+  border-left: 1px solid var(--cc-ornament);
+  font-size: var(--cc-fs-body-sm);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--cc-silver);
+}
+.cc-subform__note p { margin: 0; }
+.cc-subform__note p + p { margin-top: 0.8rem; }
+
+.cc-subform__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; }
+.cc-subform__actions [hidden] { display: none; }
+.cc-subform__next,
+.cc-subform__back { gap: 1.2rem; }
+.cc-subform__back { min-width: 0; }
+.cc-subform__arrow { flex: none; width: 1.8rem; height: 1.2rem; }
+.cc-subform__success { max-width: 80rem; margin: 0 auto; text-align: center; }
+.cc-subform__success .cc-subform__text p + p { margin-top: 1rem; }
+
+@media screen and (min-width: 750px) {
+  .cc-subform__options--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cc-subform__welcome { padding: 4rem 5.6rem 4.4rem; }
+}
+@media screen and (min-width: 990px) {
+  .cc-subform--steps .cc-subform__layout {
+    display: grid;
+    grid-template-columns: minmax(22rem, 28rem) minmax(0, 1fr);
+    gap: 2.4rem;
+    align-items: start;
+  }
+  .cc-subform__nav { display: block; position: sticky; top: 2.4rem; padding: 3.2rem 1.6rem; }
+  .cc-subform--steps .cc-subform__panel { padding: 3.2rem 4.8rem 4.8rem; }
+}
+.cc-subform__other[hidden] { display: none; } /* the input's display:block would otherwise beat [hidden] */
+.cc-subform__layout { scroll-margin-top: 12rem; } /* clears the sticky header when Next scrolls back up */

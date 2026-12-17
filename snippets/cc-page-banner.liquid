@@ -43,7 +43,9 @@
 
   <div class="cc-page-banner__inner page-width">
     {%- if banner.show_breadcrumbs -%}
-      {%- render 'cc-breadcrumbs', current: title, parent_label: banner.parent_label, parent_url: banner.parent_link -%}
+      {%- comment -%} Last crumb: short label when set (e.g. "Artists" under a long title), else the title {%- endcomment -%}
+      {%- assign crumb_current = banner.current_label | default: title -%}
+      {%- render 'cc-breadcrumbs', current: crumb_current, parent_label: banner.parent_label, parent_url: banner.parent_link -%}
     {%- endif -%}
     <h1 class="cc-page-banner__title cc-title"{% if title_attrs %} {{ title_attrs }}{% endif %}>{{ title | escape }}</h1>
     {%- render 'cc-ornament', style: 'divider' -%}
