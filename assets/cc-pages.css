@@ -2118,3 +2118,39 @@ shopify-account::part(dialog) {
 
 /* Inner-page banner taglines: balanced breaks (no "You'll / fit right in.") */
 .cc-page-banner__tagline { text-wrap: balance; }
+
+/* Ashley's letter: its own frame so it stands apart from the notched form boxes below –
+   warm ivory double rule (border + inset ::before, 4px apart), filigree corners, slightly lifted background */
+.cc-subform__welcome {
+  --cc-letter-bg: #141210;
+  position: relative;
+  padding: 4rem 2.4rem 4rem;
+  border: 1px solid var(--cc-ornament);
+  background: var(--cc-letter-bg);
+  box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.45);
+}
+.cc-subform__welcome::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--cc-ornament);
+  pointer-events: none;
+}
+/* fixed px so the svg rules line up with the CSS rules */
+.cc-subform__corner {
+  position: absolute;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  color: var(--cc-ornament);
+  overflow: visible;
+}
+.cc-subform__corner-mask { fill: var(--cc-letter-bg); }
+.cc-subform__corner--1 { top: -1px; left: -1px; }
+.cc-subform__corner--2 { top: -1px; right: -1px; transform: scaleX(-1); }
+.cc-subform__corner--3 { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.cc-subform__corner--4 { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+.cc-subform__welcome > :not(.cc-subform__corner) { position: relative; z-index: 2; }
+@media screen and (min-width: 750px) {
+  .cc-subform__welcome { padding: 4.8rem 7.2rem 4.8rem; }
+}

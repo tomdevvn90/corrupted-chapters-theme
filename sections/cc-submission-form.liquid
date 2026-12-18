@@ -22,7 +22,9 @@
 <section id="cc-subform-section-{{ section.id }}" class="cc-subform cc-dark{% if step_total > 0 %} cc-subform--steps{% endif %}">
   <div class="cc-subform__inner page-width">
     {%- if section.settings.welcome_heading != blank or section.settings.welcome_text != blank -%}
-      <div class="cc-subform__frame cc-subform__welcome">
+      <div class="cc-subform__welcome">
+        {%- comment -%} Double rule with filigree corners so the letter stands apart from the form boxes {%- endcomment -%}
+        {%- render 'cc-frame-corners', class: 'cc-subform__corner' -%}
         {%- if section.settings.welcome_heading != blank -%}
           <h2 class="cc-subform__welcome-heading cc-italic">{{ section.settings.welcome_heading | escape }}</h2>
           {%- render 'cc-ornament', style: 'divider' -%}

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Corrupted Chapters – four filigree corner flourishes for a double-ruled frame
+  (About "Our vision" box, Ashley's letter on the submission pages).
+
+  Drawn once for the top-left corner and mirrored into the other three with CSS
+  (modifier classes --1 top-left, --2 top-right, --3 bottom-left, --4 bottom-right).
+  Units are px: the svg sits on the frame's outer edge, so its two rules (y 0.5 and 5.5) continue the
+  frame's 1px border and its inner rule 4px inside. The dark strip ("-mask" path) hides the CSS rules
+  under the ornament, so it must be filled with the frame's background colour.
+
+  Accepts:
+  - class {String}: BEM block__element for the svgs, e.g. 'cc-about__corner' (mask path gets '<class>-mask')
+{%- endcomment -%}
+{%- capture cc_corner_half -%}
+  <path d="M34 0.5H64M38 5.5H64"/>
+  <path d="M23 25C20 15 24 4 33 3c8-1 11 8 6 13-3 3-8 1-6-3 1.2-2.2 4-1.6 3.6.6"/>
+  <path d="M41 10.5c4-2.6 9-2.8 14-1.6-4.4 2.2-9.4 3-14 1.6z"/>
+  <path d="M9.5 44C11 37 15 32 21 29.5"/>
+  <path d="M25.5 15.5c1.6 1.4 2 3.4 1.2 5.6"/>
+{%- endcapture -%}
+{%- for corner in (1..4) -%}
+  <svg class="{{ class }} {{ class }}--{{ forloop.index }}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path class="{{ class }}-mask" d="M0 0H64V7H7V64H0Z"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      {{ cc_corner_half }}
+      <g transform="matrix(0 1 1 0 0 0)">{{ cc_corner_half }}</g>
+      <path d="M8 8l8.5 8.5M16.5 8L8 16.5M16.5 16.5L27 27"/>
+    </g>
+  </svg>
+{%- endfor -%}
